@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Апта v2 — басты бет</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sqr{border-radius:var(--r)}
+@supports (corner-shape: squircle){.sqr{corner-shape:squircle;border-radius:calc(var(--r) * 1.75)}}
+@keyframes aptaFade{from{opacity:0}to{opacity:1}}
+@keyframes v2Up{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes v2Sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes v2Hint{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-5px);opacity:1}}
+@keyframes v2Toast{0%{opacity:0;transform:translate(-50%,16px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0B0B0D; font-family: 'Golos Text', system-ui, sans-serif; color: #F5F4F1; user-select: none; -webkit-user-select: none; touch-action: none">
+  <div aria-hidden="true" style="position: absolute; left: -90px; top: 60px; width: 300px; height: 300px; border-radius: 50%; background: #FF7BAC; opacity: 0.2; filter: blur(60px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 170px; top: 150px; width: 320px; height: 320px; border-radius: 50%; background: #FF8A3D; opacity: 0.2; filter: blur(60px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: -110px; top: 360px; width: 320px; height: 320px; border-radius: 50%; background: #9B7BFF; opacity: 0.2; filter: blur(60px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 180px; top: 520px; width: 300px; height: 300px; border-radius: 50%; background: #C8F542; opacity: 0.2; filter: blur(60px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: -90px; top: 640px; width: 340px; height: 340px; border-radius: 50%; background: #3CC6B8; opacity: 0.2; filter: blur(60px)"></div>
+
+  <!-- 1. Қай күн: бір жол + атау -->
+  <header style="position: absolute; left: 24px; right: 24px; top: 58px; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 14px; color: rgba(245,244,241,0.62)">{{dateLine}}</span>
+    <span role="img" aria-label="Бүгін" style="{{title.box}}"><sc-for list="{{title.dots}}" as="p" hint-placeholder-count="40"><span style="{{p.style}}"></span></sc-for></span>
+  </header>
+
+  <!-- 2. Қазіргі тапсырма: карта бумасы, оңға — орындалды, солға — ертеңге -->
+  <section aria-label="Келесі тапсырма" style="position: absolute; left: 16px; right: 16px; top: 168px; height: 400px">
+    <sc-for list="{{back}}" as="c" hint-placeholder-count="2"><div aria-hidden="true" class="sqr" style="--r: 40px; {{c}}"></div></sc-for>
+    <sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}">
+      <div role="button" aria-label="{{cardAria}}" onPointerDown="{{cDown}}" onPointerMove="{{cMove}}" onPointerUp="{{cUp}}" onPointerCancel="{{cCancel}}" class="sqr" style="--r: 40px; {{cardStyle}}">
+        <span style="position: relative; align-self: flex-start; height: 30px; padding: 0 12px; border-radius: 15px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; background: rgba(255,255,255,0.1)"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{accent}}"></span>{{card.when}}</span>
+        <span style="position: relative; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+          <span style="font-size: 32px; font-weight: 600; line-height: 1.15; letter-spacing: -0.6px">{{card.title}}</span>
+          <sc-if value="{{card.hasSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: rgba(245,244,241,0.62); line-height: 1.4">{{card.sub}}</span></sc-if>
+        </span>
+        <span style="position: relative; display: flex; justify-content: space-between; font-size: 13px; color: rgba(245,244,241,0.62)"><span>← Ертеңге</span><span>Орындалды →</span></span>
+        <div aria-hidden="true" class="sqr" style="--r: 40px; {{tintStyle}}"><span style="{{tintLabelStyle}}">{{tintLabel}}</span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}">
+      <div class="sqr" style="--r: 40px; position: absolute; left: 0; right: 0; top: 0; bottom: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; animation: v2Up 0.45s cubic-bezier(.2,.9,.3,1.1) both; background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.2); box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.28), 0 18px 40px rgba(0,0,0,0.45); backdrop-filter: blur(40px) saturate(160%); -webkit-backdrop-filter: blur(40px) saturate(160%)">
+        <span style="font-size: 54px; line-height: 1">🎉</span>
+        <span style="font-size: 24px; font-weight: 600">Бүгін бәрі орындалды</span>
+        <span style="font-size: 14px; color: rgba(245,244,241,0.62)">Ертеңге дейін демал</span>
+      </div>
+    </sc-if>
+  </section>
+
+  <!-- 3. Күннің барысы: бір жол -->
+  <div aria-label="{{progAria}}" role="img" style="position: absolute; left: 24px; right: 24px; top: 596px; display: flex; align-items: center; gap: 12px">
+    <span style="display: flex; gap: 6px; flex: 1 1 auto"><sc-for list="{{prog}}" as="p" hint-placeholder-count="5"><span style="{{p}}"></span></sc-for></span>
+    <span style="font-size: 14px; font-weight: 500; color: rgba(245,244,241,0.62); white-space: nowrap">{{progText}}</span>
+  </div>
+
+  <!-- Әрекеттер бас бармақ аймағында: жоғары сырғыту — бөлімдер, + — жаңа -->
+  <div onPointerDown="{{hDown}}" onPointerMove="{{hMove}}" onPointerUp="{{hUp}}" onPointerCancel="{{hUp}}" role="button" aria-label="Бөлімдер. Жоғары сырғытыңыз немесе басыңыз" style="position: absolute; left: 0; right: 112px; bottom: 0; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding-bottom: 40px; box-sizing: border-box; padding-left: 112px">
+    <span aria-hidden="true" style="display: flex; animation: v2Hint 2.2s ease-in-out infinite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></span>
+    <span style="width: 120px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.55)"></span>
+    <span style="font-size: 12px; color: rgba(245,244,241,0.62)">Бөлімдер</span>
+  </div>
+  <button aria-label="Жаңа тапсырма" onClick="{{plus}}" class="sqr" style="--r: 26px; position: absolute; right: 24px; bottom: 34px; width: 76px; height: 76px; border: none; display: flex; align-items: center; justify-content: center; background: #F5F4F1; color: #111; box-shadow: 0 14px 30px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="sqr" style="--r: 22px; position: absolute; left: 50%; bottom: 168px; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; white-space: nowrap; font-size: 14px; animation: v2Toast 2.6s ease both; background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.2); box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.28), 0 18px 40px rgba(0,0,0,0.45); backdrop-filter: blur(40px) saturate(160%); -webkit-backdrop-filter: blur(40px) saturate(160%)">
+      <span>{{toastText}}</span>
+      <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ true }}"><button onClick="{{undo}}" class="sqr" style="--r: 16px; height: 38px; padding: 0 14px; border: none; background: rgba(255,255,255,0.14); color: #F5F4F1; font-size: 13px; font-weight: 600">Қайтару</button></sc-if>
+    </div>
+  </sc-if>
+
+  <!-- Бөлімдер тақтасы: бас бармақ жететін жерде, 4 үлкен squircle -->
+  <sc-if value="{{navOn}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{navClose}}" style="position: absolute; inset: 0; background: rgba(5,5,7,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: aptaFade 0.25s ease both"></div>
+    <section role="dialog" aria-label="Бөлімдер" onPointerDown="{{sDown}}" onPointerMove="{{sMove}}" onPointerUp="{{sUp}}" class="sqr" style="--r: 44px; position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 10px; transform: translateY({{sheetY}}px); transition: {{sheetTr}}; animation: v2Sheet 0.38s cubic-bezier(.2,.9,.3,1.05) both; background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.2); box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.28), 0 18px 40px rgba(0,0,0,0.45); backdrop-filter: blur(40px) saturate(160%); -webkit-backdrop-filter: blur(40px) saturate(160%)">
+      <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.4); margin-bottom: 4px"></span>
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 6px 4px">
+        <span style="font-size: 13px; color: rgba(245,244,241,0.62)">Саусақты керегіне апарып жіберіңіз</span>
+        <span style="display: flex; gap: 8px">
+          <button aria-label="Іздеу" onClick="{{pick_search}}" class="sqr" style="--r: 16px; width: 44px; height: 44px; border: none; display: flex; align-items: center; justify-content: center; color: #F5F4F1; background: rgba(255,255,255,0.1)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></button>
+          <button aria-label="Профиль" onClick="{{pick_user}}" class="sqr" style="--r: 16px; width: 44px; height: 44px; border: none; display: flex; align-items: center; justify-content: center; color: #F5F4F1; background: rgba(255,255,255,0.1)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></button>
+        </span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div role="button" aria-label="Бүгін" data-sec="home" onClick="{{pick_home}}" class="sqr" style="--r: 34px; {{tile_home}}">
+            <span style="display: flex; width: 48px; height: 48px; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 600">Бүгін</span><span style="font-size: 12px; opacity: 0.65">3 тапсырма қалды</span></span>
+          </div>
+          <div role="button" aria-label="Күнтізбе" data-sec="cal" onClick="{{pick_cal}}" class="sqr" style="--r: 34px; {{tile_cal}}">
+            <span style="display: flex; width: 48px; height: 48px; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 600">Күнтізбе</span><span style="font-size: 12px; opacity: 0.65">Апта · 24–30 қараша</span></span>
+          </div>
+          <div role="button" aria-label="Жазбалар" data-sec="note" onClick="{{pick_note}}" class="sqr" style="--r: 34px; {{tile_note}}">
+            <span style="display: flex; width: 48px; height: 48px; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3.5" width="13" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 600">Жазбалар</span><span style="font-size: 12px; opacity: 0.65">12 жазба · күнделік</span></span>
+          </div>
+          <div role="button" aria-label="Қаржы" data-sec="fin" onClick="{{pick_fin}}" class="sqr" style="--r: 34px; {{tile_fin}}">
+            <span style="display: flex; width: 48px; height: 48px; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="3.5"/><path d="M3.5 10.5h17M15.5 14.5h2"/></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 600">Қаржы</span><span style="font-size: 12px; opacity: 0.65">Бүгін −4 500 ₸</span></span>
+          </div>
+      </div>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F542","options":["#C8F542","#FF8A3D","#9B7BFF","#3CC6B8"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { idx: 0, gone: [], dx: 0, drag: false, fly: 0, navOn: false, hover: null, sy: 0, toast: null, toastN: 0 };
+    this.TASKS = [
+      { title: 'Магистратура сабағы', when: 'Қазір · 10:00', sub: 'Педагогика, 204-аудитория' },
+      { title: 'Эссе жазу', when: '14:00', sub: '1/3 қадам · жоспар дайын' },
+      { title: 'Спортзал', when: '18:30', sub: 'Абонемент сөмкеде' },
+      { title: 'Анама қоңырау шалу', when: 'Күн ішінде', sub: '' },
+      { title: 'Кітап оқу — 20 бет', when: 'Кешке', sub: '' }
+    ];
+  }
+  toast(t) { clearTimeout(this._tt); this.setState({ toast: t, toastN: this.state.toastN + 1 }); this._tt = setTimeout(() => this.setState({ toast: null }), 2600); }
+  renderVals() {
+    const st = this.state; const accent = this.props.accent || '#C8F542';
+    const G = {
+      '0': ['.###.','#...#','#..##','#.#.#','##..#','#...#','.###.'],
+      '1': ['..#..','.##..','..#..','..#..','..#..','..#..','.###.'],
+      '2': ['.###.','#...#','....#','...#.','..#..','.#...','#####'],
+      '3': ['#####','...#.','..#..','...#.','....#','#...#','.###.'],
+      '4': ['...#.','..##.','.#.#.','#..#.','#####','...#.','...#.'],
+      '5': ['#####','#....','####.','....#','....#','#...#','.###.'],
+      '6': ['..##.','.#...','#....','####.','#...#','#...#','.###.'],
+      '7': ['#####','....#','...#.','..#..','.#...','.#...','.#...'],
+      '8': ['.###.','#...#','#...#','.###.','#...#','#...#','.###.'],
+      '9': ['.###.','#...#','#...#','.####','....#','...#.','.##..'],
+      '/': ['....#','...#.','...#.','..#..','.#...','.#...','#....'],
+      'Б': ['####.','#....','#....','####.','#...#','#...#','####.'],
+      'ү': ['.....','.....','#...#','.#.#.','..#..','..#..','..#..'],
+      'г': ['.....','.....','#####','#....','#....','#....','#....'],
+      'і': ['..#..','.....','.##..','..#..','..#..','..#..','.###.'],
+      'н': ['.....','.....','#...#','#...#','#####','#...#','#...#'],
+      'Е': ['#####','#....','#....','####.','#....','#....','#####'],
+      'А': ['.###.','#...#','#...#','#####','#...#','#...#','#...#'],
+      'К': ['#...#','#..#.','#.#..','##...','#.#..','#..#.','#...#'],
+      'р': ['.....','.....','####.','#...#','####.','#....','#....'],
+      'т': ['.....','.....','#####','..#..','..#..','..#..','..#..'],
+      'е': ['.....','.....','.###.','#...#','#####','#....','.###.'],
+      'ң': ['.....','.....','#..#.','#..#.','####.','#..#.','#..##'],
+      'ғ': ['.....','.....','#####','#....','###..','#....','#....'],
+      'ы': ['.....','.....','#...#','#...#','###.#','#.#.#','###.#'],
+      'к': ['.....','.....','#..#.','#.#..','##...','#.#..','#..#.'],
+      'з': ['.....','.....','.###.','....#','..##.','....#','.###.'],
+      'б': ['..##.','.#...','#....','####.','#...#','#...#','.###.'],
+      '.': ['.....','.....','.....','.....','.....','.##..','.##..'],
+      ' ': ['.....','.....','.....','.....','.....','.....','.....']
+    };
+    const dotText = (str, pitch, d, color, dimFrom, mode) => {
+      const dots = [];
+      let n = 0;
+      const chars = [...str];
+      chars.forEach((ch, ci) => {
+        const g = G[ch]; if (!g) return;
+        g.forEach((row, r) => [...row].forEach((v, c) => {
+          if (v !== '#') return;
+          const x = (ci * 6 + c) * pitch, y = r * pitch;
+          const op = dimFrom != null && ci >= dimFrom ? 0.35 : 1;
+          let anim = '';
+          if (mode === 'in') anim = ' animation: aptaFade 0.5s ease both; animation-delay: ' + (n * 9) + 'ms;';
+          if (mode === 'wave') anim = ' animation: aptaWave 0.9s cubic-bezier(.3,.7,.3,1) both; animation-delay: ' + ((ci * 6 + c) * 28 + r * 10) + 'ms;';
+          n++;
+          dots.push({ style: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; width: ' + d + 'px; height: ' + d + 'px; border-radius: 50%; background: ' + color + '; opacity: ' + op + ';' + anim });
+        }));
+      });
+      return { dots, box: 'position: relative; display: block; width: ' + ((chars.length * 6 - 1) * pitch) + 'px; height: ' + (7 * pitch) + 'px;' };
+    };
+    const now = new Date(); const WD = ['Жексенбі', 'Дүйсенбі', 'Сейсенбі', 'Сәрсенбі', 'Бейсенбі', 'Жұма', 'Сенбі']; const MN = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+    const T = this.TASKS; const left = T.map((t, i) => i).filter(i => !st.gone.find(g => g.i === i)); const top = left[0]; const card = top != null ? T[top] : null;
+    const doneN = st.gone.filter(g => g.k === 'done').length;
+    const dx = st.dx; const k = Math.min(1, Math.abs(dx) / 120);
+    const fly = st.fly;
+    const cardTr = fly ? 'translateX(' + (fly * 520) + 'px) rotate(' + (fly * 18) + 'deg)' : 'translateX(' + dx + 'px) rotate(' + (dx / 22) + 'deg)';
+    const G2 = 'background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.2); box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.28), 0 18px 40px rgba(0,0,0,0.45); backdrop-filter: blur(40px) saturate(160%); -webkit-backdrop-filter: blur(40px) saturate(160%);';
+    const endSwipe = (dir) => { const i = top; this.setState({ fly: dir, dx: 0, drag: false }); setTimeout(() => { this.setState({ fly: 0, gone: this.state.gone.concat({ i, k: dir > 0 ? 'done' : 'later' }) }); this.toast(dir > 0 ? '✓ Орындалды' : '→ Ертеңге ауысты'); }, 260); try { navigator.vibrate && navigator.vibrate(dir > 0 ? 18 : 10); } catch (e) {} };
+    const tileAt = (x, y) => { const el = document.elementFromPoint(x, y); const t = el && el.closest && el.closest('[data-sec]'); return t ? t.getAttribute('data-sec') : null; };
+    const go = (k2) => { this.setState({ navOn: false, hover: null, sy: 0 }); const n = { home: 'Бүгін', cal: 'Күнтізбе', note: 'Жазбалар', fin: 'Қаржы', search: 'Іздеу', user: 'Профиль' }[k2]; this.toast('→ ' + n + ' ашылады'); };
+    const tile = (k2) => 'position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; height: 132px; padding: 14px 16px 16px; box-sizing: border-box; cursor: pointer; transition: transform 0.18s ease, background 0.18s ease; ' + (st.hover === k2 ? 'background: ' + accent + '; color: #111111; transform: scale(1.04); border: 0.5px solid transparent;' : 'background: rgba(255,255,255,0.08); border: 0.5px solid rgba(255,255,255,0.14); color: #F5F4F1;');
+    const vals = {
+      accent,
+      dateLine: WD[now.getDay()] + ' · ' + now.getDate() + ' ' + MN[now.getMonth()],
+      title: dotText('Бүгін', 4, 3, '#F5F4F1', null, 'in'),
+      hasCard: !!card, allDone: !card,
+      card: card ? { title: card.title, when: card.when, sub: card.sub, hasSub: !!card.sub } : { title: '', when: '', sub: '', hasSub: false },
+      cardAria: card ? card.title + '. Оңға сырғытсаңыз — орындалды, солға — ертеңге' : '',
+      cardStyle: 'position: absolute; left: 0; right: 0; top: 0; bottom: 32px; z-index: 3; padding: 22px 24px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; touch-action: none; cursor: grab; ' + G2 + ' transform: ' + cardTr + '; transition: ' + (st.drag ? 'none' : 'transform 0.32s cubic-bezier(.2,.9,.3,1)') + ';',
+      tintStyle: 'position: absolute; inset: -1px; z-index: 5; display: flex; align-items: center; justify-content: ' + (dx >= 0 ? 'flex-start' : 'flex-end') + '; padding: 0 28px; pointer-events: none; opacity: ' + (fly ? 1 : k * 0.95) + '; background: ' + ((fly || dx) >= 0 ? accent : '#FF8A3D') + ';',
+      tintLabel: (fly || dx) >= 0 ? '✓ Орындалды' : 'Ертеңге →', tintLabelStyle: 'font-size: 26px; font-weight: 600; color: #111111;',
+      back: left.slice(1, 3).map((_, j) => 'position: absolute; left: ' + ((j + 1) * 12) + 'px; right: ' + ((j + 1) * 12) + 'px; top: ' + ((j + 1) * 16) + 'px; bottom: ' + (32 - (j + 1) * 16) + 'px; z-index: ' + (2 - j) + '; background: rgba(255,255,255,' + (0.1 - j * 0.03) + '); border: 0.5px solid rgba(255,255,255,' + (0.16 - j * 0.05) + '); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); transition: all 0.3s ease;').reverse(),
+      cDown: (e) => { this._c = { x: e.clientX, y: e.clientY, s: (e.currentTarget.getBoundingClientRect().width / e.currentTarget.offsetWidth) || 1 }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} this.setState({ drag: true }); },
+      cMove: (e) => { const c = this._c; if (!c) return; this.setState({ dx: (e.clientX - c.x) / c.s }); },
+      cUp: () => { const c = this._c; this._c = null; if (!c) return; const d = this.state.dx; if (Math.abs(d) > 110) endSwipe(d > 0 ? 1 : -1); else { if (Math.abs(d) < 6) this.toast('Тапсырма ашылады'); this.setState({ dx: 0, drag: false }); } },
+      cCancel: () => { this._c = null; this.setState({ dx: 0, drag: false }); },
+      prog: T.map((_, i) => { const g = st.gone.find(x => x.i === i); return 'flex: 1 1 0; height: 6px; border-radius: 3px; transition: background 0.3s ease; background: ' + (g ? (g.k === 'done' ? accent : '#FF8A3D') : 'rgba(255,255,255,0.16)') + ';'; }),
+      progText: doneN + ' / ' + T.length + ' орындалды', progAria: 'Бүгін ' + T.length + ' тапсырманың ' + doneN + ' орындалды',
+      hDown: (e) => { this._h = { y: e.clientY, x: e.clientX, open: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} },
+      hMove: (e) => { const h = this._h; if (!h) return; if (!h.open && h.y - e.clientY > 30) { h.open = true; this.setState({ navOn: true }); try { navigator.vibrate && navigator.vibrate(8); } catch (er) {} } if (h.open) { const t = tileAt(e.clientX, e.clientY); if (t !== this.state.hover) { this.setState({ hover: t }); if (t) try { navigator.vibrate && navigator.vibrate(6); } catch (er) {} } } },
+      hUp: (e) => { const h = this._h; this._h = null; if (!h) return; if (!h.open) { this.setState({ navOn: true }); return; } const t = this.state.hover; if (t) go(t); },
+      sDown: (e) => { this._s = { y: e.clientY, s: 1 }; }, sMove: (e) => { const s = this._s; if (!s) return; const d = e.clientY - s.y; if (d > 0) this.setState({ sy: d }); },
+      sUp: () => { this._s = null; if (this.state.sy > 90) this.setState({ navOn: false, sy: 0 }); else if (this.state.sy) this.setState({ sy: 0 }); },
+      sheetY: st.sy, sheetTr: st.sy && this._s ? 'none' : 'transform 0.3s cubic-bezier(.2,.9,.3,1)',
+      navOn: !!st.navOn, navClose: () => this.setState({ navOn: false, hover: null }),
+      pick_search: () => go('search'), pick_user: () => go('user'),
+      plus: () => this.toast('Жаңа тапсырма терезесі ашылады'),
+      toastOn: !!st.toast, toastText: st.toast || '', toastUndo: !!st.toast && (st.toast.indexOf('Орындалды') >= 0 || st.toast.indexOf('Ертеңге') >= 0),
+      undo: () => { clearTimeout(this._tt); this.setState({ gone: this.state.gone.slice(0, -1), toast: null }); }
+    };
+    vals.pick_home = () => go('home'); vals.tile_home = tile('home'); vals.pick_cal = () => go('cal'); vals.tile_cal = tile('cal'); vals.pick_note = () => go('note'); vals.tile_note = tile('note'); vals.pick_fin = () => go('fin'); vals.tile_fin = tile('fin');
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
