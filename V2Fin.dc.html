@@ -54,16 +54,9 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
     </sc-for>
   </div>
 
-  <sc-if value="{{navOn}}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{navClose}}" style="position: absolute; z-index: 38; inset: 0; background: rgba(5,5,7,0.5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: aptaFade 0.22s ease both"></div>
-    <nav aria-label="Бөлімдер" style="position: absolute; z-index: 39; right: 34px; bottom: 30px; width: 220px; height: 248px">
-      <div role="button" aria-label="Бүгін" data-sec="home" onClick="{{go_home}}" style="position: absolute; right: 0; top: 1px; height: 50px; padding: 0 20px 0 6px; border-radius: 25px; display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 17px; font-weight: 600; transform-origin: 100% 50%; background: radial-gradient(120% 120% at 30% -10%, rgb(212,84,184), transparent 70%), #1D0822; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.3), 0 0 0 0 transparent; animation: v2Pill 0.32s cubic-bezier(.2,.9,.3,1.2) 0.09s backwards; {{pill_home}}"><span style="width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.16)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span>Бүгін</div><div role="button" aria-label="Күнтізбе" data-sec="cal" onClick="{{go_cal}}" style="position: absolute; right: 0; top: 67px; height: 50px; padding: 0 20px 0 6px; border-radius: 25px; display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 17px; font-weight: 600; transform-origin: 100% 50%; background: radial-gradient(120% 120% at 30% -10%, rgb(82,102,240), transparent 70%), #0A0E2A; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.3), 0 0 0 0 transparent; animation: v2Pill 0.32s cubic-bezier(.2,.9,.3,1.2) 0.06s backwards; {{pill_cal}}"><span style="width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.16)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>Күнтізбе</div><div role="button" aria-label="Жазбалар" data-sec="note" onClick="{{go_note}}" style="position: absolute; right: 0; top: 133px; height: 50px; padding: 0 20px 0 6px; border-radius: 25px; display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 17px; font-weight: 600; transform-origin: 100% 50%; background: radial-gradient(120% 120% at 30% -10%, rgb(232,178,52), transparent 70%), #221A04; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.3), 0 0 0 0 transparent; animation: v2Pill 0.32s cubic-bezier(.2,.9,.3,1.2) 0.03s backwards; {{pill_note}}"><span style="width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.16)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3.5" width="13" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg></span>Жазбалар</div><div role="button" aria-label="Қаржы" data-sec="fin" onClick="{{go_fin}}" style="position: absolute; right: 0; top: 197px; height: 50px; padding: 0 20px 0 6px; border-radius: 25px; display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 17px; font-weight: 600; transform-origin: 100% 50%; background: radial-gradient(120% 120% at 30% -10%, rgb(60,198,184), transparent 70%), #05201D; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.3), 0 0 0 0 transparent; animation: v2Pill 0.32s cubic-bezier(.2,.9,.3,1.2) 0.00s backwards; {{pill_fin}}"><span style="width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.16)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="3.5"/><path d="M3.5 10.5h17M15.5 14.5h2"/></svg></span>Қаржы</div>
-    </nav>
-  </sc-if>
-  <div role="button" aria-label="Бөлімдер. Оң жақ шетте саусақты жоғары-төмен жүргізіңіз" onPointerDown="{{rDown}}" onPointerMove="{{rMove}}" onPointerUp="{{rUp}}" onPointerCancel="{{rUp}}" style="position: absolute; z-index: 40; right: 0; bottom: 30px; width: 34px; height: 248px; touch-action: none">
-    <span aria-hidden="true" style="position: absolute; right: 10px; top: 14px; bottom: 14px; width: 3px; border-radius: 2px; background: rgba(255,255,255,0.12)"></span>
-    <span style="position: absolute; right: 9px; top: 26px; {{rdot_home}}"></span><span style="position: absolute; right: 9px; top: 92px; {{rdot_cal}}"></span><span style="position: absolute; right: 9px; top: 158px; {{rdot_note}}"></span><span style="position: absolute; right: 9px; top: 222px; {{rdot_fin}}"></span>
-  </div>
+  <div aria-hidden="true" style="{{railStrip}}"></div>
+  <div aria-hidden="true" style="{{railPill}}">{{railName}}</div>
+  <div role="button" aria-label="Бөлімдер. Сәл солға тартып, жоғары-төмен жүргізіңіз" onPointerDown="{{rDown}}" onPointerMove="{{rMove}}" onPointerUp="{{rUp}}" onPointerCancel="{{rUp}}" style="{{railHit}}"></div>
   <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
     <div role="status" style="position: absolute; z-index: 70; left: 50%; bottom: 128px; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; min-height: 38px; box-sizing: border-box; border-radius: 26px; white-space: nowrap; font-size: 14px; animation: v2Toast 2.6s ease both; background: rgba(40,40,44,0.96); border: 0.5px solid rgba(255,255,255,0.2)">
       <span style="padding-right: 12px">{{toastText}}</span>
@@ -77,7 +70,7 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = Object.assign({ navOn: false, hover: null, sy: 0, toast: null, toastN: 0, addOn: false, addType: 'exp', addText: '', addAmt: '', addDay: 0, addTime: 0, addCol: 4, asy: 0 }, { ftab: 0, extra: [] });
+    this.state = Object.assign({ rOn: false, rY: 692, navOn: false, hover: null, sy: 0, toast: null, toastN: 0, addOn: false, addType: 'exp', addText: '', addAmt: '', addDay: 0, addTime: 0, addCol: 4, asy: 0 }, { ftab: 0, extra: [] });
 
   }
   toast(t) { clearTimeout(this._tt); this.setState({ toast: t, toastN: this.state.toastN + 1 }); this._tt = setTimeout(() => this.setState({ toast: null }), 2600); }
@@ -150,8 +143,7 @@ class Component extends DCLogic {
     const go = (k2) => { this.setState({ navOn: false, hover: null, sy: 0 }); if (k2 === 'fin') return;
       let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {}
       if (ok && PAGES[k2]) { window.location.href = PAGES[k2] + SUF + '.dc.html'; return; } this.toast(SECN[k2] + ' ашылады'); };
-    const RAILY = [26, 92, 158, 222]; const RK = ['home', 'cal', 'note', 'fin'];
-    const railAt = (y) => { const r = this._r; if (!r) return null; const ly = (y - r.top) / r.sc; let bi = 0, bd = 1e9; RAILY.forEach((v, i) => { const d = Math.abs(v - ly); if (d < bd) { bd = d; bi = i; } }); return bd < 60 ? RK[bi] : null; };
+    const RK = ['home', 'cal', 'note', 'fin']; const RT = 632, RH = 180; const RY = RK.map((_, i) => RT + i * RH / 3); const rOn = !!st.rOn; const py = rOn ? st.rY : RY[Math.max(0, RK.indexOf('fin'))];
     const secAt = (x, y) => { const el = document.elementFromPoint(x, y); const t = el && el.closest && el.closest('[data-sec]'); return t ? t.getAttribute('data-sec') : null; };
     const chip = (on) => 'height: 36px; padding: 0 15px; border-radius: 18px; display: inline-flex; align-items: center; flex: none; font-size: 14px; font-weight: 500; border: none; transition: background 0.2s ease, color 0.2s ease; ' + (on ? 'background: ' + accent + '; color: #111111;' : 'background: rgba(255,255,255,0.09); color: inherit;');
     const ADD_T = [{ k: 'task', n: 'Тапсырма', ph: 'Не істеу керек?' }, { k: 'note', n: 'Жазба', ph: 'Ойыңызды жазыңыз…' }, { k: 'exp', n: 'Шығын', ph: 'Неге жұмсадыңыз?' }];
@@ -160,9 +152,15 @@ class Component extends DCLogic {
     const bindv = (v) => (el) => { try { if (el && document.activeElement !== el && el.value !== (v || '')) el.value = v || ''; } catch (e) {} };
     const C = {
       accent, addRef: bindv(st.addText), amtRef: bindv(st.addAmt),
-      rDown: (e) => { this._r = { y: e.clientY, moved: false, top: e.currentTarget.getBoundingClientRect().top, sc: (e.currentTarget.getBoundingClientRect().height / 248) || 1 }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} const h = railAt(e.clientY); this.setState({ navOn: true, hover: h }); vib(8); },
-      rMove: (e) => { const r = this._r; if (!r) return; if (Math.abs(e.clientY - r.y) > 8) r.moved = true; const h = railAt(e.clientY); if (h !== this.state.hover) { this.setState({ hover: h }); vib(6); } },
-      rUp: () => { const r = this._r; this._r = null; if (!r) return; const h = this.state.hover; if (r.moved && h) { vib(10); setTimeout(() => go(h), 120); } else this.setState({ hover: null }); },
+      rDown: (e) => { const rc = e.currentTarget.getBoundingClientRect(); this._r = { x: e.clientX, y: e.clientY, sc: (rc.height / 52) || 1, y0: py, on: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} },
+      rMove: (e) => { const r = this._r; if (!r) return; const dx = (r.x - e.clientX) / r.sc, dy = (e.clientY - r.y) / r.sc; if (!r.on && (dx > 10 || Math.abs(dy) > 14)) { r.on = true; vib(8); }
+        if (r.on) { const ly = Math.max(RT, Math.min(RT + RH, r.y0 + dy)); let bi = 0, bd = 1e9; RY.forEach((v, i) => { const d = Math.abs(v - ly); if (d < bd) { bd = d; bi = i; } }); const h = RK[bi]; if (h !== this.state.hover) vib(6); this.setState({ rOn: true, rY: ly, hover: h }); } },
+      rUp: () => { const r = this._r; this._r = null; if (!r) return; if (r.on) { const h = this.state.hover; this.setState({ rOn: false, hover: null }); if (h && h !== 'fin') setTimeout(() => go(h), 140); return; }
+        this.setState({ rOn: true, rY: py, hover: 'fin' }); clearTimeout(this._rh); this._rh = setTimeout(() => this.setState({ rOn: false, hover: null }), 900); },
+      railPill: 'position: absolute; z-index: 41; right: ' + (rOn ? 24 : 8) + 'px; top: ' + (py - 15).toFixed(1) + 'px; height: 30px; padding: 0 13px; border-radius: 15px; display: flex; align-items: center; white-space: nowrap; font-size: 13px; font-weight: 600; pointer-events: none; background: #F5F4F1; color: #111111; transform: scale(' + (rOn ? 1.08 : 1) + '); transform-origin: 100% 50%; transition: right 0.25s cubic-bezier(.2,.9,.3,1), transform 0.2s ease, top ' + (rOn && this._r ? '0.05s linear' : '0.35s cubic-bezier(.2,.9,.3,1)') + ';',
+      railName: SECN[rOn ? (st.hover || 'fin') : 'fin'],
+      railStrip: 'position: absolute; z-index: 40; right: 8px; top: ' + (RT - 16) + 'px; width: 5px; height: ' + (RH + 32) + 'px; border-radius: 3px; pointer-events: none; background: #F5F4F1; opacity: ' + (rOn ? 0.85 : 0) + '; transform: translateX(' + (rOn ? 0 : 14) + 'px); transition: opacity 0.2s ease, transform 0.25s cubic-bezier(.2,.9,.3,1);',
+      railHit: 'position: absolute; z-index: 42; right: 0; top: ' + (py - 26).toFixed(1) + 'px; width: 104px; height: 52px; touch-action: none;',
       navOn: !!st.navOn, navClose: () => this.setState({ navOn: false, hover: null, sy: 0 }),
       plus: () => this.setState({ addOn: true, asy: 0, addText: '', addAmt: '', addType: 'exp' }),
       toastOn: !!st.toast, toastText: st.toast || '',
@@ -183,9 +181,7 @@ class Component extends DCLogic {
       aUp: () => { const a = this._a; this._a = null; if (!a) return; if (this.state.asy > 90) this.setState({ addOn: false, asy: 0 }); else this.setState({ asy: 0 }); },
       addOuter: 'left: 0; top: 0; transform: translateY(' + st.asy + 'px); transition: ' + (this._a ? 'none' : 'transform 0.3s cubic-bezier(.2,.9,.3,1)') + '; animation: v2Sheet 0.42s cubic-bezier(.2,.9,.3,1.04) backwards;'
     };
-    for (const k2 of ['home', 'cal', 'note', 'fin']) { const on = st.hover === k2, here = k2 === 'fin'; C['go_' + k2] = () => { vib(8); go(k2); };
-      C['pill_' + k2] = 'transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), opacity 0.18s ease; transform: ' + (on ? 'translateX(-10px) scale(1.08)' : 'none') + '; opacity: ' + (st.hover && !on ? 0.55 : 1) + ';' + (here ? ' outline: 1.5px solid ' + accent + '; outline-offset: 2px;' : '');
-      C['rdot_' + k2] = 'width: 7px; height: ' + (here ? 18 : 7) + 'px; margin-top: ' + (here ? -9 : -3.5) + 'px; border-radius: 4px; margin-right: -2px; transition: background 0.2s ease; background: ' + (on ? accent : here ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.35)') + ';'; }
+
 
 
     const segOf = (names, cur, pick) => ({
