@@ -58,8 +58,7 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
   </sc-if>
 
   <div role="switch" aria-checked="true" aria-label="Қараңғы режим" onClick="{{thmTap}}" style="position: absolute; z-index: 46; left: 28px; top: 44px; width: 20px; height: 54px; border-radius: 10px; cursor: pointer">
-    <span aria-hidden="true" style="{{thmTop}}"></span>
-    <span aria-hidden="true" style="{{thmBot}}"></span>
+    <span aria-hidden="true" style="{{thmPlate}}"><span style="{{thmSlT}}"></span><span style="{{thmSlB}}"></span><span style="{{thmRgT}}"></span><span style="{{thmRgB}}"></span></span>
   </div>
   <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
     <div role="status" style="position: absolute; z-index: 70; left: 50%; bottom: 128px; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; min-height: 38px; box-sizing: border-box; border-radius: 26px; white-space: nowrap; font-size: 14px; animation: v2Toast 2.6s ease both; background: rgba(40,40,44,0.96); border: 0.5px solid rgba(255,255,255,0.2)">
@@ -201,12 +200,14 @@ class Component extends DCLogic {
     const secPill = (k2) => { const on = st.hover === k2; return 'transform: ' + (on ? 'translateX(8px) scale(1.06)' : 'none') + '; background: ' + (on ? '#F5F4F1' : 'rgba(255,255,255,0.1)') + '; color: ' + (on ? '#111111' : 'inherit') + ';'; };
     const bindv = (v) => (el) => { try { if (el && document.activeElement !== el && el.value !== (v || '')) el.value = v || ''; } catch (e) {} };
     const KN = '#2A2A2E'; const KDOWN = false ? !st.thmFlip : !!st.thmFlip;
-    const half = (up, isTop) => 'position: absolute; left: 0; width: 20px; height: 27px; ' + (isTop ? 'top: 0; border-radius: 10px 10px 0 0;' : 'bottom: 0; border-radius: 0 0 10px 10px;') + ' '
-      + (up ? 'background: linear-gradient(' + (isTop ? '0deg' : '180deg') + ', ' + KN + ', ' + KN + ' 75%, #1E1E22); transform: translate(0.5px, ' + (isTop ? '-0.5px' : '0.5px') + '); box-shadow: -5px ' + (isTop ? '0px' : '4px') + ' 7px rgba(0,0,0,0.22), 0 ' + (isTop ? '-1.2px' : '1.2px') + ' 0 0 #FF7A2E, 0 ' + (isTop ? '-2px' : '2px') + ' 6px rgba(255,122,46,0.45);'
-          : 'background: #151518; transform: none; box-shadow: inset 0.75px 0 0 rgba(245,244,241,0.7), inset -0.75px 0 0 rgba(245,244,241,0.7), inset 0 ' + (isTop ? '0.75px' : '-0.75px') + ' 0 rgba(245,244,241,0.7), inset 0 ' + (isTop ? '3px' : '-3px') + ' 4px rgba(0,0,0,0.06);')
-      + ' transition: transform 0.32s cubic-bezier(.4,0,.2,1) ' + (up ? '0.12s' : '0s') + ', box-shadow 0.32s cubic-bezier(.4,0,.2,1) ' + (up ? '0.12s' : '0s') + ', background 0.25s ease ' + (up ? '0.12s' : '0s') + ';';
+    const TR = 'transition: transform 0.4s cubic-bezier(.4,0,.2,1), box-shadow 0.4s cubic-bezier(.4,0,.2,1), opacity 0.4s ease;';
+    const rk = {
+      plate: 'position: absolute; inset: 0; border-radius: 10px; overflow: hidden; background: #151518; transform-origin: 50% 50%; transform: perspective(60px) rotateX(' + (KDOWN ? '9deg' : '-9deg') + '); box-shadow: ' + (KDOWN ? '-4px 4px 7px rgba(0,0,0,0.2), 0 1.2px 0 0 #FF7A2E, 0 2px 6px rgba(255,122,46,0.45)' : '-4px -2px 7px rgba(0,0,0,0.2), 0 -1.2px 0 0 #FF7A2E, 0 -2px 6px rgba(255,122,46,0.45)') + '; ' + TR,
+      slope: (isTop) => 'position: absolute; inset: 0; background: linear-gradient(' + (isTop ? '0deg' : '180deg') + ', rgba(0,0,0,0) 48%, ' + KN + ' 100%); opacity: ' + ((isTop ? !KDOWN : KDOWN) ? 1 : 0) + '; ' + TR,
+      ring: (isTop) => 'position: absolute; inset: 0; border-radius: 10px; pointer-events: none; box-shadow: inset 0 0 0 0.75px rgba(245,244,241,0.7), inset 0 ' + (isTop ? '3px' : '-3px') + ' 4px rgba(0,0,0,0.06); -webkit-mask-image: linear-gradient(' + (isTop ? '180deg' : '0deg') + ', #000 40%, transparent 56%); mask-image: linear-gradient(' + (isTop ? '180deg' : '0deg') + ', #000 40%, transparent 56%); opacity: ' + ((isTop ? KDOWN : !KDOWN) ? 1 : 0) + '; ' + TR,
+    };
     const C = {
-      thmTop: half(!KDOWN, true), thmBot: half(KDOWN, false),
+      thmPlate: rk.plate, thmSlT: rk.slope(true), thmSlB: rk.slope(false), thmRgT: rk.ring(true), thmRgB: rk.ring(false),
       thmTap: () => { if (this._thm) return; this._thm = true; vib(12); this.setState({ thmFlip: true });
         setTimeout(() => { let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {} if (ok) { const p = window.location.pathname; window.location.href = false ? p.replace('Light.dc.html', '.dc.html') : p.replace('.dc.html', 'Light.dc.html'); } else setTimeout(() => { this._thm = false; this.setState({ thmFlip: false }); }, 900); }, 520); },
       accent, sp_home: secPill('home'), sp_cal: secPill('cal'), sp_note: secPill('note'), sp_fin: secPill('fin'), go_home: () => go('home'), go_cal: () => go('cal'), go_note: () => go('note'), go_fin: () => go('fin'), addRef: bindv(st.addText), amtRef: bindv(st.addAmt),
