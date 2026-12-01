@@ -57,7 +57,7 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
     </nav>
   </sc-if>
 
-  <div role="switch" aria-checked="true" aria-label="Қараңғы режим" onClick="{{thmTap}}" style="position: absolute; z-index: 46; left: 28px; top: 44px; width: 20px; height: 54px; border-radius: 10px; box-shadow: inset 0 0 0 0.75px rgba(245,244,241,0.78); cursor: pointer">
+  <div role="switch" aria-checked="true" aria-label="Қараңғы режим" onClick="{{thmTap}}" style="position: absolute; z-index: 46; left: 28px; top: 44px; width: 20px; height: 54px; border-radius: 10px; cursor: pointer">
     <span aria-hidden="true" style="{{thmTop}}"></span>
     <span aria-hidden="true" style="{{thmBot}}"></span>
   </div>
@@ -201,10 +201,10 @@ class Component extends DCLogic {
     const secPill = (k2) => { const on = st.hover === k2; return 'transform: ' + (on ? 'translateX(8px) scale(1.06)' : 'none') + '; background: ' + (on ? '#F5F4F1' : 'rgba(255,255,255,0.1)') + '; color: ' + (on ? '#111111' : 'inherit') + ';'; };
     const bindv = (v) => (el) => { try { if (el && document.activeElement !== el && el.value !== (v || '')) el.value = v || ''; } catch (e) {} };
     const KN = '#2A2A2E'; const KDOWN = false ? !st.thmFlip : !!st.thmFlip;
-    const half = (up, isTop) => 'position: absolute; left: 0; width: 20px; height: 27px; ' + (isTop ? 'top: 0; border-radius: 10px 10px 0 0;' : 'bottom: 0; border-radius: 0 0 10px 10px;') + ' transform-origin: 50% ' + (isTop ? '100%' : '0') + '; '
-      + (up ? 'background: linear-gradient(' + (isTop ? '0deg' : '180deg') + ', ' + KN + ', ' + KN + ' 70%, #1E1E22); transform: translate(1px, -1px); box-shadow: -5px ' + (isTop ? '1px' : '4px') + ' 7px rgba(0,0,0,0.22), 0 ' + (isTop ? '-1.2px' : '1.2px') + ' 0 0 #FF7A2E, 0 ' + (isTop ? '-2px' : '2px') + ' 6px rgba(255,122,46,0.45);'
-          : 'background: transparent; transform: none; box-shadow: none;')
-      + ' transition: transform 0.32s cubic-bezier(.4,0,.2,1) ' + (up ? '0.1s' : '0s') + ', box-shadow 0.32s cubic-bezier(.4,0,.2,1) ' + (up ? '0.1s' : '0s') + ', background 0.25s ease ' + (up ? '0.1s' : '0s') + ';';
+    const half = (up, isTop) => 'position: absolute; left: 0; width: 20px; height: 27px; ' + (isTop ? 'top: 0; border-radius: 10px 10px 0 0;' : 'bottom: 0; border-radius: 0 0 10px 10px;') + ' '
+      + (up ? 'background: linear-gradient(' + (isTop ? '0deg' : '180deg') + ', ' + KN + ', ' + KN + ' 75%, #1E1E22); transform: translate(0.5px, ' + (isTop ? '-0.5px' : '0.5px') + '); box-shadow: -5px ' + (isTop ? '0px' : '4px') + ' 7px rgba(0,0,0,0.22), 0 ' + (isTop ? '-1.2px' : '1.2px') + ' 0 0 #FF7A2E, 0 ' + (isTop ? '-2px' : '2px') + ' 6px rgba(255,122,46,0.45);'
+          : 'background: #151518; transform: none; box-shadow: inset 0.75px 0 0 rgba(245,244,241,0.7), inset -0.75px 0 0 rgba(245,244,241,0.7), inset 0 ' + (isTop ? '0.75px' : '-0.75px') + ' 0 rgba(245,244,241,0.7), inset 0 ' + (isTop ? '3px' : '-3px') + ' 4px rgba(0,0,0,0.06);')
+      + ' transition: transform 0.32s cubic-bezier(.4,0,.2,1) ' + (up ? '0.12s' : '0s') + ', box-shadow 0.32s cubic-bezier(.4,0,.2,1) ' + (up ? '0.12s' : '0s') + ', background 0.25s ease ' + (up ? '0.12s' : '0s') + ';';
     const C = {
       thmTop: half(!KDOWN, true), thmBot: half(KDOWN, false),
       thmTap: () => { if (this._thm) return; this._thm = true; vib(12); this.setState({ thmFlip: true });
