@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Апта v2 — Жазбалар</title>
+<meta name="theme-color" content="#16110D">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="v2.webmanifest">
+<link rel="icon" href="icon-192.png">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@200;300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
+textarea::placeholder,input::placeholder{color:#B8A694}
+*::-webkit-scrollbar{display:none}
+button{transition-property:scale,transform,background,opacity,color,height;}
+button:active{scale:0.96}
+[data-rp]{position:relative;overflow:hidden}
+[data-ph]:empty:before{content:attr(data-ph);opacity:.45;pointer-events:none}
+[contenteditable] ul{padding-left:22px;margin:6px 0}
+[contenteditable] a{color:inherit}
+@keyframes aptaFade{from{opacity:0}to{opacity:1}}
+@keyframes v2Up{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes v2Sheet{from{transform:translateY(110%)}to{transform:none}}
+@keyframes v2Panel{from{transform:translateY(100%)}to{transform:none}}
+@keyframes v2Nudge{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(14px) rotate(1.2deg)}60%{transform:translateX(-10px) rotate(-.8deg)}}
+@keyframes v2Pill{from{opacity:0;transform:translateX(-24px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes v2Jig{0%{transform:rotate(-1.6deg)}100%{transform:rotate(1.6deg)}}
+@keyframes v2Echo{0%{opacity:0;transform:translateY(0)}25%{opacity:0.4}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes v2Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes v2BobD{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes v2Grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes v2Pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes v2Rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes v2Spring{0%{transform:translateY(110%)}50%{transform:translateY(-2.2%)}72%{transform:translateY(.9%)}88%{transform:translateY(-.3%)}100%{transform:translateY(0)}}
+@keyframes v2Zoom{0%{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes v2Shake0{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes v2Shake1{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes v2Check{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes v2Ripple{from{transform:translate(-50%,-50%) scale(0);opacity:.38}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes v2Conf{0%{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@keyframes v2Reveal{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes v2Morph{0%{clip-path:circle(28px at var(--mx) var(--my))}100%{clip-path:circle(150% at var(--mx) var(--my))}}
+@keyframes v2SrMorph{from{clip-path:inset(0 0 0 calc(100% - 52px) round 26px)}to{clip-path:inset(0 0 0 0 round 26px)}}
+@keyframes v2Drift0{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
+@keyframes v2Drift1{0%{transform:translate(0,0) scale(1.05)}100%{transform:translate(-36px,24px) scale(.94)}}
+@keyframes v2Drift2{0%{transform:translate(0,0) scale(.96)}100%{transform:translate(28px,-34px) scale(1.08)}}
+@keyframes v2Leaf{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:0}18%{opacity:var(--o)}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:0}}
+@media (prefers-reduced-motion: reduce){[data-amb]{animation:none!important}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@keyframes v2Heat{0%{transform:translateY(0) scale(.9);opacity:0}30%{opacity:var(--ho)}100%{transform:translateY(-620px) scale(1.25);opacity:0}}
+@keyframes v2Ember{0%,100%{transform:scale(1);box-shadow:0 6px 18px rgba(255,107,43,.35)}50%{transform:scale(1.035);box-shadow:0 8px 30px rgba(255,107,43,.6)}}
+@keyframes v2EmberBar{0%,100%{box-shadow:0 0 6px rgba(251,191,36,.35)}50%{box-shadow:0 0 14px rgba(255,107,43,.7)}}
+@keyframes v2Spark{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+@keyframes v2Glow{0%{transform:scale(1)}100%{transform:scale(1.12) translate(10px,-8px);filter:blur(80px)}}
+@keyframes v2Sheen{0%{transform:translateX(0)}100%{transform:translateX(1000px)}}
+@keyframes v2Twinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.2)}}
+@keyframes v2RingOut{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes v2Tap{0%,100%{transform:scale(1);opacity:.9}20%{transform:scale(.78);opacity:1}35%{transform:scale(1.05)}55%{transform:scale(.78)}70%{transform:scale(1.1);opacity:.6}}
+@keyframes v2ObFloat{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-10px) rotate(-1deg)}}
+@keyframes v2ObSwipe{0%,15%{transform:translateX(0) rotate(0)}45%,60%{transform:translateX(70px) rotate(6deg)}85%,100%{transform:translateX(0) rotate(0)}}
+@keyframes v2Toast{0%{opacity:0;transform:translate(-50%,16px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
+</style>
+</helmet>
+<div data-stage="1" style="width: 390px; height: 844px; position: relative; overflow: hidden; overflow: clip; background: #16110D; font-family: 'Onest', system-ui, sans-serif; font-weight: 300; color: #F4EADF; user-select: none; -webkit-user-select: none; touch-action: none">
+  <div aria-hidden="true" data-amb="1" style="position: absolute; left: -80px; top: 30px; width: 320px; height: 320px; border-radius: 50%; background: #F2C17D; opacity: 0.09; filter: blur(70px); animation: v2Glow 9s ease-in-out -0.0s infinite alternate"></div>
+  <div aria-hidden="true" data-amb="1" style="position: absolute; left: 170px; top: 180px; width: 300px; height: 300px; border-radius: 50%; background: #E8956A; opacity: 0.09; filter: blur(70px); animation: v2Glow 11s ease-in-out -2.5s infinite alternate"></div>
+  <div aria-hidden="true" data-amb="1" style="position: absolute; left: -110px; top: 420px; width: 300px; height: 300px; border-radius: 50%; background: #DE8C8C; opacity: 0.09; filter: blur(70px); animation: v2Glow 10s ease-in-out -5.0s infinite alternate"></div>
+  <div aria-hidden="true" data-amb="1" style="position: absolute; left: 180px; top: 580px; width: 300px; height: 300px; border-radius: 50%; background: #F2C17D; opacity: 0.09; filter: blur(70px); animation: v2Glow 12s ease-in-out -7.5s infinite alternate"></div>
+  <div aria-hidden="true" data-amb="1" style="position: absolute; left: -60px; top: 700px; width: 320px; height: 320px; border-radius: 50%; background: #E0875A; opacity: 0.09; filter: blur(70px); animation: v2Glow 9.5s ease-in-out -10.0s infinite alternate"></div>
+  
+  <header style="position: absolute; z-index: 6; left: 26px; right: 26px; top: 108px; display: flex; flex-direction: column; gap: 14px; transform-origin: 0 0; {{hdrSt}}">
+    <span style="font-size: 14px; color: #B8A694">{{dateLine}}</span>
+    <span style="font-size: 27px; font-weight: 300; letter-spacing: -0.5px; line-height: 1.1">Жазбалар</span>
+  </header>
+
+  <div ref="{{nScRef}}" onScroll="{{nScroll}}" style="position: absolute; z-index: 5; left: 16px; top: 168px; width: 358px; height: 556px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 14px, #000 93%, transparent)">
+    <div style="position: relative; padding-top: 12px; {{pullSt}}">
+      <div style="position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 6px 16px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 28px); grid-auto-columns: max-content; gap: 6px; overflow-x: auto; touch-action: pan-x pan-y">
+        <sc-for list="{{folders}}" as="f" hint-placeholder-count="4"><button aria-pressed="{{f.on}}" onClick="{{f.tap}}" style="{{f.style}}"><span>{{f.n}}</span><span style="opacity: 0.55">{{f.c}}</span></button></sc-for>
+        <sc-if value="{{fAdding}}" hint-placeholder-val="{{ false }}"><input aria-label="Жаңа папка атауы" placeholder="Папка атауы" ref="{{fAddRef}}" onKeyDown="{{fAddKey}}" onBlur="{{fAddBlur}}" enterkeyhint="done" style="height: 28px; width: 120px; flex: none; box-sizing: border-box; padding: 0 12px; border: none; border-radius: 14px; outline: none; background: rgba(255,255,255,0.16); color: inherit; font: 300 12.5px 'Onest', system-ui, sans-serif; animation: v2Pop 0.35s ease backwards"></sc-if>
+        <button aria-label="Жаңа папка" onClick="{{fAdd}}" style="height: 28px; width: 34px; flex: none; border: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.09)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div role="list" style="position: relative; margin-top: 8px; height: {{gridH}}px; transition: height 0.4s ease">
+        <sc-for list="{{cards}}" as="n" hint-placeholder-count="4">
+          <div role="listitem" aria-label="{{n.aria}}" onPointerDown="{{n.down}}" onPointerMove="{{n.move}}" onPointerUp="{{n.up}}" onPointerCancel="{{n.up}}" style="{{n.outer}}">
+            <div style="{{n.bg}}"><span aria-hidden="true" style="{{n.pat}}"></span></div>
+            <sc-if value="{{n.sel}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; z-index: 2; right: 12px; bottom: 12px; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #111111; background: {{accent}}; animation: v2Pop 0.34s cubic-bezier(.25,.85,.3,1.04) backwards"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></sc-if>
+            <div style="position: absolute; inset: 0; padding: 22px 22px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; {{n.font}}">
+              <span style="display: flex; gap: 6px; align-items: flex-start"><span style="flex: 1 1 auto; font-size: 15px; font-weight: 400; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">{{n.title}}</span><sc-if value="{{n.pinned}}" hint-placeholder-val="{{ false }}"><span style="display: flex; opacity: 0.7; transform: rotate(35deg)"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3z"/><path d="M12 14v6"/></svg></span></sc-if></span>
+              <span style="font-size: 12.5px; line-height: 1.5; color: #B8A694; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden">{{n.text}}</span><span style="flex: 1 1 auto"></span>
+              <span style="font-size: 11px; color: #B8A694">{{n.meta}}</span>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{emptyF}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-size: 14px; color: #B8A694">Бұл папкада әзірге жазба жоқ</span></sc-if>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{selOn}}" hint-placeholder-val="{{ false }}">
+    <div role="toolbar" aria-label="Таңдалған жазбалар" style="position: absolute; z-index: 9; left: 16px; right: 16px; top: 104px; height: 54px; padding: 0 6px; box-sizing: border-box; border-radius: 27px; background: rgba(32,24,18,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 8px 28px rgba(0,0,0,0.14); display: flex; align-items: center; gap: 4px; animation: v2Zoom 0.34s cubic-bezier(.25,.85,.3,1.04) backwards">
+      <button aria-label="Таңдауды жабу" onClick="{{selX}}" style="width: 42px; height: 42px; border: none; border-radius: 21px; display: flex; align-items: center; justify-content: center; color: inherit; background: transparent; font-size: 20px">✕</button>
+      <span style="flex: 1 1 auto; font-size: 15px; font-weight: 500">{{selN}}</span>
+      <button aria-label="Бекіту" onClick="{{selPin}}" style="width: 42px; height: 42px; border: none; border-radius: 21px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.1)"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3z"/><path d="M12 14v6"/></svg></button>
+      <button aria-label="Папкаға жылжыту" onClick="{{selFold}}" style="width: 42px; height: 42px; border: none; border-radius: 21px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.1)"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></button>
+      <button aria-label="Өшіру" onClick="{{selDel}}" style="width: 42px; height: 42px; border: none; border-radius: 21px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: #E25A6E"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/></svg></button>
+    </div>
+    <sc-if value="{{nFoldOn}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; z-index: 10; right: 64px; top: 164px; min-width: 170px; padding: 8px; border-radius: 26px; background: rgba(32,24,18,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 10px 40px rgba(0,0,0,0.18); display: flex; flex-direction: column; transform-origin: 80% 0; animation: v2Zoom 0.26s ease backwards">
+      <sc-for list="{{selFolders}}" as="o" hint-placeholder-count="3"><button role="menuitem" onClick="{{o.tap}}" style="height: 42px; padding: 0 16px; border: none; border-radius: 21px; text-align: left; font: 300 15px 'Onest', system-ui, sans-serif; color: inherit; background: transparent">{{o.n}}</button></sc-for></div></sc-if>
+  </sc-if>
+  <button aria-label="Жаңа жазба" data-rp="1" onClick="{{newNote}}" style="position: absolute; z-index: 47; right: 22px; bottom: 44px; width: 58px; height: 58px; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #111111; background: #F2C17D; box-shadow: 0 10px 30px rgba(232,149,106,0.32); animation: v2Pop 0.57s cubic-bezier(.25,.85,.3,1.04) 0.2s backwards"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5l4 4L8.5 19.5 4 20l.5-4.5z"/><path d="M13.5 6.5l4 4"/></svg></button>
+
+  <div role="button" aria-label="Бөлімдер. Төменнен жоғары сырғытыңыз" onPointerDown="{{hDown}}" onPointerMove="{{hMove}}" onPointerUp="{{hUp}}" onPointerCancel="{{hUp}}" style="position: absolute; z-index: 45; left: 0; right: 0; bottom: 26px; height: 72px; touch-action: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 19px; box-sizing: border-box">
+    <span style="display: flex; color: rgba(255,255,255,0.75)"><svg aria-hidden="true" width="36" height="30" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="overflow: visible"><path d="M5 25 18 18l13 7" style="opacity: 0.55"/><path d="M5 25 18 18l13 7" style="animation: v2Echo 2.4s ease-out infinite"/><path d="M5 25 18 18l13 7" style="animation: v2Echo 2.4s ease-out 0.8s infinite"/></svg></span>
+  </div>
+  <sc-if value="{{navOn}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{navClose}}" style="position: absolute; z-index: 38; inset: 0; background: rgba(14,10,8,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: aptaFade 0.22s ease both"></div>
+    <nav aria-label="Бөлімдер" style="position: absolute; z-index: 39; left: 22px; bottom: 98px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+      <div role="button" aria-label="Бүгін" data-sec="home" onClick="{{go_home}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.22); transform-origin: 0 50%; transition: transform 0.21s cubic-bezier(.25,.85,.3,1.04), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.34s cubic-bezier(.25,.85,.3,1.04) 0.12s backwards; {{sp_home}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span>Бүгін</div><div role="button" aria-label="Күнтізбе" data-sec="cal" onClick="{{go_cal}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.22); transform-origin: 0 50%; transition: transform 0.21s cubic-bezier(.25,.85,.3,1.04), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.34s cubic-bezier(.25,.85,.3,1.04) 0.08s backwards; {{sp_cal}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>Күнтізбе</div><div role="button" aria-label="Әдеттер" data-sec="habit" onClick="{{go_habit}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.22); transform-origin: 0 50%; transition: transform 0.21s cubic-bezier(.25,.85,.3,1.04), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.34s cubic-bezier(.25,.85,.3,1.04) 0.04s backwards; {{sp_habit}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg></span>Әдеттер</div><div role="button" aria-label="Жазбалар" data-sec="note" onClick="{{go_note}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.22); transform-origin: 0 50%; transition: transform 0.21s cubic-bezier(.25,.85,.3,1.04), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.34s cubic-bezier(.25,.85,.3,1.04) 0.00s backwards; {{sp_note}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{accent}}"></span><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5l4 4L8.5 19.5 4 20l.5-4.5z"/><path d="M13.5 6.5l4 4"/></svg></span>Жазбалар</div><div role="button" aria-label="Қаржы" data-sec="fin" onClick="{{go_fin}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.22); transform-origin: 0 50%; transition: transform 0.21s cubic-bezier(.25,.85,.3,1.04), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.34s cubic-bezier(.25,.85,.3,1.04) -0.04s backwards; {{sp_fin}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="3.5"/><path d="M3.5 10.5h17M15.5 14.5h2"/></svg></span>Қаржы</div>
+    </nav>
+  </sc-if>
+
+  <div role="switch" aria-checked="true" aria-label="Қараңғы режим" onClick="{{thmTap}}" style="position: absolute; z-index: 46; left: 29px; top: 48px; width: 17px; height: 46px; border-radius: 8.5px; cursor: pointer">
+    <span aria-hidden="true" style="{{thmPlate}}"><span style="{{thmSlT}}"></span><span style="{{thmSlB}}"></span><span style="{{thmRgT}}"></span><span style="{{thmRgB}}"></span></span>
+  </div>
+
+  <div style="position: absolute; z-index: 46; right: 22px; top: 49px; display: flex; gap: 10px">
+    <button aria-label="Іздеу" onClick="{{srOpen}}" style="width: 44px; height: 44px; border: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.1); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.16)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></button>
+    <button aria-label="Профиль" onClick="{{profTap}}" style="width: 44px; height: 44px; border: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.1); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.16)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></button>
+  </div>
+  <sc-if value="{{srOn}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{srClose}}" style="position: absolute; z-index: 64; inset: 0; background: rgba(14,10,8,0.55); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); animation: aptaFade 0.22s ease both"></div>
+    <div role="search" style="position: absolute; z-index: 65; left: 16px; right: 16px; top: 44px; display: flex; flex-direction: column; gap: 14px; animation: v2Up 0.37s cubic-bezier(.25,.85,.3,1.04) backwards">
+      <div style="display: flex; gap: 10px; align-items: center">
+        <div style="flex: 1 1 auto; min-width: 0; height: 52px; border-radius: 26px; display: flex; align-items: center; gap: 10px; padding: 0 18px; box-sizing: border-box; animation: v2SrMorph 0.42s cubic-bezier(.3,.8,.3,1) both; background: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.18)">
+          <span style="display: flex; opacity: 0.6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
+          <input aria-label="Іздеу" placeholder="Іздеу" ref="{{srRef}}" onInput="{{srIn}}" style="flex: 1 1 auto; min-width: 0; border: none; outline: none; background: transparent; color: inherit; font: 300 17px 'Onest', system-ui, sans-serif; padding: 0">
+        </div>
+        <button aria-label="Жабу" onClick="{{srX}}" style="height: 52px; padding: 0 6px; border: none; background: transparent; font-size: 15px; color: #B8A694">Жабу</button>
+      </div>
+      <sc-if value="{{srHint}}" hint-placeholder-val="{{ true }}"><span style="padding: 0 18px; font-size: 14px; color: #B8A694">Тапсырма, жазба, қаржы бойынша іздеу</span></sc-if>
+      <sc-if value="{{srEmpty}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 18px; font-size: 14px; color: #B8A694">Ештеңе табылмады</span></sc-if>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{srRes}}" as="r" hint-placeholder-count="0">
+          <div role="button" aria-label="{{r.t}}" onClick="{{r.tap}}" style="{{r.anim}} height: 58px; border-radius: 29px; display: flex; align-items: center; gap: 12px; padding: 0 18px 0 10px; background: rgba(255,255,255,0.08); cursor: pointer">
+            <span style="width: 38px; height: 38px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1)"><sc-if value="{{r.is_home}}" hint-placeholder-val="{{ true }}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span></sc-if><sc-if value="{{r.is_cal}}" hint-placeholder-val="{{ false }}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span></sc-if><sc-if value="{{r.is_note}}" hint-placeholder-val="{{ false }}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5l4 4L8.5 19.5 4 20l.5-4.5z"/><path d="M13.5 6.5l4 4"/></svg></span></sc-if><sc-if value="{{r.is_fin}}" hint-placeholder-val="{{ false }}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="3.5"/><path d="M3.5 10.5h17M15.5 14.5h2"/></svg></span></sc-if></span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.t}}</span><span style="font-size: 12px; color: #B8A694">{{r.m}}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{prOn}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Профиль" style="position: absolute; z-index: 66; inset: 0; background: #16110D; overflow-y: auto; transform-origin: 340px 70px; animation: v2Zoom 0.52s cubic-bezier(.25,.85,.3,1.04) backwards">
+      <div style="padding: 44px 16px 40px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px; height: 48px">
+          <button aria-label="Жабу" onClick="{{prClose}}" style="width: 44px; height: 44px; border: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.1)"><svg style="transform: rotate(90deg)" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <span style="font-size: 17px; font-weight: 500">Профиль</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 0 8px; animation: v2Rise 0.45s ease 0.08s backwards">
+          <button aria-label="Профиль суретін өзгерту" onClick="{{prAvaTap}}" style="width: 104px; height: 104px; border: none; border-radius: 50%; padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; font: 300 44px 'Onest', system-ui, sans-serif; color: #111111; {{prAvaSt}}">{{prInit}}</button>
+          <input aria-label="Атыңыз" ref="{{prNameRef}}" onInput="{{prNameIn}}" enterkeyhint="done" onKeyDown="{{prNameKey}}" style="width: 260px; text-align: center; border: none; outline: none; background: transparent; color: inherit; font: 300 24px 'Onest', system-ui, sans-serif; padding: 0">
+          <div style="display: flex; gap: 8px; align-items: center"><span style="font-size: 13px; color: #B8A694">Суретті ауыстыру үшін түртіңіз</span><sc-if value="{{prHasAva}}" hint-placeholder-val="{{ false }}"><button onClick="{{prAvaDel}}" style="height: 30px; padding: 0 12px; border: none; border-radius: 15px; color: #FFFFFF; background: #E25A6E; font: 300 13px 'Onest', system-ui, sans-serif">Өшіру</button></sc-if></div>
+        </div>
+        <div style="display: flex; gap: 8px; animation: v2Rise 0.45s ease 0.14s backwards">
+          <sc-for list="{{prStats}}" as="s" hint-placeholder-count="3"><div style="flex: 1 1 0; height: 84px; border-radius: 42px; background: rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span aria-label="{{s.v}}" style="font-size: 22px; font-weight: 400; font-variant-numeric: tabular-nums"><span aria-hidden="true" ref="{{s.ref}}"></span></span><span style="font-size: 12px; color: #B8A694">{{s.n}}</span></div></sc-for>
+        </div>
+        <span style="margin: 14px 0 0 20px; font-size: 13px; color: #B8A694">Баптаулар</span>
+        <div style="display: flex; flex-direction: column; gap: 8px; animation: v2Rise 0.45s ease 0.2s backwards">
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; font-size: 16px">Тақырып</span><div role="radiogroup" aria-label="Тақырып" style="display: flex; gap: 6px; overflow-x: auto; max-width: 236px; scrollbar-width: none"><sc-for list="{{prFams}}" as="f" hint-placeholder-count="2"><button role="radio" aria-checked="{{f.on}}" onClick="{{f.tap}}" style="{{f.style}}"><span style="{{f.sw}}"></span>{{f.n}}</button></sc-for></div></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; font-size: 16px">Режим</span><div style="display: flex; gap: 6px"><button aria-pressed="{{prLightA}}" onClick="{{prLight}}" style="{{prLightSt}}">Жарық</button><button aria-pressed="{{prDarkA}}" onClick="{{prDark}}" style="{{prDarkSt}}">Қараңғы</button></div></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; font-size: 16px">Акцент түсі</span><div style="display: flex; gap: 8px"><sc-for list="{{prAcc}}" as="a" hint-placeholder-count="5"><button aria-label="{{a.n}}" aria-pressed="{{a.on}}" onClick="{{a.tap}}" style="{{a.style}}"></button></sc-for></div></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">Хабарландырулар</span><span style="font-size: 12px; color: #B8A694">{{prNotifSub}}</span></span><button role="switch" aria-label="Хабарландырулар" aria-checked="{{prNA}}" onClick="{{prNotif}}" style="width: 54px; height: 32px; flex: none; border: none; border-radius: 16px; position: relative; transition: background 0.3s ease; {{prNT}}"><span style="position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform 0.52s cubic-bezier(.25,.85,.3,1.04), width 0.2s ease; {{prNK}}"></span></button></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; font-size: 16px">Діріл</span><button role="switch" aria-label="Діріл" aria-checked="{{prVA}}" onClick="{{prVib}}" style="width: 54px; height: 32px; flex: none; border: none; border-radius: 16px; position: relative; transition: background 0.3s ease; {{prVT}}"><span style="position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform 0.52s cubic-bezier(.25,.85,.3,1.04), width 0.2s ease; {{prVK}}"></span></button></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">Деректерді тазалау</span><span style="font-size: 12px; color: #B8A694">Жазбалар мен қаржы тарихы өшеді</span></span><button onClick="{{prClear}}" style="{{prClearSt}}">{{prClearT}}</button></div>
+        </div>
+        <span style="margin: 18px 0 0; text-align: center; font-size: 12px; color: #B8A694">Апта · v2 прототип</span>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{cropOn}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Суретті кесу" style="position: absolute; z-index: 80; inset: 0; background: rgba(8,8,10,0.94); color: #F5F4F1; display: flex; flex-direction: column; align-items: center; animation: aptaFade 0.25s ease both">
+      <span style="margin-top: 64px; font-size: 17px; font-weight: 500">Суретті орналастырыңыз</span>
+      <span style="margin-top: 6px; font-size: 13px; opacity: 0.6">Жылжытыңыз, екі саусақпен үлкейтіңіз</span>
+      <div onPointerDown="{{cropDown}}" onPointerMove="{{cropMove}}" onPointerUp="{{cropUp}}" onPointerCancel="{{cropUp}}" style="position: relative; margin-top: 60px; width: 340px; height: 340px; touch-action: none; cursor: grab; overflow: hidden">
+        <img alt="" src="{{cropSrc}}" style="{{cropImgSt}}">
+        <div aria-hidden="true" style="position: absolute; left: 40px; top: 40px; width: 260px; height: 260px; border-radius: 50%; box-shadow: 0 0 0 200px rgba(8,8,10,0.62), inset 0 0 0 1.5px rgba(250,250,250,0.85); pointer-events: none"></div>
+      </div>
+      <input type="range" aria-label="Үлкейту" min="1" max="4" step="0.01" ref="{{cropZoomRef}}" onInput="{{cropZoom}}" style="margin-top: 34px; width: 260px; accent-color: #F5F4F1">
+      <div style="margin-top: auto; margin-bottom: 44px; display: flex; gap: 10px; width: 340px">
+        <button onClick="{{cropCancel}}" style="flex: 1 1 0; height: 54px; border: none; border-radius: 27px; color: #F5F4F1; background: rgba(250,250,250,0.14); font: 300 16px 'Onest', system-ui, sans-serif">Болдырмау</button>
+        <button data-rp="1" onClick="{{cropDone}}" style="flex: 1 1 0; height: 54px; border: none; border-radius: 27px; color: #111111; background: {{accent}}; font: 300 16px 'Onest', system-ui, sans-serif">Дайын</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hintOn}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{hintOk}}" style="position: absolute; z-index: 85; inset: 0; background: rgba(0,0,0,0.28); animation: aptaFade 0.3s ease both"></div>
+    <span aria-hidden="true" style="position: absolute; z-index: 86; left: 78px; top: 278px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #FFFFFF; box-shadow: 0 0 0 6px rgba(255,255,255,0.18); animation: v2Tap 1.6s ease-in-out infinite; pointer-events: none"></span>
+    <div role="dialog" aria-label="Кеңес" style="position: absolute; z-index: 86; left: 24px; right: 24px; top: 150px; padding: 18px 18px 14px 20px; border-radius: 30px; background: rgba(36,36,42,0.97); box-shadow: 0 14px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 12px; animation: v2Zoom 0.46s cubic-bezier(.25,.85,.3,1.04) 0.15s backwards">
+      <span style="font-size: 15px; line-height: 1.45">Жазбаны ұзақ басып, бірнешеуін таңдаңыз немесе орнын ауыстырыңыз.</span>
+      <button data-rp="1" onClick="{{hintOk}}" style="align-self: flex-end; height: 40px; padding: 0 18px; border: none; border-radius: 20px; color: #111111; background: {{accent}}; font: 300 14px 'Onest', system-ui, sans-serif">Түсінікті</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; z-index: 70; left: 50%; bottom: 172px; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; min-height: 38px; box-sizing: border-box; border-radius: 26px; white-space: nowrap; font-size: 14px; animation: v2Toast {{toastDur}}s ease both; background: rgba(42,32,25,0.97); border: 0.5px solid rgba(255,255,255,0.2); ">
+      <sc-if value="{{toastChk}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#62DB92" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: -6px"><path d="M4.5 10.5l3.6 3.6 7.4-8" style="stroke-dasharray: 24; animation: v2Check 0.45s 0.15s ease-out both"/></svg></sc-if>
+      <span style="padding-right: 12px">{{toastText}}</span>
+      <sc-if value="{{toastActOn}}" hint-placeholder-val="{{ false }}"><button data-rp="1" onClick="{{toastActDo}}" style="height: 38px; padding: 0 16px; margin-left: -12px; border: none; border-radius: 19px; background: {{accent}}; color: #111111; font-size: 13px; font-weight: 400">{{toastActL}}</button></sc-if>
+      <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}" style="height: 38px; padding: 0 14px; margin-left: -12px; border: none; border-radius: 19px; background: rgba(255,255,255,0.14); font-size: 13px; font-weight: 400">Қайтару</button></sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{edOn}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Жазба" style="position: absolute; z-index: 60; inset: 0; {{edBg}}; {{edAnim}}">
+      <span aria-hidden="true" style="{{edPat}}"></span>
+      <div style="position: absolute; left: 16px; right: 16px; top: 40px; height: 48px; display: flex; align-items: center; gap: 8px">
+        <button aria-label="Сақтап жабу" onClick="{{edBack}}" style="width: 44px; height: 44px; border: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.12)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button aria-label="Папка" onClick="{{edFolderTap}}" style="height: 40px; padding: 0 14px; border: none; border-radius: 20px; display: flex; align-items: center; gap: 7px; color: inherit; font: 300 14px 'Onest', system-ui, sans-serif; background: rgba(255,255,255,0.12)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span>{{edFolder}}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span style="flex: 1 1 auto"></span>
+        <button aria-label="Закрепка" aria-pressed="{{edPinned}}" onClick="{{edPin}}" style="{{edPinSt}}"><span style="display: flex; {{edPinIc}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3z"/><path d="M12 14v6"/></svg></span></button>
+        <button aria-label="Өшіру" onClick="{{edDel}}" style="width: 44px; height: 44px; border: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.12)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/></svg></button>
+      </div>
+      <sc-if value="{{edFolderOn}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; z-index: 4; left: 66px; top: 92px; min-width: 180px; padding: 8px; border-radius: 26px; background: rgba(32,24,18,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 10px 40px rgba(0,0,0,0.18); display: flex; flex-direction: column; transform-origin: 0 0; animation: v2Zoom 0.32s cubic-bezier(.25,.85,.3,1.04) backwards">
+        <sc-for list="{{edFolders}}" as="o" hint-placeholder-count="3"><button role="menuitemradio" aria-checked="{{o.on}}" onClick="{{o.tap}}" style="{{o.style}}">{{o.n}}</button></sc-for></div></sc-if>
+      <input aria-label="Атауы" placeholder="Атауы" ref="{{edTitleRef}}" enterkeyhint="next" onKeyDown="{{edTitleKey}}" style="position: absolute; left: 24px; right: 24px; top: 104px; height: 40px; border: none; outline: none; background: transparent; color: inherit; font: 300 26px 'Onest', system-ui, sans-serif; letter-spacing: -0.4px; padding: 0; {{edFontSt}}">
+      <span style="position: absolute; left: 24px; top: 148px; font-size: 12px; color: #B8A694">{{edMeta}}</span>
+      <div ref="{{edBodyRef}}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Мәтін" data-ph="Жаза беріңіз…" onClick="{{edBodyClick}}" onKeyDown="{{edBodyKey}}" onKeyUp="{{edSaveSel}}" onPointerUp="{{edSaveSel}}" style="position: absolute; left: 24px; right: 24px; top: 176px; bottom: {{edBodyB}}px; overflow-y: auto; outline: none; font-size: {{edFs}}px; line-height: 1.55; font-weight: 300; -webkit-user-select: text; user-select: text; touch-action: pan-y; padding-bottom: 30px; {{edFontSt}}"></div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 0; transform: translateY(-{{kbUp}}px); transition: transform 0.25s ease">
+        <sc-if value="{{edMedia}}" hint-placeholder-val="{{ false }}"><button onPointerDown="{{edKeep}}" onClick="{{edMediaDel}}" style="position: absolute; z-index: 4; left: 50%; bottom: 82px; transform: translateX(-50%); height: 44px; padding: 0 18px; border: none; border-radius: 22px; display: flex; align-items: center; gap: 8px; color: #FFFFFF; background: #E25A6E; font: 300 14px 'Onest', system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,0.2); animation: v2Pop 0.40s cubic-bezier(.25,.85,.3,1.04) backwards"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/></svg>{{edMediaL}}</button></sc-if>
+<sc-if value="{{popFont}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 80px; padding: 14px; box-sizing: border-box; border-radius: 30px; background: rgba(32,24,18,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 10px 40px rgba(0,0,0,0.18); display: flex; flex-direction: column; gap: 12px; transform-origin: 50% 100%; animation: v2Zoom 0.34s cubic-bezier(.25,.85,.3,1.04) backwards"><span style="font-size: 12px; color: #B8A694; padding-left: 4px">Шрифт</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{fontOpts}}" as="o" hint-placeholder-count="4"><button aria-pressed="{{o.on}}" onPointerDown="{{edKeep}}" onClick="{{o.tap}}" style="{{o.style}}">{{o.n}}</button></sc-for></div><span style="font-size: 12px; color: #B8A694; padding-left: 4px">Өлшемі</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{sizeOpts}}" as="o" hint-placeholder-count="4"><button aria-pressed="{{o.on}}" onPointerDown="{{edKeep}}" onClick="{{o.tap}}" style="{{o.style}}">{{o.n}}</button></sc-for></div></div></sc-if><sc-if value="{{popMark}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 80px; padding: 14px; box-sizing: border-box; border-radius: 30px; background: rgba(32,24,18,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 10px 40px rgba(0,0,0,0.18); display: flex; flex-direction: column; gap: 12px; transform-origin: 50% 100%; animation: v2Zoom 0.34s cubic-bezier(.25,.85,.3,1.04) backwards"><span style="font-size: 12px; color: #B8A694; padding-left: 4px">Маркер түсі</span><div style="display: flex; gap: 10px"><sc-for list="{{markOpts}}" as="o" hint-placeholder-count="5"><button aria-label="{{o.n}}" onPointerDown="{{edKeep}}" onClick="{{o.tap}}" style="{{o.style}}"></button></sc-for></div></div></sc-if><sc-if value="{{popBg}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 80px; padding: 14px; box-sizing: border-box; border-radius: 30px; background: rgba(32,24,18,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 10px 40px rgba(0,0,0,0.18); display: flex; flex-direction: column; gap: 12px; transform-origin: 50% 100%; animation: v2Zoom 0.34s cubic-bezier(.25,.85,.3,1.04) backwards"><span style="font-size: 12px; color: #B8A694; padding-left: 4px">Түсі</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{bgCols}}" as="o" hint-placeholder-count="9"><button aria-label="{{o.n}}" aria-pressed="{{o.on}}" onPointerDown="{{edKeep}}" onClick="{{o.tap}}" style="{{o.style}}"></button></sc-for></div><span style="font-size: 12px; color: #B8A694; padding-left: 4px">Өрнек</span><div style="display: flex; gap: 8px"><sc-for list="{{bgPats}}" as="o" hint-placeholder-count="4"><button aria-label="{{o.n}}" aria-pressed="{{o.on}}" onPointerDown="{{edKeep}}" onClick="{{o.tap}}" style="{{o.style}}"><span style="{{o.prev}}"></span><span style="position: relative; font-size: 12px">{{o.n}}</span></button></sc-for></div></div></sc-if>
+        <button aria-label="Сақтау" data-rp="1" onPointerDown="{{edKeep}}" onClick="{{edBack}}" style="position: absolute; right: 12px; bottom: 14px; width: 56px; height: 56px; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #111111; background: {{accent}}; box-shadow: 0 6px 22px rgba(0,0,0,0.18); animation: v2Pop 0.52s cubic-bezier(.25,.85,.3,1.04) 0.2s backwards"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+        <div role="toolbar" aria-label="Құралдар" style="position: absolute; left: 12px; right: 76px; bottom: 14px; height: 56px; padding: 0 6px; box-sizing: border-box; border-radius: 28px; background: rgba(32,24,18,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 6px 30px rgba(0,0,0,0.14); display: flex; align-items: center; justify-content: space-between; gap: 0; overflow-x: auto; animation: v2Rise 0.52s cubic-bezier(.25,.85,.3,1.04) 0.15s backwards">
+          <sc-if value="{{recOn}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; padding-left: 12px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #E8475F; animation: v2Bob 1s ease-in-out infinite"></span><span style="font-variant-numeric: tabular-nums">{{recTime}}</span><span style="flex: 1 1 auto"></span><button onClick="{{tMic}}" style="height: 42px; padding: 0 16px; border: none; border-radius: 21px; display: flex; align-items: center; gap: 6px; color: #FFFFFF; background: #E8475F; font: 300 14px 'Onest', system-ui, sans-serif">Тоқтату</button></div></sc-if>
+          <sc-if value="{{recOff}}" hint-placeholder-val="{{ true }}"><button aria-label="Шрифт" onPointerDown="{{edKeep}}" onClick="{{tFont}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; font: 300 15px 'Onest', system-ui, sans-serif; {{onFont}}">Aa</button><button aria-label="Қалың" onPointerDown="{{edKeep}}" onClick="{{tBold}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; font: 700 15px 'Onest', system-ui, sans-serif; {{onBold}}">B</button><button aria-label="Маркер" onPointerDown="{{edKeep}}" onClick="{{tMark}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; {{onMark}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 4.5 5 5-8 8H6.5v-5z"/><path d="M4 20.5h9"/></svg></button><button aria-label="Тізім" onPointerDown="{{edKeep}}" onClick="{{tList}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; background: transparent;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg></button><button aria-label="Тексеру тізімі" onPointerDown="{{edKeep}}" onClick="{{tCheck}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; background: transparent;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="6" height="6" rx="3"/><path d="m4.8 15.5 1.6 1.6 3-3.2M13 7.5h7.5M13 16h7.5"/></svg></button><button aria-label="Фото қосу" onPointerDown="{{edKeep}}" onClick="{{tPhoto}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; background: transparent;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="4"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 5-4.5 3.5 3 2.5-2 4 3.5"/></svg></button><button aria-label="Файл тіркеу" onPointerDown="{{edKeep}}" onClick="{{tFile}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; background: transparent;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11.5 12 18.5a4.5 4.5 0 0 1-6.4-6.4l7.3-7.3a3 3 0 0 1 4.2 4.2l-7.1 7.1a1.5 1.5 0 0 1-2.1-2.1l6.4-6.4"/></svg></button><button aria-label="Сурет салу" onPointerDown="{{edKeep}}" onClick="{{tBrush}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; background: transparent;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5c-3.5 1.5-8 6.5-9.5 9l1.5 1.5c2.5-1.5 7.5-6 9-9.5z"/><path d="M9.2 14.3C7 14.3 5.5 16 5.5 18c0 .9-.6 1.6-1.5 2 3.2.7 7-.4 6.7-4.2"/></svg></button><button aria-label="Аудио жазу" onPointerDown="{{edKeep}}" onClick="{{tMic}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; {{onMic}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button aria-label="Фон" onPointerDown="{{edKeep}}" onClick="{{tBg}}" style="width: 29px; height: 40px; flex: none; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: inherit; {{onBg}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17" opacity=".5"/></svg></button></sc-if>
+        </div>
+      </div>
+      <sc-if value="{{brushOn}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; z-index: 8; inset: 0; background: rgba(14,10,8,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: aptaFade 0.2s ease both"></div>
+        <div role="dialog" aria-label="Сурет салу" style="position: absolute; z-index: 9; left: 12px; right: 12px; top: 120px; height: 560px; border-radius: 44px; background: rgba(32,24,18,0.92); box-shadow: 0 10px 40px rgba(0,0,0,0.2); overflow: hidden; animation: v2Zoom 0.40s cubic-bezier(.25,.85,.3,1.04) backwards">
+          <canvas ref="{{cvRef}}" width="732" height="900" aria-label="Сурет алаңы" style="position: absolute; left: 0; top: 0; width: 366px; height: 450px; touch-action: none; background: rgba(255,255,255,0.04)"></canvas>
+          <div style="position: absolute; left: 16px; right: 16px; top: 462px; display: flex; gap: 8px; align-items: center"><sc-for list="{{penCols}}" as="o" hint-placeholder-count="6"><button aria-label="{{o.n}}" onClick="{{o.tap}}" style="{{o.style}}"></button></sc-for><span style="flex: 1 1 auto"></span><sc-for list="{{penWs}}" as="o" hint-placeholder-count="3"><button aria-label="{{o.n}}" onClick="{{o.tap}}" style="{{o.style}}"><span style="{{o.dot}}"></span></button></sc-for></div>
+          <div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; gap: 8px">
+            <button onClick="{{cvCancel}}" style="height: 44px; padding: 0 16px; border: none; border-radius: 22px; color: inherit; background: rgba(255,255,255,0.12); font: 300 14px 'Onest', system-ui, sans-serif">Болдырмау</button>
+            <button onClick="{{cvClear}}" style="height: 44px; padding: 0 16px; border: none; border-radius: 22px; color: inherit; background: rgba(255,255,255,0.12); font: 300 14px 'Onest', system-ui, sans-serif">Тазалау</button>
+            <button data-rp="1" onClick="{{cvDone}}" style="flex: 1 1 auto; height: 44px; border: none; border-radius: 22px; color: #111111; background: {{accent}}; font: 300 15px 'Onest', system-ui, sans-serif">Қосу</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F542","options":["#C8F542","#FF8A3D","#9B7BFF","#3CC6B8"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+
+    this.state = Object.assign({ thmFlip: false, rOn: false, rY: 0, rSel: null, navOn: false, hover: null, sy: 0, toast: null, toastN: 0, srOn: false, sq: '', prOn: false, prName: '', prAva: '', prN: false, prClr: false, crop: null, addOn: false, addType: 'note', addText: '', addAmt: '', addDay: 0, addTime: 0, addCol: 4, asy: 0 }, { notes: [], folders: ['Оқу', 'Жеке', 'Идеялар'], fSel: 'all', fAdding: false, diary: '', nsc: 0, npull: 0, jig: false, ndrag: null, ed: null, edFolderOn: false, pop: null, bold: false, recOn: false, recS: 0, brushOn: false, pen: 0, penW: 1 });
+
+  }
+  toast(t, chk, act) { clearTimeout(this._tt); this._tAct = act || null; this.setState({ toast: t, toastChk: !!chk, toastActL: act ? act.l : null, toastN: this.state.toastN + 1 }); this._tt = setTimeout(() => this.setState({ toast: null, toastActL: null }), act ? 5200 : 2600); }
+  renderVals() {
+    const st = this.state; let accent = this.props.accent || '#C8F542'; if (true && accent === '#C8F542') accent = '#E8956A'; if (false && accent === '#C8F542') accent = '#CFED42'; try { const la = localStorage.getItem('apta.accent'); if (la) accent = (la === '#D6E543' || la === '#C8F542' || la === '#CFED42' || la === '#52B788' || la === '#FF5722' || la === '#F97316' || la === '#E8956A' || la === '#E0875A') ? accent : la; } catch (e) {} const ORANGE = '#FF9A4D';
+    const G = {
+      'Д': ['.###.','.#.#.','.#.#.','.#.#.','.#.#.','#####','#...#'],
+      'С': ['.###.','#...#','#....','#....','#....','#...#','.###.'],
+      'й': ['.#.#.','..#..','#...#','#..##','#.#.#','##..#','#...#'],
+      'с': ['.....','.....','.###.','#....','#....','#....','.###.'],
+      'ә': ['.....','.....','.###.','....#','#####','#...#','.###.'],
+      'ұ': ['.....','.....','#...#','.#.#.','..#..','.###.','..#..'],
+      'м': ['.....','.....','#...#','##.##','#.#.#','#...#','#...#'],
+      'ш': ['.....','.....','#.#.#','#.#.#','#.#.#','#.#.#','#####'],
+      'Ж': ['#.#.#','#.#.#','.###.','..#..','.###.','#.#.#','#.#.#'],
+      'Қ': ['#...#','#..#.','#.#..','##...','#.#..','#..#.','#..##'],
+      'а': ['.....','.....','.###.','....#','.####','#...#','.####'],
+      'л': ['.....','.....','..###','.#..#','.#..#','.#..#','#...#'],
+      'ж': ['.....','.....','#.#.#','.###.','..#..','.###.','#.#.#'],
+
+      '0': ['.###.','#...#','#..##','#.#.#','##..#','#...#','.###.'],
+      '1': ['..#..','.##..','..#..','..#..','..#..','..#..','.###.'],
+      '2': ['.###.','#...#','....#','...#.','..#..','.#...','#####'],
+      '3': ['#####','...#.','..#..','...#.','....#','#...#','.###.'],
+      '4': ['...#.','..##.','.#.#.','#..#.','#####','...#.','...#.'],
+      '5': ['#####','#....','####.','....#','....#','#...#','.###.'],
+      '6': ['..##.','.#...','#....','####.','#...#','#...#','.###.'],
+      '7': ['#####','....#','...#.','..#..','.#...','.#...','.#...'],
+      '8': ['.###.','#...#','#...#','.###.','#...#','#...#','.###.'],
+      '9': ['.###.','#...#','#...#','.####','....#','...#.','.##..'],
+      '/': ['....#','...#.','...#.','..#..','.#...','.#...','#....'],
+      'Б': ['####.','#....','#....','####.','#...#','#...#','####.'],
+      'ү': ['.....','.....','#...#','.#.#.','..#..','..#..','..#..'],
+      'г': ['.....','.....','#####','#....','#....','#....','#....'],
+      'і': ['..#..','.....','.##..','..#..','..#..','..#..','.###.'],
+      'н': ['.....','.....','#...#','#...#','#####','#...#','#...#'],
+      'Е': ['#####','#....','#....','####.','#....','#....','#####'],
+      'А': ['.###.','#...#','#...#','#####','#...#','#...#','#...#'],
+      'К': ['#...#','#..#.','#.#..','##...','#.#..','#..#.','#...#'],
+      'р': ['.....','.....','####.','#...#','####.','#....','#....'],
+      'т': ['.....','.....','#####','..#..','..#..','..#..','..#..'],
+      'е': ['.....','.....','.###.','#...#','#####','#....','.###.'],
+      'ң': ['.....','.....','#..#.','#..#.','####.','#..#.','#..##'],
+      'ғ': ['.....','.....','#####','#....','###..','#....','#....'],
+      'ы': ['.....','.....','#...#','#...#','###.#','#.#.#','###.#'],
+      'к': ['.....','.....','#..#.','#.#..','##...','#.#..','#..#.'],
+      'з': ['.....','.....','.###.','....#','..##.','....#','.###.'],
+      'б': ['..##.','.#...','#....','####.','#...#','#...#','.###.'],
+      '.': ['.....','.....','.....','.....','.....','.##..','.##..'],
+      ' ': ['.....','.....','.....','.....','.....','.....','.....']
+    };
+    const dotText = (str, pitch, d, color, dimFrom, mode) => {
+      const dots = [];
+      let n = 0;
+      const chars = [...str];
+      chars.forEach((ch, ci) => {
+        const g = G[ch]; if (!g) return;
+        g.forEach((row, r) => [...row].forEach((v, c) => {
+          if (v !== '#') return;
+          const x = (ci * 6 + c) * pitch, y = r * pitch;
+          const op = dimFrom != null && ci >= dimFrom ? 0.35 : 1;
+          let anim = '';
+          if (mode === 'in') anim = ' animation: aptaFade 0.5s ease both; animation-delay: ' + (n * 9) + 'ms;';
+          if (mode === 'wave') anim = ' animation: aptaWave 0.9s cubic-bezier(.3,.7,.3,1) both; animation-delay: ' + ((ci * 6 + c) * 28 + r * 10) + 'ms;';
+          n++;
+          dots.push({ style: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; width: ' + d + 'px; height: ' + d + 'px; border-radius: 50%; background: ' + color + '; opacity: ' + op + ';' + anim });
+        }));
+      });
+      return { dots, box: 'position: relative; display: block; width: ' + ((chars.length * 6 - 1) * pitch) + 'px; height: ' + (7 * pitch) + 'px;' };
+    };
+    const now = new Date(); const WD = ['Жексенбі', 'Дүйсенбі', 'Сейсенбі', 'Сәрсенбі', 'Бейсенбі', 'Жұма', 'Сенбі']; const MN = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+
+    const LT = false;
+    const EXPK = [['☕', 'Кафе', ['кофе', 'кафе', 'кофейня', 'ресторан', 'капучино', 'латте', 'шай іш']], ['🍔', 'Тамақ', ['донер', 'шаурма', 'бургер', 'пицца', 'түскі ас', 'кешкі ас', 'асхана', 'лағман', 'фастфуд', 'азық', 'суши', 'тамақтан']],
+      ['🚕', 'Такси', ['такси', 'яндекс']], ['🚌', 'Көлік', ['автобус', 'метро', 'бензин', 'жанармай', 'пойыз', 'билет']], ['🎬', 'Демалыс', ['кино', 'театр', 'концерт', 'боулинг', 'бильярд', 'караоке']],
+      ['🛍️', 'Сауда', ['дүкен', 'сатып ал', 'базар', 'маркет', 'супермаркет', 'сауда']], ['👕', 'Киім', ['киім', 'аяқ киім', 'куртка', 'кроссовка']], ['💊', 'Денсаулық', ['дәрі', 'аптека', 'дәрігер', 'тіс']],
+      ['🏋️', 'Спорт', ['спортзал', 'абонемент', 'бассейн']], ['🎁', 'Сыйлық', ['сыйлық']], ['📱', 'Байланыс', ['телефон төле', 'интернет төле', 'баланс толт']], ['💡', 'Коммунал', ['коммунал', 'пәтер ақы']], ['📚', 'Білім', ['кітап ал', 'курс төле']]];
+    const guessExp = (title) => { const t = ' ' + String(title || '').toLowerCase() + ' '; for (const g of EXPK) for (const k of g[2]) if (t.indexOf(' ' + k) >= 0) return g; return null; };
+    const isoOf = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const parseWhen = (src) => { let t = ' ' + (src || '') + ' '; const B = '(^|[\\s,.;])'; const E = '(?=[\\s,.;!?]|$)'; let off = null, date = null, time = null, part = null;
+      const take = (re) => { const m = t.match(re); if (m) t = t.slice(0, m.index) + ' ' + t.slice(m.index + m[0].length); return m; };
+      const n0 = new Date(); const d0 = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate());
+      if (take(new RegExp(B + 'бүрсігүні' + E, 'i'))) off = 2; else if (take(new RegExp(B + 'ертең(гі)?' + E, 'i'))) off = 1; else if (take(new RegExp(B + 'бүгін(гі)?' + E, 'i'))) off = 0;
+      const WDN = ['жексенбі', 'дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі'];
+      if (off == null) for (let k = 0; k < 7; k++) { const m = take(new RegExp(B + WDN[k] + '(де|да|күні|ге|ғы)?' + E, 'i')); if (m) { let df = (k - n0.getDay() + 7) % 7; if (df === 0) df = 7; off = df; break; } }
+      const MNx = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+      if (off == null) { const m = take(new RegExp(B + '(\\d{1,2})\\s*(' + MNx.join('|') + ')[а-яәіңғүұқөһ]*' + E, 'i')); if (m) { const mi = MNx.indexOf(m[3].toLowerCase()); let dd = new Date(n0.getFullYear(), mi, +m[2]); if (dd < d0) dd = new Date(n0.getFullYear() + 1, mi, +m[2]); date = dd; } }
+      let m = take(new RegExp(B + '(?:сағат\\s*)?([01]?\\d|2[0-3])[:.]([0-5]\\d)(?:-?(де|да|те|та|ге|ға|ке|қа))?' + E, 'i'));
+      if (m) time = [+m[2], +m[3]]; else { m = take(new RegExp(B + 'сағат\\s*([01]?\\d|2[0-3])(?:-?(де|да|те|та|ге|ға|ке|қа))?' + E, 'i')) || take(new RegExp(B + '([01]?\\d|2[0-3])-?(де|да|те|та)' + E, 'i')); if (m) time = [+m[2], 0]; }
+      const pm = take(new RegExp(B + '(таңертең|таңғы|түсте|түстен кейін|кешке|кешкі|түнде)' + E, 'i')); if (pm) part = pm[2].toLowerCase();
+      if (part) { if (!time) time = { 'таңертең': [8, 0], 'таңғы': [8, 0], 'түсте': [13, 0], 'түстен кейін': [15, 0], 'кешке': [19, 0], 'кешкі': [19, 0], 'түнде': [22, 0] }[part]; else if (/кеш|түн|түстен/.test(part) && time[0] < 12) time = [time[0] + 12, time[1]]; }
+      if (off != null) date = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + off);
+      const title = t.replace(/\s*[,;]\s*/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[-–—:,.\s]+|[-–—:,\s]+$/g, '');
+      const hm0 = time ? String(time[0]).padStart(2, '0') + ':' + String(time[1]).padStart(2, '0') : null;
+      const dl = date ? (off === 0 ? 'Бүгін' : off === 1 ? 'Ертең' : off === 2 ? 'Бүрсігүні' : date.getDate() + ' ' + MNx[date.getMonth()]) : '';
+      return { title, date, time: hm0, hit: !!(date || hm0), label: [dl, hm0].filter(Boolean).join(', ') }; };
+    const rubber = (d, k) => k * (1 - 1 / (d * 0.55 / k + 1));
+    const countUp = (val, f) => (el) => { if (!el) return; const prev = el._cv; el._cv = val; if (prev === val) { if (!el._cr2) el.textContent = f(val); return; } const from = prev === undefined ? Math.round(val * 0.6) : prev; const t0 = performance.now(), D = 750;
+      cancelAnimationFrame(el._cr); const step = (tt) => { const k = Math.min(1, (tt - t0) / D), e2 = 1 - Math.pow(1 - k, 3); el.textContent = f(Math.round(from + (val - from) * e2)); if (k < 1) { el._cr2 = 1; el._cr = requestAnimationFrame(step); } else el._cr2 = 0; }; el._cr2 = 1; el._cr = requestAnimationFrame(step); };
+    const NAT = false; const FAM = 'warm'; const FAMSUF = 'Warm'; const FSUF = {"base": "", "warm": "Warm", "nature": "Nature", "fire": "Fire", "iron": "Iron", "space": "Space", "mono": "Mono"}; const FMETA = {"base": {"n": "Негізгі", "sw": ["linear-gradient(135deg, #EFEEEA, #CFED42)", "linear-gradient(135deg, #16110D, #9B7BFF)"], "a1": ["Лайм", "#CFED42", "#C8F542"], "a2": null, "fx": "confetti", "hv": 1.0}, "warm": {"n": "Жылы", "sw": ["linear-gradient(135deg, #F7F0E6, #E0875A)", "linear-gradient(135deg, #16110D, #E8956A 65%, #F2C17D)"], "a1": ["Терракота", "#E0875A", "#E8956A"], "a2": ["Шырағдан", "#F2C17D"], "fx": "bokeh", "hv": 0.8}, "nature": {"n": "Табиғат", "sw": ["linear-gradient(135deg, #F4F1EA, #52B788)", "linear-gradient(135deg, #0F1713, #52B788 70%, #E0A96D)"], "a1": ["Жапырақ", "#52B788", "#52B788"], "a2": ["Бал", "#E0A96D"], "fx": "pollen", "hv": 0.7}, "fire": {"n": "От", "sw": ["linear-gradient(135deg, #FAF4F0, #F97316)", "linear-gradient(135deg, #0D0908, #FF5722 65%, #FBBF24)"], "a1": ["Шоқ", "#F97316", "#FF5722"], "a2": ["Алтын", "#FBBF24"], "fx": "sparks", "hv": 1.4}, "iron": {"n": "Темір", "sw": ["linear-gradient(135deg, #EEF0F2, #4E6E8E)", "linear-gradient(135deg, #0E1012, #5B6B7A 60%, #C9D3DC)"], "a1": ["Болат", "#4E6E8E", "#9FB4C7"], "a2": ["Мыс", "#C8875A"], "fx": "glints", "hv": 1.2}, "space": {"n": "Ғарыш", "sw": ["linear-gradient(135deg, #F1F2FA, #6C5CE7)", "linear-gradient(135deg, #070A14, #8B7CFF 60%, #5AD1FF)"], "a1": ["Тұмандық", "#6C5CE7", "#8B7CFF"], "a2": ["Жұлдыз", "#5AD1FF"], "fx": "stardust", "hv": 0.8}, "mono": {"n": "Монохром", "sw": ["linear-gradient(135deg, #F5F5F5, #111111)", "linear-gradient(135deg, #0A0A0A, #F2F2F2)"], "a1": ["Монохром", "#1C1C1C", "#F2F2F2"], "a2": null, "fx": "ring", "hv": 1.0}};
+    let RM = false; try { RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (!this._thR) { this._thR = 1; try { if (/github\.io$/.test(window.location.hostname)) { const fam = localStorage.getItem('apta.fam'), mode = localStorage.getItem('apta.mode');
+      if (fam != null || mode != null) { const want = (FSUF[fam] || '') + ((mode != null ? mode === 'light' : LT) ? 'Light' : ''); const cur = SUF; const P0 = { home: 'V2Home', cal: 'V2Cal', habit: 'V2Habits', note: 'V2Notes', fin: 'V2Fin' }['note'];
+        if (want !== cur && P0) { window.location.replace(P0 + want + '.dc.html'); } } } } catch (e) {} }
+    const pollen = (x0, y0) => { if (RM) return; try { const st0 = document.querySelector('[data-stage]'); if (!st0) return; const box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden';
+      const cx = x0 == null ? 195 : x0, cy = y0 == null ? 520 : y0; const COL = LT ? ['#4CAF78', '#52B788', '#E0A96D', '#8CC9A0'] : ['#52B788', '#9FD8B0', '#E0A96D', '#F3D9A4'];
+      for (let i = 0; i < 26; i++) { const p = document.createElement('span'); const leaf = i % 3 === 0; const w = leaf ? 9 + Math.random() * 5 : 3 + Math.random() * 3; const c = COL[i % COL.length];
+        p.style.cssText = 'position:absolute;left:' + (cx + (Math.random() - 0.5) * 120).toFixed(0) + 'px;top:' + (cy + (Math.random() - 0.5) * 50).toFixed(0) + 'px;width:' + w.toFixed(1) + 'px;height:' + (leaf ? w * 0.6 : w).toFixed(1) + 'px;border-radius:' + (leaf ? '0 80% 0 80%' : '50%') + ';background:' + c + ';' + (leaf ? '' : 'box-shadow:0 0 8px 2px ' + c + ';')
+          + '--o:' + (leaf ? 0.85 : 0.95) + ';--dx:' + ((Math.random() - 0.5) * 140).toFixed(0) + 'px;--dy:' + (-(70 + Math.random() * 150)).toFixed(0) + 'px;--r:' + ((Math.random() - 0.5) * 260).toFixed(0) + 'deg;animation:v2Leaf ' + (1.1 + Math.random() * 0.45).toFixed(2) + 's cubic-bezier(.3,.6,.4,1) ' + (Math.random() * 0.25).toFixed(2) + 's both';
+        box.appendChild(p); } st0.appendChild(box); setTimeout(() => box.remove(), 2100); } catch (e) {} };
+    const bokeh = (x0, y0) => { try { const st0 = document.querySelector('[data-stage]'); if (!st0) return; const box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden';
+      const cx = x0 == null ? 195 : x0, cy = y0 == null ? 520 : y0; const COL = ['#F2C17D', '#E8956A', '#F6D3A8', '#DE8C8C', '#FFE3B8'];
+      for (let i = 0; i < 22; i++) { const p = document.createElement('span'); const w = 6 + Math.random() * 14; const c = COL[i % COL.length];
+        p.style.cssText = 'position:absolute;left:' + (cx + (Math.random() - 0.5) * 160).toFixed(0) + 'px;top:' + (cy + (Math.random() - 0.5) * 60).toFixed(0) + 'px;width:' + w.toFixed(1) + 'px;height:' + w.toFixed(1) + 'px;border-radius:50%;background:radial-gradient(circle, ' + c + ' 0%, ' + c + '00 72%);--o:' + (0.6 + Math.random() * 0.35).toFixed(2) + ';--dx:' + ((Math.random() - 0.5) * 80).toFixed(0) + 'px;--dy:' + (-(60 + Math.random() * 140)).toFixed(0) + 'px;--r:0deg;animation:v2Leaf ' + (1.2 + Math.random() * 0.4).toFixed(2) + 's cubic-bezier(.3,.6,.4,1) ' + (Math.random() * 0.25).toFixed(2) + 's both';
+        box.appendChild(p); } st0.appendChild(box); setTimeout(() => box.remove(), 2100); } catch (e) {} };
+    const celebrate0 = (x0, y0) => { try { const st0 = document.querySelector('[data-stage]'); if (!st0) return; const box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden';
+      const cx = x0 == null ? 195 : x0, cy = y0 == null ? 520 : y0; const COL = ['#FF7BAC', '#FF8A3D', '#9B7BFF', '#C8F542', '#3CC6B8', '#F2B84B', '#40AAF0'];
+      for (let i = 0; i < 46; i++) { const p = document.createElement('span'); const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4, v = 160 + Math.random() * 260; const w = 5 + Math.random() * 5;
+        p.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:' + w + 'px;height:' + (w * (Math.random() < 0.5 ? 1 : 2.2)) + 'px;border-radius:' + (Math.random() < 0.4 ? '50%' : '2px') + ';background:' + COL[i % COL.length] + ';--dx:' + (Math.cos(a) * v).toFixed(0) + 'px;--dy:' + (Math.sin(a) * v + 380).toFixed(0) + 'px;--r:' + (Math.random() * 900 - 450).toFixed(0) + 'deg;animation:v2Conf ' + (1.1 + Math.random() * 0.7).toFixed(2) + 's cubic-bezier(.15,.6,.4,1) ' + (Math.random() * 0.12).toFixed(2) + 's both';
+        box.appendChild(p); } st0.appendChild(box); setTimeout(() => box.remove(), 2200); } catch (e) {} };
+    const sparks = () => { if (RM) return; try { const st0 = document.querySelector('[data-stage]'); if (!st0) return; const box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden';
+      const COL = ['#FBBF24', '#FF8A3D', '#FF5722', '#FFD27A']; for (let i = 0; i < 14; i++) { const p = document.createElement('span'); const w = 2.5 + Math.random() * 3; const c = COL[i % COL.length];
+        p.style.cssText = 'position:absolute;left:' + (40 + Math.random() * 310).toFixed(0) + 'px;top:' + (790 + Math.random() * 30).toFixed(0) + 'px;width:' + w.toFixed(1) + 'px;height:' + (w * 1.8).toFixed(1) + 'px;border-radius:50%;background:' + c + ';box-shadow:0 0 6px 2px ' + c + ';--dx:' + ((Math.random() - 0.5) * 90).toFixed(0) + 'px;--dy:' + (-(260 + Math.random() * 300)).toFixed(0) + 'px;animation:v2Spark ' + (0.95 + Math.random() * 0.25).toFixed(2) + 's cubic-bezier(.2,.7,.3,1) ' + (Math.random() * 0.2).toFixed(2) + 's both';
+        box.appendChild(p); } st0.appendChild(box); setTimeout(() => box.remove(), 1600); } catch (e) {} };
+    const fxBox = () => { const st0 = document.querySelector('[data-stage]'); if (!st0) return null; const box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden'; st0.appendChild(box); return box; };
+    const glints = (x0, y0) => { try { const box = fxBox(); if (!box) return; const cx = x0 == null ? 195 : x0, cy = y0 == null ? 520 : y0;
+      for (let i = 0; i < 16; i++) { const p = document.createElement('span'); const a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 120; const L = 10 + Math.random() * 14;
+        p.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:' + L.toFixed(0) + 'px;height:1.5px;border-radius:1px;background:linear-gradient(90deg, transparent, ' + (LT ? '#4E6E8E' : '#E6EEF5') + ');transform-origin:0 50%;--dx:' + (Math.cos(a) * v).toFixed(0) + 'px;--dy:' + (Math.sin(a) * v).toFixed(0) + 'px;rotate:' + (a * 180 / Math.PI).toFixed(0) + 'deg;animation:v2Spark 0.7s cubic-bezier(.2,.8,.3,1) ' + (Math.random() * 0.08).toFixed(2) + 's both';
+        box.appendChild(p); } setTimeout(() => box.remove(), 1100); } catch (e) {} };
+    const stardust = (x0, y0) => { try { const box = fxBox(); if (!box) return; const cx = x0 == null ? 195 : x0, cy = y0 == null ? 520 : y0; const COL = ['#FFFFFF', '#8B7CFF', '#5AD1FF', '#D66EFF'];
+      for (let i = 0; i < 28; i++) { const p = document.createElement('span'); const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 180; const w = 1.5 + Math.random() * 2.5; const c = COL[i % COL.length];
+        p.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:' + w.toFixed(1) + 'px;height:' + w.toFixed(1) + 'px;border-radius:50%;background:' + c + ';box-shadow:0 0 6px 1px ' + c + ';--dx:' + (Math.cos(a) * v).toFixed(0) + 'px;--dy:' + (Math.sin(a) * v - 30).toFixed(0) + 'px;animation:v2Spark ' + (1.1 + Math.random() * 0.6).toFixed(2) + 's cubic-bezier(.16,1,.3,1) ' + (Math.random() * 0.15).toFixed(2) + 's both';
+        box.appendChild(p); } setTimeout(() => box.remove(), 2000); } catch (e) {} };
+    const ring = (x0, y0) => { try { const box = fxBox(); if (!box) return; const cx = x0 == null ? 195 : x0, cy = y0 == null ? 520 : y0;
+      for (let i = 0; i < 2; i++) { const p = document.createElement('span'); p.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:300px;height:300px;border-radius:50%;border:1.5px solid ' + (LT ? '#111111' : '#F2F2F2') + ';animation:v2RingOut 0.9s cubic-bezier(.3,0,.2,1) ' + (i * 0.14) + 's both'; box.appendChild(p); } setTimeout(() => box.remove(), 1300); } catch (e) {} };
+    const FX = { confetti: celebrate0, bokeh, pollen, sparks: () => sparks(), glints, stardust, ring };
+    const celebrate = (x0, y0) => { if (RM) return; const f = FX[(FMETA[FAM] || {}).fx] || celebrate0; f(x0, y0); };
+    if (!this._rpOn) { this._rpOn = 1; try { document.addEventListener('pointerdown', (e) => { const b = e.target && e.target.closest && e.target.closest('[data-rp]'); if (!b) return; const r = b.getBoundingClientRect(); const sc = (r.width / b.offsetWidth) || 1; const d = Math.max(b.offsetWidth, b.offsetHeight) * 2.4;
+      const rp = document.createElement('span'); rp.setAttribute('aria-hidden', 'true'); rp.style.cssText = 'position:absolute;left:' + ((e.clientX - r.left) / sc) + 'px;top:' + ((e.clientY - r.top) / sc) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:currentColor;pointer-events:none;animation:v2Ripple 0.6s ease-out forwards'; b.appendChild(rp); setTimeout(() => rp.remove(), 650); }, true); } catch (e) {} }
+    if (!this._vv) { this._vv = 1; try { const vv = window.visualViewport; if (vv) { const f = () => { const el = document.querySelector('[data-stage]'); const sc = el ? (el.getBoundingClientRect().height / 844) || 1 : 1; const px = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); const k2 = px > 80 ? Math.round(px / sc) : 0; if (k2 !== (this.state.kb || 0)) this.setState({ kb: k2 }); }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); } } catch (e) {} }
+    const SIDX = [{"s": "home", "t": "Магистратура сабағы", "m": "Бүгін 10:00"}, {"s": "home", "t": "Эссе жазу", "m": "Бүгін 14:00"}, {"s": "home", "t": "Спортзал", "m": "Бүгін 18:30"}, {"s": "home", "t": "Анама қоңырау шалу", "m": "Бүгін"}, {"s": "home", "t": "Гитара жаттығуы", "m": "Бүгін 20:00"}, {"s": "home", "t": "Кітап оқу — 20 бет", "m": "Бүгін 21:00"}, {"s": "home", "t": "Ертеңгі сабаққа дайындық", "m": "Бүгін 21:00"}, {"s": "home", "t": "Апта жоспарын қарау", "m": "Бүгін 22:30"}, {"s": "home", "t": "Жетекшімен кездесу", "m": "Ертең 09:30"}, {"s": "home", "t": "Спортзал", "m": "Ертең 18:30"}, {"s": "home", "t": "Ата-анама қоңырау", "m": "Ертең 20:00"}, {"s": "home", "t": "Практика есебі", "m": "Кеше 15:00"}, {"s": "note", "t": "Идеялар", "m": "28 қараша"}, {"s": "note", "t": "Сатып алу", "m": "27 қараша"}, {"s": "note", "t": "Қорытынды", "m": "24 қараша"}, {"s": "note", "t": "Кітаптан үзінді", "m": "26 қараша"}, {"s": "note", "t": "Сабақ жоспары", "m": "25 қараша"}, {"s": "note", "t": "Рецепт", "m": "22 қараша"}, {"s": "fin", "t": "Донер", "m": "Тамақ · −2 200 ₸"}, {"s": "fin", "t": "Кинотеатр", "m": "Демалыс · −3 500 ₸"}, {"s": "fin", "t": "Автобус", "m": "Көлік · −120 ₸"}, {"s": "fin", "t": "Стипендия", "m": "Оқу · +52 000 ₸"}, {"s": "fin", "t": "Гитара сабағы", "m": "Жұмыс · +8 000 ₸"}, {"s": "fin", "t": "Сыйлық", "m": "Басқа · +10 000 ₸"}];
+    const vib = (n2) => { try { if (localStorage.getItem('apta.vib') === '0') return; navigator.vibrate && navigator.vibrate(typeof n2 === 'number' ? Math.max(4, Math.round(n2 * ((FMETA[FAM] || {}).hv || 1))) : n2); } catch (e) {} };
+    const PAL = [{ base: '#2A1710', glow: 'rgb(232,149,106)' }, { base: '#2A200F', glow: 'rgb(242,193,125)' }, { base: '#2B1517', glow: 'rgb(222,140,140)' }, { base: '#271D12', glow: 'rgb(214,164,104)' }, { base: '#241A1D', glow: 'rgb(196,150,170)' }, { base: '#2A1A10', glow: 'rgb(226,128,84)' }, { base: '#1E1D18', glow: 'rgb(190,180,140)' }, { base: '#271612', glow: 'rgb(205,120,100)' }, { base: '#221B16', glow: 'rgb(184,166,148)' }];
+    const SUF = 'Warm';
+    const PAGES = { home: 'V2Home', cal: 'V2Cal', habit: 'V2Habits', note: 'V2Notes', fin: 'V2Fin' };
+    const SECN = { home: 'Бүгін', cal: 'Күнтізбе', habit: 'Әдеттер', note: 'Жазбалар', diary: 'Күнделік', fin: 'Қаржы', search: 'Іздеу', user: 'Профиль' };
+    const go = (k2) => { this.setState({ navOn: false, hover: null, sy: 0 }); if (k2 === 'note') return;
+      let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {}
+      if (ok && PAGES[k2]) { window.location.href = PAGES[k2] + SUF + '.dc.html'; return; } this.toast(SECN[k2] + ' ашылады'); };
+    const RK = ['home', 'cal', 'habit', 'note', 'fin']; const here = 'note';
+    const secAt = (x, y) => { const el = document.elementFromPoint(x, y); const t = el && el.closest && el.closest('[data-sec]'); return t ? t.getAttribute('data-sec') : null; };
+    const chip = (on) => 'height: 36px; padding: 0 15px; border-radius: 18px; display: inline-flex; align-items: center; flex: none; font-size: 14px; font-weight: 400; border: none; transition: background 0.2s ease, color 0.2s ease; ' + (on ? 'background: ' + accent + '; color: #111111;' : 'background: rgba(255,255,255,0.09); color: inherit;');
+    const ADD_T = [{ k: 'task', n: 'Тапсырма', ph: 'Не істеу керек?' }, { k: 'note', n: 'Жазба', ph: 'Ойыңызды жазыңыз…' }, { k: 'exp', n: 'Шығын', ph: 'Неге жұмсадыңыз?' }];
+    const ADAYS = ['Бүгін', 'Ертең', 'Апта соңы']; const ATIMES = ['Уақытсыз', '09:00', '12:00', '14:00', '18:00', '20:00', '22:00'];
+    const ai = Math.max(0, ADD_T.findIndex(x => x.k === st.addType));
+    const secPill = (k2) => { const on = st.hover === k2; return 'transform: ' + (on ? 'translateX(8px) scale(1.06)' : 'none') + '; background: ' + (on ? '#F5F4F1' : 'rgba(255,255,255,0.1)') + '; color: ' + (on ? '#111111' : 'inherit') + ';'; };
+    const bindv = (v) => (el) => { try { if (el && document.activeElement !== el && el.value !== (v || '')) el.value = v || ''; } catch (e) {} };
+    const KN = '#2A2019'; const KDOWN = false ? !st.thmFlip : !!st.thmFlip;
+    const TR = 'transition: transform 0.4s cubic-bezier(.4,0,.2,1), box-shadow 0.4s cubic-bezier(.4,0,.2,1), opacity 0.4s ease;';
+    const rk = {
+      plate: 'position: absolute; inset: 0; border-radius: 8.5px; overflow: hidden; background: ' + KN + '; transform-origin: 50% 50%; transform: perspective(60px) rotateX(' + (KDOWN ? '9deg' : '-9deg') + '); box-shadow: ' + (KDOWN ? '-4px 4px 7px rgba(0,0,0,0.2), 0 1.2px 0 0 #FF7A2E, 0 2px 6px rgba(255,122,46,0.45)' : '-4px -2px 7px rgba(0,0,0,0.2), 0 -1.2px 0 0 #FF7A2E, 0 -2px 6px rgba(255,122,46,0.45)') + '; ' + TR,
+      slope: (isTop) => 'position: absolute; inset: 0; background: linear-gradient(' + (isTop ? '0deg' : '180deg') + ', rgba(0,0,0,0) 46%, rgba(0,0,0,0.28) 100%); opacity: ' + ((isTop ? KDOWN : !KDOWN) ? 1 : 0) + '; ' + TR,
+      ring: (isTop) => 'position: absolute; inset: 0; border-radius: 8.5px; pointer-events: none; box-shadow: inset 0 ' + (isTop ? '3px' : '-3px') + ' 5px rgba(0,0,0,0.3); -webkit-mask-image: linear-gradient(' + (isTop ? '180deg' : '0deg') + ', #000 40%, transparent 56%); mask-image: linear-gradient(' + (isTop ? '180deg' : '0deg') + ', #000 40%, transparent 56%); opacity: ' + ((isTop ? KDOWN : !KDOWN) ? 1 : 0) + '; ' + TR,
+    };
+    const sq = (st.sq || '').trim().toLowerCase();
+    const sres = sq ? SIDX.filter(x => (x.t + ' ' + x.m).toLowerCase().indexOf(sq) >= 0).slice(0, 8) : [];
+    const prSave = (patch) => { try { const o = JSON.parse(localStorage.getItem('apta.profile') || '{}'); localStorage.setItem('apta.profile', JSON.stringify(Object.assign(o, patch))); } catch (e) {} };
+    let prV = true; try { prV = localStorage.getItem('apta.vib') !== '0'; } catch (e) {}
+    const prChip = (on) => 'height: 36px; padding: 0 14px; border: none; border-radius: 18px; font: 300 14px \'Onest\', system-ui, sans-serif; transition: background 0.25s ease, color 0.25s ease; ' + (on ? 'background: ' + accent + '; color: #111111;' : 'background: rgba(255,255,255,0.1); color: inherit;');
+    const famGo = (fam) => { vib(8); try { localStorage.setItem('apta.fam', fam); localStorage.setItem('apta.mode', LT ? 'light' : 'dark'); } catch (e) {} let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {} const P0 = { home: 'V2Home', cal: 'V2Cal', habit: 'V2Habits', note: 'V2Notes', fin: 'V2Fin' }['note'] || 'V2Home';
+      if (ok) window.location.href = P0 + (FSUF[fam] || '') + (LT ? 'Light' : '') + '.dc.html'; else this.toast(((FMETA[fam] || {}).n || '') + ' тақырыбына ауысады'); };
+    const thmGo = () => { vib(8); try { localStorage.setItem('apta.mode', LT ? 'dark' : 'light'); } catch (e) {} let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {} if (ok) { const p = window.location.pathname; window.location.href = LT ? p.replace('Light.dc.html', '.dc.html') : p.replace('.dc.html', 'Light.dc.html'); } else this.toast(LT ? 'Қараңғы режимге ауысады' : 'Жарық режимге ауысады'); };
+    const kbNow = (() => { let k = 0; try { k = window.__aptaKbH || st.kb || 0; if (k) { const sEl = document.getElementById('apta-stage'); const aH = sEl ? parseFloat(getComputedStyle(sEl).getPropertyValue('--appH')) || 844 : 844; k += Math.max(0, 844 - aH); } } catch (e) {} return k; })();
+    const OB = [['Апта', 'Күніңді бір қолмен басқар: тапсырма, күнтізбе, әдет, жазба және қаржы — бәрі бір жерде.'], ['Карталарды сырғыт', 'Оңға — орындалды, солға — кейінге қалдыру немесе өшіру. Жоғары-төмен — келесі тапсырма.'], ['Бөлімдер', 'Төмендегі шевронды түртіңіз немесе жоғары тартыңыз — бөлімдер ашылады.'], ['Жылдам қосу', 'Бос жерді екі рет түртіп жазыңыз. «ертең 15:00 кофе» десеңіз, уақытын өзі түсінеді.']];
+    if (!this._obC) { this._obC = 1; let done = true, hd = true; try { done = !!localStorage.getItem('apta.onb'); hd = !!localStorage.getItem('apta.hint.note'); } catch (e) {} if (!done && 'note' === 'home') setTimeout(() => this.setState({ onbOn: true, obI: 0 }), 0); else if (!hd) setTimeout(() => this.setState({ hintOn: true }), 900); }
+    const obEnd = () => { try { localStorage.setItem('apta.onb', '1'); } catch (e) {} this.setState({ onbOn: false }); setTimeout(() => { let hd = true; try { hd = !!localStorage.getItem('apta.hint.note'); } catch (e) {} if (!hd) this.setState({ hintOn: true }); }, 500); };
+    const obGo = (d) => { const i = (this.state.obI || 0) + d; if (i < 0) return; if (i >= OB.length) { vib(10); obEnd(); return; } vib(5); this.setState({ obI: i }); };
+    const C = {
+      kbUp: kbNow,
+      onbOn: !!st.onbOn, ob0: (st.obI || 0) === 0, ob1: st.obI === 1, ob2: st.obI === 2, ob3: st.obI === 3,
+      obTitle: OB[st.obI || 0][0], obText: OB[st.obI || 0][1], obBtn: (st.obI || 0) === OB.length - 1 ? 'Бастау' : 'Келесі',
+      obDots: OB.map((_, i) => 'height: 8px; border-radius: 4px; transition: width 0.35s ease, background 0.35s ease; width: ' + (i === (st.obI || 0) ? 24 : 8) + 'px; background: ' + (i === (st.obI || 0) ? accent : 'rgba(255,255,255,0.25)') + ';'),
+      obNext: () => obGo(1), obSkip: () => obEnd(),
+      obDown: (e) => { this._ob = { x: e.clientX }; }, obUp: (e) => { const o = this._ob; this._ob = null; if (!o) return; const dx = e.clientX - o.x; if (Math.abs(dx) > 60) obGo(dx < 0 ? 1 : -1); },
+      hintOn: !!st.hintOn, hintOk: () => { vib(6); try { localStorage.setItem('apta.hint.note', '1'); } catch (e) {} this.setState({ hintOn: false }); },
+      srOn: !!st.srOn, srHint: !sq, srEmpty: !!sq && !sres.length,
+      srOpen: () => { vib(5); this._srAt = Date.now(); this.setState({ srOn: true, sq: '' }); },
+      srClose: () => { if (Date.now() - (this._srAt || 0) < 400) return; this.setState({ srOn: false }); }, srX: () => this.setState({ srOn: false }),
+      srIn: (e) => { const v = e.target.value; clearTimeout(this._sqT); this._sqT = setTimeout(() => this.setState({ sq: v }), 380); },
+      srRef: (el) => { if (el && !el._f) { el._f = 1; setTimeout(() => { try { el.focus(); } catch (e) {} }, 60); } },
+      srRes: sres.map((x, i) => ({ anim: 'animation: v2Rise 0.40s cubic-bezier(.25,.85,.3,1.04) ' + i * 40 + 'ms backwards;', t: x.t, m: x.s === 'home' ? x.m : SECN[x.s] + (x.m ? ' · ' + x.m : ''), is_home: x.s === 'home', is_cal: x.s === 'cal', is_note: x.s === 'note', is_fin: x.s === 'fin', tap: () => { vib(5); this.setState({ srOn: false }); go(x.s); } })),
+      profTap: () => { vib(5); let pr = {}; try { pr = JSON.parse(localStorage.getItem('apta.profile') || '{}'); } catch (e) {} this.setState({ prOn: true, prName: pr.name || 'Мирас', prAva: pr.ava || '', prN: !!pr.notif, prClr: false }); },
+      prOn: !!st.prOn, prClose: () => this.setState({ prOn: false }),
+      prInit: st.prAva ? '' : (st.prName || 'М').trim().charAt(0).toUpperCase(),
+      prAvaSt: st.prAva ? 'background: center / cover no-repeat url(' + st.prAva + ');' : 'background: ' + accent + ';',
+      prAvaTap: () => { try { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.style.display = 'none'; inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { this._cropImg = im; vib(6); this.setState({ crop: { src: rd.result, w: im.width, h: im.height, x: 0, y: 0, z: 1 } }); }; im.src = rd.result; }; rd.readAsDataURL(f); inp.remove(); }; document.body.appendChild(inp); inp.click(); } catch (e) {} },
+      prAvaDel: () => { vib(10); prSave({ ava: '' }); this.setState({ prAva: '' }); this.toast('Сурет өшірілді'); }, prHasAva: !!st.prAva,
+      cropOn: !!st.crop,
+      cropImgSt: (() => { const c = st.crop; if (!c) return ''; const s0 = Math.max(260 / c.w, 260 / c.h) * c.z; return 'position: absolute; left: 50%; top: 50%; width: ' + (c.w * s0).toFixed(1) + 'px; height: ' + (c.h * s0).toFixed(1) + 'px; max-width: none; transform: translate(calc(-50% + ' + c.x.toFixed(1) + 'px), calc(-50% + ' + c.y.toFixed(1) + 'px)); pointer-events: none; user-select: none; -webkit-user-drag: none;'; })(),
+      cropSrc: st.crop ? st.crop.src : '', cropZ: st.crop ? String(st.crop.z) : '1',
+      cropDown: (e) => { const P = this._cp || (this._cp = {}); P[e.pointerId] = { x: e.clientX, y: e.clientY }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} const ks = Object.keys(P); const c = this.state.crop; if (!c) return;
+        const r = e.currentTarget.getBoundingClientRect(); this._cs = (r.width / e.currentTarget.offsetWidth) || 1;
+        if (ks.length === 2) { const a = P[ks[0]], b = P[ks[1]]; this._cg = { d: Math.hypot(a.x - b.x, a.y - b.y), z: c.z, x: c.x, y: c.y, pinch: true }; } else this._cg = { sx: e.clientX, sy: e.clientY, x: c.x, y: c.y, z: c.z }; },
+      cropMove: (e) => { const P = this._cp; const g = this._cg; const c = this.state.crop; if (!P || !P[e.pointerId] || !g || !c) return; P[e.pointerId] = { x: e.clientX, y: e.clientY }; const ks = Object.keys(P);
+        const clampC = (x, y, z) => { const s0 = Math.max(260 / c.w, 260 / c.h) * z; const mx = Math.max(0, (c.w * s0 - 260) / 2), my = Math.max(0, (c.h * s0 - 260) / 2); return { x: Math.max(-mx, Math.min(mx, x)), y: Math.max(-my, Math.min(my, y)), z }; };
+        if (g.pinch && ks.length >= 2) { const a = P[ks[0]], b = P[ks[1]]; const z = Math.max(1, Math.min(4, g.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(1, g.d))); this.setState({ crop: Object.assign({}, c, clampC(g.x, g.y, z)) }); return; }
+        if (!g.pinch) this.setState({ crop: Object.assign({}, c, clampC(g.x + (e.clientX - g.sx) / this._cs, g.y + (e.clientY - g.sy) / this._cs, c.z)) }); },
+      cropUp: (e) => { const P = this._cp; if (P) delete P[e.pointerId]; if (!P || !Object.keys(P).length) this._cg = null; },
+      cropZoom: (e) => { const c = this.state.crop; if (!c) return; const z = parseFloat(e.target.value) || 1; const s0 = Math.max(260 / c.w, 260 / c.h) * z; const mx = Math.max(0, (c.w * s0 - 260) / 2), my = Math.max(0, (c.h * s0 - 260) / 2);
+        this.setState({ crop: Object.assign({}, c, { z, x: Math.max(-mx, Math.min(mx, c.x)), y: Math.max(-my, Math.min(my, c.y)) }) }); },
+      cropZoomRef: (el) => { try { if (el && st.crop && document.activeElement !== el) el.value = String(st.crop.z); } catch (e) {} },
+      cropCancel: () => this.setState({ crop: null }),
+      cropDone: () => { const c = this.state.crop; const im = this._cropImg; if (!c || !im) return; const s0 = Math.max(260 / c.w, 260 / c.h) * c.z; const S = 260 / s0; const sx = c.w / 2 - c.x / s0 - S / 2, sy = c.h / 2 - c.y / s0 - S / 2;
+        const cv = document.createElement('canvas'); cv.width = 320; cv.height = 320; cv.getContext('2d').drawImage(im, sx, sy, S, S, 0, 0, 320, 320); const url = cv.toDataURL('image/jpeg', 0.86); prSave({ ava: url }); vib(10); this.setState({ prAva: url, crop: null }); this.toast('Сурет жаңарды', true); },
+      prNameRef: (el) => { try { if (el && !el._f) { el._f = 1; el.value = st.prName || ''; } } catch (e) {} },
+      prNameIn: (e) => { const v = e.target.value; prSave({ name: v }); this.setState({ prName: v }); }, prNameKey: (e) => { if (e.key === 'Enter') e.target.blur(); },
+      prStats: (() => { let nN = 6, nF = 3, sp = 186200; try { const a = JSON.parse(localStorage.getItem('apta.notes.v2') || 'null'); if (a) { nN = (a.notes || []).length; nF = (a.folders || []).length; } const b = JSON.parse(localStorage.getItem('apta.fin.v2') || 'null'); if (b) sp = b.spent || sp; } catch (e) {}
+        const f2 = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return [['Жазба', nN, (v) => String(v)], ['Папка', nF, (v) => String(v)], ['Ай шығыны', sp, (v) => f2(v) + ' ₸']].map(([n2, v, f]) => ({ n: n2, v: f(v), ref: countUp(v, f) })); })(),
+      prFams: Object.keys(FMETA).map((k) => { const M2 = FMETA[k]; const on = FAM === k; const g = LT ? M2.sw[0] : M2.sw[1]; return { n: M2.n, on: on ? 'true' : 'false', tap: () => { if (!on) famGo(k); }, sw: 'width: 18px; height: 18px; border-radius: 50%; flex: none; background: ' + g + '; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.3);', style: prChip(on) + ' display: inline-flex; align-items: center; gap: 7px; padding: 0 12px 0 9px; flex: none;' }; }),
+      prLightA: LT ? 'true' : 'false', prDarkA: LT ? 'false' : 'true',
+      prLightSt: prChip(LT), prDarkSt: prChip(!LT),
+      prLight: () => { if (!LT) thmGo(); }, prDark: () => { if (LT) thmGo(); },
+      prAcc: [[(FMETA[FAM] || FMETA.base).a1[0], LT ? (FMETA[FAM] || FMETA.base).a1[1] : (FMETA[FAM] || FMETA.base).a1[2]], ...((FMETA[FAM] || {}).a2 ? [(FMETA[FAM]).a2] : []), ['Қызғылт сары', '#FF8A3D'], ['Күлгін', '#9B7BFF'], ['Көгілдір', '#3CC6B8'], ['Қызғылт', '#FF7BAC']].map(([n2, c]) => ({ n: n2, on: accent === c ? 'true' : 'false', tap: () => { vib(5); try { localStorage.setItem('apta.accent', c); } catch (e) {} this.setState({ accN: (this.state.accN || 0) + 1 }); },
+        style: 'width: 30px; height: 30px; border-radius: 50%; border: none; background: ' + c + '; transition: transform 0.40s cubic-bezier(.25,.85,.3,1.04), box-shadow 0.2s ease;' + (accent === c ? ' transform: scale(1.15); box-shadow: 0 0 0 2px ' + (LT ? '#FFFFFF' : '#16110D') + ', 0 0 0 3.5px ' + c + ';' : '') })),
+      prNA: st.prN ? 'true' : 'false', prNT: 'background: ' + (st.prN ? accent : 'rgba(255,255,255,0.2)') + ';', prNK: 'transform: translateX(' + (st.prN ? 22 : 0) + 'px);',
+      prNotifSub: st.prN ? 'Қосулы' : 'Өшірулі',
+      prNotif: () => { vib(6); const on = !this.state.prN; if (on) { try { if (window.Notification && Notification.permission !== 'granted') Notification.requestPermission().then((p) => { if (p !== 'granted') { this.setState({ prN: false }); prSave({ notif: false }); this.toast('Рұқсат берілмеді'); } }); } catch (e) {} } this.setState({ prN: on }); prSave({ notif: on }); },
+      prVA: prV ? 'true' : 'false', prVT: 'background: ' + (prV ? accent : 'rgba(255,255,255,0.2)') + ';', prVK: 'transform: translateX(' + (prV ? 22 : 0) + 'px);',
+      prVib: () => { try { localStorage.setItem('apta.vib', prV ? '0' : '1'); } catch (e) {} this.setState({ vibN: (this.state.vibN || 0) + 1 }); if (!prV) { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} } },
+      prClearT: st.prClr ? 'Иә, өшіру' : 'Тазалау', prClearSt: 'height: 40px; padding: 0 16px; border: none; border-radius: 20px; font: 300 14px \'Onest\', system-ui, sans-serif; transition: background 0.25s ease, color 0.25s ease; ' + (st.prClr ? 'background: #E25A6E; color: #FFFFFF;' : 'background: rgba(255,255,255,0.12); color: inherit;'),
+      prClear: () => { if (!this.state.prClr) { vib(8); this.setState({ prClr: true }); clearTimeout(this._prc); this._prc = setTimeout(() => this.setState({ prClr: false }), 3000); return; } try { localStorage.removeItem('apta.notes.v2'); localStorage.removeItem('apta.fin.v2'); } catch (e) {} vib(14); this.setState({ prClr: false }); this.toast('Деректер тазаланды', true); },
+      thmPlate: rk.plate, thmSlT: rk.slope(true), thmSlB: rk.slope(false), thmRgT: rk.ring(true), thmRgB: rk.ring(false),
+      thmTap: () => { if (this._thm) return; this._thm = true; vib(12); try { localStorage.setItem('apta.mode', LT ? 'dark' : 'light'); } catch (e) {} this.setState({ thmFlip: true });
+        setTimeout(() => { let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {} if (ok) { const p = window.location.pathname; window.location.href = false ? p.replace('Light.dc.html', '.dc.html') : p.replace('.dc.html', 'Light.dc.html'); } else setTimeout(() => { this._thm = false; this.setState({ thmFlip: false }); }, 900); }, 520); },
+      accent, sp_home: secPill('home'), sp_cal: secPill('cal'), sp_note: secPill('note'), sp_fin: secPill('fin'), sp_habit: secPill('habit'), go_habit: () => go('habit'), sp_diary: secPill('diary'), go_diary: () => go('diary'), go_home: () => go('home'), go_cal: () => go('cal'), go_note: () => go('note'), go_fin: () => go('fin'), addRef: bindv(st.addText), amtRef: bindv(st.addAmt),
+      hDown: (e) => { this._h = { y: e.clientY, open: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} },
+      hMove: (e) => { const h = this._h; if (!h) return; if (!h.open && h.y - e.clientY > 24) { h.open = true; vib(8); this.setState({ navOn: true, hover: null }); }
+        if (h.open) { let best = null, bd = 1e9; document.querySelectorAll('[data-sec]').forEach(el => { const r = el.getBoundingClientRect(); const d = Math.abs(e.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; best = el; } });
+          const k2 = best && bd < 60 ? best.getAttribute('data-sec') : null; if (k2 !== this.state.hover) { this.setState({ hover: k2 }); if (k2) vib(6); } } },
+      hUp: (e) => { const h = this._h; this._h = null; if (h && !h.open && e && Math.abs(e.clientY - h.y) < 12) { vib(8); this.setState({ navOn: true, hover: null }); return; } if (!h || !h.open) return; const k2 = this.state.hover; if (k2) { vib(10); setTimeout(() => go(k2), 120); } },
+      navOn: !!st.navOn, navClose: () => this.setState({ navOn: false, hover: null }),
+      plus: () => this.setState({ addOn: true, asy: 0, addText: '', addAmt: '', addType: 'note' }),
+      toastOn: !!st.toast, toastText: st.toast || '', toastActOn: !!st.toast && !!st.toastActL, toastActL: st.toastActL || '', toastDur: st.toastActL ? 5.2 : 2.6, toastActDo: () => { const a = this._tAct; clearTimeout(this._tt); this._tAct = null; this.setState({ toast: null, toastActL: null }); if (a) a.f(); }, toastChk: !!st.toastChk && !!st.toast,
+      addOn: !!st.addOn,
+      addTabs: ADD_T.map((x, i) => ({ n: x.n, pick: () => this.setState({ addType: x.k }), style: 'position: relative; z-index: 1; flex: 1 1 0; border: none; background: transparent; font-size: 14px; font-weight: 400; color: ' + (i === ai ? '#111111' : 'inherit') + '; transition: color 0.25s ease;' })),
+      addInd: 'position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3); border-radius: 19px; background: ' + accent + '; transform: translateX(' + (ai * 100) + '%); transition: transform 0.40s cubic-bezier(.25,.85,.3,1.04);',
+      addPh: ADD_T[ai].ph, addText: st.addText, addInput: (e) => this.setState({ addText: e.target.value }),
+      isTask: ai === 0, isExp: ai === 2, showCols: ai !== 2,
+      addAmt: st.addAmt, amtInput: (e) => this.setState({ addAmt: e.target.value.replace(/[^0-9 ]/g, '') }),
+      addDays: ADAYS.map((d, i) => ({ n: d, pick: () => this.setState({ addDay: i }), style: chip(st.addDay === i) })),
+      addTimes: ATIMES.map((d, i) => ({ n: d, pick: () => this.setState({ addTime: i }), style: chip(st.addTime === i) })),
+      addCols: PAL.map((p, i) => ({ pick: () => this.setState({ addCol: i }), style: 'width: 28px; height: 28px; padding: 0; border: none; border-radius: 50%; background: radial-gradient(circle at 50% 20%, ' + p.glow + ', ' + p.base + ' 95%); box-shadow: ' + (st.addCol === i ? '0 0 0 2px ' + p.glow + ', 0 0 0 5px rgba(255,255,255,0.0)' : 'inset 0 0 0 1px rgba(255,255,255,0.2)') + '; transform: scale(' + (st.addCol === i ? 1.15 : 1) + '); transition: transform 0.2s ease;' })),
+      mic: () => { vib(8); this.toast('Тыңдап тұрмын… айтыңыз'); },
+      addGo: () => { const txt = (this.state.addText || '').trim(); if (!txt) { this.toast('Алдымен жазыңыз'); return; } vib(10); const item = { type: ADD_T[ai].k, title: txt, day: st.addDay, time: st.addTime ? ATIMES[st.addTime] : '', c: st.addCol, amt: st.addAmt }; this.setState({ addOn: false, addText: '', addAmt: '', asy: 0 }); addHook(item); },
+      addClose: () => this.setState({ addOn: false, asy: 0 }),
+      aDown: (e) => { const tg = e.target; if (tg && tg.closest && tg.closest('textarea, input, button, [role=button]')) return; this._a = { y: e.clientY }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} },
+      aMove: (e) => { const a = this._a; if (!a) return; const d = e.clientY - a.y; this.setState({ asy: d > 0 ? d : d * 0.15 }); },
+      aUp: () => { const a = this._a; this._a = null; if (!a) return; if (this.state.asy > 90) this.setState({ addOn: false, asy: 0 }); else this.setState({ asy: 0 }); },
+      addOuter: 'left: 0; top: 0; transform: translateY(' + st.asy + 'px); transition: ' + (this._a ? 'none' : 'transform 0.34s cubic-bezier(.25,.85,.3,1.04)') + '; animation: v2Sheet 0.48s cubic-bezier(.25,.85,.3,1.04) backwards;'
+    };
+
+
+
+    const FGc = '255,255,255';
+    const LSK = 'apta.notes.v2';
+    const persist = () => { clearTimeout(this._psT); this._psT = setTimeout(() => { try { const s3 = this.state; localStorage.setItem(LSK, JSON.stringify({ notes: s3.notes, folders: s3.folders, diary: s3.diary })); } catch (e) {} }, 250); };
+    const setP = (patch) => { this.setState(patch); persist(); };
+    if (!this._nl) { this._nl = 1; let loaded = null; try { const raw = localStorage.getItem(LSK); if (raw) loaded = JSON.parse(raw); } catch (e) {}
+      const MNS0 = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+      const seed = [['Идеялар', 'Апта қосымшасына дауыспен енгізу. Карталарды түспен топтау. Апта соңында қорытынды.', 4, null, 'Идеялар', true, 2],
+        ['Сатып алу', 'Нан, сүт, жұмыртқа, алма, шай, дәптер', 3, 'lines', 'Жеке', false, 3], ['Кітаптан үзінді', '«Кішкентай қадамдар үлкен өзгеріске апарады»', 1, null, 'Жеке', false, 5],
+        ['Сабақ жоспары', '1. Кіріспе — 5 мин\n2. Тапсырма — 25 мин\n3. Талқылау — 10 мин\n4. Қорытынды', 0, 'grid', 'Оқу', true, 6], ['Қорытынды', '12 іс орындалды. Ұйқы жақсарды.', 6, 'dots', 'Оқу', false, 7], ['Рецепт', 'Палау: күріш, сәбіз, ет, пияз, сарымсақ', 2, null, null, false, 9]];
+      const def = { notes: seed.map((x, i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - x[6]); return { id: 'n' + i, title: x[0], html: x[1].split('\n').map(l => '<div>' + l + '</div>').join(''), text: x[1], c: x[2], pat: x[3], folder: x[4], pinned: x[5], font: 'sans', fs: 17, date: d.getDate() + ' ' + MNS0[d.getMonth()], media: '' }; }),
+        diary: 'Бүгін сабақ жақсы өтті. Кешке гитарада жаңа аккорд үйрендім.' };
+      setTimeout(() => this.setState(Object.assign(def, loaded || {})), 0); }
+    const FONTS = { sans: ["'Onest', system-ui, sans-serif", 'Onest'], serif: ["Georgia, 'Times New Roman', serif", 'Serif'], mono: ["ui-monospace, 'SF Mono', Menlo, monospace", 'Mono'], hand: ["'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive", 'Қолжазба'] };
+    const patCss = (p, a) => p === 'dots' ? 'background-image: radial-gradient(circle, rgba(' + FGc + ',' + (0.11 * a).toFixed(3) + ') 0.8px, transparent 1.1px); background-size: 18px 18px;'
+      : p === 'grid' ? 'background-image: linear-gradient(rgba(' + FGc + ',' + (0.06 * a).toFixed(3) + ') 0.5px, transparent 0.5px), linear-gradient(90deg, rgba(' + FGc + ',' + (0.06 * a).toFixed(3) + ') 0.5px, transparent 0.5px); background-size: 22px 22px;'
+      : p === 'lines' ? 'background-image: linear-gradient(transparent 27px, rgba(' + FGc + ',' + (0.08 * a).toFixed(3) + ') 27px, rgba(' + FGc + ',' + (0.08 * a).toFixed(3) + ') 27.5px, transparent 27.5px); background-size: 100% 28px;' : '';
+    const bgOf = (c, alpha) => { if (c == null) return LT ? 'rgba(255,255,255,' + (0.72 * alpha).toFixed(2) + ')' : 'rgba(42,32,25,' + (0.75 * alpha).toFixed(2) + ')'; const P = PAL[c % PAL.length];
+      if (LT) return 'color-mix(in srgb, color-mix(in srgb, ' + P.glow + ' 32%, ' + P.base + ') ' + Math.round(alpha * 100) + '%, transparent)';
+      return 'radial-gradient(120% 80% at 50% -12%, color-mix(in srgb, ' + P.glow + ' ' + Math.round(alpha * 70) + '%, transparent), transparent 72%), color-mix(in srgb, ' + P.base + ' ' + Math.round(alpha * 100) + '%, transparent)'; };
+    const MNS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+    const todayS = now.getDate() + ' ' + MNS[now.getMonth()];
+    // ---- list & layout
+    const sel = st.fSel;
+    const vis = st.notes.filter(n => sel === 'all' || n.folder === sel);
+    const ord = vis.filter(n => n.pinned).concat(vis.filter(n => !n.pinned));
+    const NH = (n) => 184;
+    const colH = [0, 0]; const LAYN = {}; ord.forEach(n => { const h = NH(n); const c2 = colH[0] <= colH[1] ? 0 : 1; LAYN[n.id] = { x: c2 * 185, y: colH[c2], h }; colH[c2] += h + 12; });
+    const gridH = Math.max(120, Math.max(colH[0], colH[1]));
+    const sc = st.nsc || 0;
+    const openEd = (n, fromFab) => { vib(6); const d = JSON.parse(JSON.stringify(n)); this._edAt = Date.now(); this._rng = null;
+      this.setState({ ed: d, edNew: !!n._new, edFrom: fromFab || null, edFolderOn: false, pop: null, bold: false }); };
+    const nScEl = () => this._nSc;
+    const momentum = (v) => { const el = nScEl(); if (!el) return; cancelAnimationFrame(this._mom); let vv = v; const step = () => { el.scrollTop -= vv * 16; vv *= 0.94; if (Math.abs(vv) > 0.03) this._mom = requestAnimationFrame(step); }; this._mom = requestAnimationFrame(step); };
+    const dropN = (id, dx, dy) => { const L0 = LAYN[id]; if (!L0) return; const cx = L0.x + 86 + dx, cy = L0.y + L0.h / 2 + dy; let best = null, bd = 1e9;
+      ord.forEach(n => { if (n.id === id) return; const L = LAYN[n.id]; const d2 = Math.hypot(L.x + 87 - cx, L.y + L.h / 2 - cy); if (d2 < bd) { bd = d2; best = n; } });
+      if (!best || bd > 150) return; const arr = this.state.notes.slice(); const fi = arr.findIndex(n => n.id === id); const mv = arr.splice(fi, 1)[0]; let ti = arr.findIndex(n => n.id === best.id);
+      if (cy > LAYN[best.id].y + LAYN[best.id].h / 2) ti += 1; if (mv.pinned !== best.pinned) mv.pinned = best.pinned; arr.splice(ti, 0, mv); vib(10); setP({ notes: arr }); };
+    const cards = ord.map((n, i) => { const L = LAYN[n.id]; const dr = st.ndrag && st.ndrag.id === n.id ? st.ndrag : null; const f = FONTS[n.font || 'sans'] || FONTS.sans;
+      return { title: n.title || 'Атаусыз', text: n.text || '', pinned: !!n.pinned, aria: (n.pinned ? 'Бекітілген. ' : '') + (n.title || 'Атаусыз'),
+        meta: n.date + (n.media ? '  ' + n.media : ''), font: 'font-family: ' + f[0] + ';',
+        outer: 'position: absolute; left: ' + L.x + 'px; top: ' + L.y + 'px; width: 173px; height: ' + L.h + 'px; border-radius: 48px; touch-action: none; cursor: pointer; z-index: ' + (dr ? 20 : 1) + '; '
+          + 'transform: ' + (dr ? 'translate(' + dr.dx.toFixed(1) + 'px, ' + dr.dy.toFixed(1) + 'px) scale(1.06)' : 'none') + '; '
+          + (dr ? 'transition: none; box-shadow: 0 18px 40px rgba(0,0,0,0.25);' : 'transition: top 0.52s cubic-bezier(.25,.85,.3,1.04), left 0.52s cubic-bezier(.25,.85,.3,1.04), transform 0.40s cubic-bezier(.25,.85,.3,1.04);')
+          + (st.nSel && st.nSel.indexOf(n.id) >= 0 && !dr ? ' box-shadow: 0 0 0 2.5px ' + accent + '; scale: 0.97;' : '') + ' animation: v2Reveal 0.57s cubic-bezier(.25,.85,.3,1.04) ' + Math.min(i, 8) * 50 + 'ms backwards;',
+        bg: 'position: absolute; inset: 0; border-radius: 48px; overflow: hidden; background: ' + bgOf(n.c, 0.82) + '; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.16);',
+        pat: 'position: absolute; inset: 0; opacity: 0.6; filter: blur(0.6px); ' + patCss(n.pat, 1),
+        sel: !!(st.nSel && st.nSel.indexOf(n.id) >= 0),
+        down: (ev) => { cancelAnimationFrame(this._mom); const r = ev.currentTarget.getBoundingClientRect(); const sc0 = (r.width / ev.currentTarget.offsetWidth) || 1;
+          this._nb = { id: n.id, x: ev.clientX, y: ev.clientY, ly: ev.clientY, lt: Date.now(), v: 0, sc: sc0, moved: false, armed: false, pull: 0 }; try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (er) {}
+          clearTimeout(this._nlp); this._nlp = setTimeout(() => { const b = this._nb; if (b && !b.moved) { vib(18); b.armed = true; this._armed = true; const cur = this.state.nSel || []; if (cur.indexOf(n.id) < 0) this.setState({ nSel: cur.concat(n.id) }); } }, 420); },
+        move: (ev) => { const b = this._nb; if (!b || b.id !== n.id) return; const dx = (ev.clientX - b.x) / b.sc, dy = (ev.clientY - b.y) / b.sc; if (Math.abs(dx) + Math.abs(dy) > 8) { b.moved = true; clearTimeout(this._nlp); }
+          if (b.armed) { if (ev.cancelable) ev.preventDefault(); this.setState({ ndrag: { id: n.id, dx, dy } }); return; }
+          const step = (ev.clientY - b.ly) / b.sc; const t2 = Date.now(); b.v = step / Math.max(1, t2 - b.lt); b.ly = ev.clientY; b.lt = t2; const el = nScEl(); if (!el) return;
+          if (el.scrollTop <= 0 && (b.pull > 0 || step > 0)) { b.pull = Math.max(0, b.pull + step); this.setState({ npull: rubber(b.pull, 110) }); } else el.scrollTop -= step; },
+        up: () => { const b = this._nb; this._nb = null; this._armed = false; clearTimeout(this._nlp); if (!b || b.id !== n.id) return; const d = this.state.ndrag;
+          if (b.armed && d && b.moved) { this.setState({ ndrag: null }); dropN(n.id, d.dx, d.dy); return; }
+          if (b.armed) { this.setState({ ndrag: null }); return; }
+          if (b.pull > 0) { this.setState({ npull: 0 }); return; }
+          if (b.moved) { if (Math.abs(b.v) > 0.15) momentum(b.v); return; }
+          const cur = this.state.nSel; if (cur) { vib(5); const nx = cur.indexOf(n.id) >= 0 ? cur.filter(x => x !== n.id) : cur.concat(n.id); this.setState({ nSel: nx.length ? nx : null, nFold: false }); return; }
+          openEd(n, null); } }; });
+    // ---- editor
+    const ed = st.ed;
+    const edUpd = (patch) => this.setState({ ed: Object.assign({}, this.state.ed, patch) });
+    const body = () => this._edBody;
+    const keepSel = () => { try { const s4 = window.getSelection(); const b = body(); if (s4 && s4.rangeCount && b && b.contains(s4.anchorNode)) this._rng = s4.getRangeAt(0).cloneRange(); } catch (e) {} };
+    const restoreSel = () => { const b = body(); if (!b) return; try { b.focus({ preventScroll: true }); const s4 = window.getSelection(); if (this._rng) { s4.removeAllRanges(); s4.addRange(this._rng); } else { const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); s4.removeAllRanges(); s4.addRange(r); } } catch (e) {} };
+    const exec = (cmd, val) => { restoreSel(); try { document.execCommand('styleWithCSS', false, true); document.execCommand(cmd, false, val); } catch (e) {} keepSel(); };
+    const insertHTML = (h) => { restoreSel(); try { document.execCommand('insertHTML', false, h); } catch (e) { const b = body(); if (b) b.insertAdjacentHTML('beforeend', h); } keepSel(); };
+    const mediaOf = (b) => { if (!b) return ''; const parts = []; if (b.querySelector('img')) parts.push('🖼'); if (b.querySelector('audio')) parts.push('🎙'); if (b.querySelector('[data-att]')) parts.push('📎'); return parts.join(' '); };
+    const edCommit = () => { const d = this.state.ed; if (!d) return null; const b = body(); if (this._selEl) { this._selEl.style.outline = ''; this._selEl.style.outlineOffset = ''; } const tEl = this._edTitle; const title = tEl ? tEl.value.trim() : (d.title || '');
+      const html = b ? b.innerHTML : (d.html || ''); const text = b ? (b.innerText || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 220) : (d.text || '');
+      if (!title && !text && !(b && b.querySelector('img,audio,[data-att]'))) return 'empty';
+      const nn = Object.assign({}, d, { title, html, text, media: mediaOf(b) }); delete nn._new;
+      const arr = this.state.notes.slice(); const ix = arr.findIndex(x => x.id === d.id); if (ix >= 0) arr[ix] = nn; else arr.unshift(nn); setP({ notes: arr }); return 'ok'; };
+    const edClose = () => { if (this._selEl) { this._selEl.style.outline = ''; this._selEl = null; } this.setState({ ed: null, pop: null, edFolderOn: false, recOn: false, brushOn: false, edMedia: null }); this._rng = null; };
+    const pickFile = (accept, cb) => { try { const inp = document.createElement('input'); inp.type = 'file'; if (accept) inp.accept = accept; inp.style.display = 'none'; inp.onchange = () => { const f = inp.files && inp.files[0]; if (f) cb(f); inp.remove(); }; document.body.appendChild(inp); inp.click(); } catch (e) {} };
+    const kb2 = (n2) => n2 < 1024 ? n2 + ' Б' : n2 < 1048576 ? Math.round(n2 / 1024) + ' КБ' : (n2 / 1048576).toFixed(1) + ' МБ';
+    const esc = (s5) => String(s5).replace(/[&<>"]/g, (c5) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c5]));
+    const popT = (k) => { vib(4); this.setState({ pop: this.state.pop === k ? null : k }); };
+    const optSt = (on) => 'height: 36px; padding: 0 14px; border: none; border-radius: 18px; font-size: 14px; font-family: inherit; color: ' + (on ? '#111111' : 'inherit') + '; background: ' + (on ? accent : 'rgba(255,255,255,0.12)') + '; transition: background 0.2s ease, transform 0.29s cubic-bezier(.25,.85,.3,1.04);' + (on ? ' transform: scale(1.04);' : '');
+    const tbOn = (on) => on ? 'background: ' + accent + '; color: #111111;' : 'background: transparent;';
+    const MARKS = [['Сары', 'rgba(255,214,10,0.55)'], ['Жасыл', 'rgba(110,220,120,0.5)'], ['Қызғылт', 'rgba(255,120,170,0.45)'], ['Көк', 'rgba(90,170,255,0.45)'], ['Жоқ', 'transparent']];
+    const PATS = [[null, 'Жоқ'], ['dots', 'Нүкте'], ['grid', 'Тор'], ['lines', 'Жолақ']];
+    const PENC = [['Қара', LT ? '#1A1A1E' : '#F5F4F1'], ['Қызыл', '#E8475F'], ['Сары', '#F2B84B'], ['Жасыл', '#3CC6B8'], ['Көк', '#5266F0'], ['Күлгін', '#9B7BFF']];
+    const PENW = [['Жіңішке', 3], ['Орташа', 7], ['Қалың', 14]];
+    const fab = (n2) => { const d = { id: 'n' + Date.now(), _new: 1, title: '', html: '', text: '', c: null, pat: null, folder: this.state.fSel === 'all' ? null : this.state.fSel, pinned: false, font: 'sans', fs: 17, date: todayS, media: '' }; openEd(d, 'fab'); };
+    const recStop = () => { try { if (this._rec && this._rec.state !== 'inactive') this._rec.stop(); } catch (e) {} clearInterval(this._recI); };
+    const V = {
+      dateLine: (WD[now.getDay()] + ' · ' + now.getDate() + ' ' + MN[now.getMonth()]),
+      hdrSt: 'transform: translateY(' + (-Math.min(sc, 60) * 0.45).toFixed(1) + 'px) scale(' + (1 - Math.min(sc, 60) / 360).toFixed(3) + '); opacity: ' + (st.nSel ? 0 : Math.max(0, 1 - sc / 70)).toFixed(2) + '; transition: transform 0.08s linear;',
+      nScRef: (el) => { this._nSc = el; }, nScroll: (e) => { const y = e.target.scrollTop; if (Math.abs((this.state.nsc || 0) - y) > 2 && (y < 90 || (this.state.nsc || 0) < 90)) this.setState({ nsc: y }); },
+      pullSt: 'transform: translateY(' + (st.npull || 0).toFixed(1) + 'px); transition: ' + (this._nb && this._nb.pull ? 'none' : 'transform 0.63s cubic-bezier(.25,.85,.3,1.04)') + ';',
+      diaryBg: 'background: ' + bgOf(4, 0.7) + '; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.16)',
+      diaryDate: now.getDate() + ' ' + MN[now.getMonth()], diaryRef: bindv(st.diary), diaryInput: (e) => setP({ diary: e.target.value }),
+      folders: [['all', 'Барлығы']].concat(st.folders.map(f => [f, f])).map(([k, n2], i) => { const on = st.fSel === k; const cnt = k === 'all' ? st.notes.length : st.notes.filter(x => x.folder === k).length;
+        return { n: n2, c: cnt, on: on ? 'true' : 'false', tap: () => { vib(4); this.setState({ fSel: k, jig: false }); }, style: 'height: 28px; padding: 0 11px; flex: none; border: none; border-radius: 14px; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; font-size: 12.5px; transition: background 0.25s ease, color 0.25s ease; ' + (on ? 'background: ' + accent + '; color: #111111;' : 'background: rgba(255,255,255,0.09); color: inherit;') + ' animation: v2Rise 0.35s ease ' + i * 40 + 'ms backwards;' }; }),
+      fAdding: !!st.fAdding, fAdd: () => { vib(4); this.setState({ fAdding: true }); },
+      fAddRef: (el) => { if (el && !el._f) { el._f = 1; setTimeout(() => { try { el.focus(); } catch (e) {} }, 30); } },
+      fAddKey: (e) => { if (e.key === 'Enter') { const v = e.target.value.trim(); if (v && this.state.folders.indexOf(v) < 0) { setP({ folders: this.state.folders.concat(v), fSel: v, fAdding: false }); this.toast('Папка қосылды', true); } else this.setState({ fAdding: false }); } if (e.key === 'Escape') this.setState({ fAdding: false }); },
+      fAddBlur: (e) => { const v = e.target.value.trim(); if (v && this.state.folders.indexOf(v) < 0) setP({ folders: this.state.folders.concat(v), fAdding: false }); else this.setState({ fAdding: false }); },
+      gridH, cards, emptyF: !ord.length, newNote: fab,
+      selOn: !!st.nSel, selN: (st.nSel ? st.nSel.length : 0) + ' таңдалды', nFoldOn: !!(st.nSel && st.nFold),
+      selX: () => this.setState({ nSel: null, nFold: false }),
+      selPin: () => { const S = st.nSel || []; const all = S.every(id => (st.notes.find(x => x.id === id) || {}).pinned); vib([8, 30, 8]); setP({ notes: st.notes.map(x => S.indexOf(x.id) >= 0 ? Object.assign({}, x, { pinned: !all }) : x), nSel: null }); this.toast(all ? 'Бекітуден алынды' : 'Бекітілді', true); },
+      selFold: () => { vib(4); this.setState({ nFold: !st.nFold }); },
+      selFolders: [[null, 'Папкасыз']].concat(st.folders.map(f => [f, f])).map(([k, n2]) => ({ n: n2, tap: () => { const S = st.nSel || []; vib(6); setP({ notes: st.notes.map(x => S.indexOf(x.id) >= 0 ? Object.assign({}, x, { folder: k }) : x), nSel: null, nFold: false }); this.toast(S.length + ' жазба → ' + n2, true); } })),
+      selDel: () => { const S = st.nSel || []; vib(14); this._nUndo = st.notes; setP({ notes: st.notes.filter(x => S.indexOf(x.id) < 0), nSel: null, nFold: false }); this.toast(S.length + ' жазба өшірілді'); },
+      // editor
+      edOn: !!ed,
+      edBg: 'background: ' + (ed ? (ed.c == null ? (LT ? '#F6F5F2' : '#201812') : (LT ? 'color-mix(in srgb, ' + PAL[ed.c % PAL.length].glow + ' 26%, ' + PAL[ed.c % PAL.length].base + ')' : 'radial-gradient(130% 60% at 50% -10%, color-mix(in srgb, ' + PAL[ed.c % PAL.length].glow + ' 40%, transparent), transparent 70%), ' + PAL[ed.c % PAL.length].base)) : 'transparent') + '; transition: background 0.4s ease',
+      edAnim: st.edFrom === 'fab' ? '--mx: 341px; --my: 771px; animation: v2Morph 0.55s cubic-bezier(.3,.8,.3,1) both' : 'animation: v2Zoom 0.44s cubic-bezier(.25,.85,.3,1.04) backwards',
+      edPat: 'position: absolute; inset: 0; pointer-events: none; transition: opacity 0.3s ease; ' + (ed ? patCss(ed.pat, 1) : ''),
+      edKeep: (e) => { keepSel(); e.preventDefault(); },
+      edBack: () => { const r = edCommit(); if (r === 'ok') this.toast('Сақталды', true); recStop(); edClose(); },
+      edDel: () => { const d = this.state.ed; if (!d) return; vib(14); setP({ notes: this.state.notes.filter(x => x.id !== d.id) }); recStop(); edClose(); if (!d._new) this.toast('Өшірілді'); },
+      edFolder: ed ? (ed.folder || 'Папкасыз') : '', edFolderTap: () => { vib(4); this.setState({ edFolderOn: !this.state.edFolderOn, pop: null }); }, edFolderOn: !!st.edFolderOn,
+      edFolders: [[null, 'Папкасыз']].concat(st.folders.map(f => [f, f])).map(([k, n2]) => ({ n: n2, on: ed && ed.folder === k ? 'true' : 'false', tap: () => { vib(4); edUpd({ folder: k }); this.setState({ edFolderOn: false }); },
+        style: 'height: 42px; padding: 0 16px; border: none; border-radius: 21px; text-align: left; font: 300 15px \'Onest\', system-ui, sans-serif; color: inherit; background: ' + (ed && ed.folder === k ? 'rgba(255,255,255,0.14)' : 'transparent') + ';' })),
+      edPinned: ed && ed.pinned ? 'true' : 'false', edPin: () => { vib([8, 30, 8]); edUpd({ pinned: !this.state.ed.pinned }); },
+      edPinSt: 'width: 44px; height: 44px; border: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; transition: background 0.25s ease, color 0.25s ease; ' + (ed && ed.pinned ? 'background: ' + accent + '; color: #111111;' : 'background: rgba(255,255,255,0.12); color: inherit;'),
+      edPinIc: 'transition: transform 0.52s cubic-bezier(.25,.85,.3,1.04); transform: rotate(' + (ed && ed.pinned ? '35deg) scale(1.1)' : '0deg)') + ';',
+      edTitleRef: (el) => { this._edTitle = el; try { if (el && ed && el._k !== ed.id) { el._k = ed.id; el.value = ed.title || ''; if (ed._new) setTimeout(() => { try { el.focus(); } catch (e) {} }, 420); } } catch (e) {} },
+      edTitleKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = body(); if (b) { b.focus(); } } },
+      edMeta: ed ? ed.date + (ed.folder ? ' · ' + ed.folder : '') : '',
+      edBodyRef: (el) => { this._edBody = el; try { if (el && ed && el._k !== ed.id) { el._k = ed.id; el.innerHTML = ed.html || ''; } } catch (e) {} },
+      edBodyKey: (e) => { if (e.key !== 'Backspace') return; try { const s4 = window.getSelection(); if (!s4.rangeCount || !s4.isCollapsed) return; const r = s4.getRangeAt(0); let row = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement; row = row && row.closest ? row.closest('div') : null; const b = body(); if (!row || row === b || !b.contains(row)) return;
+        const ck = row.querySelector('[data-ck]'); if (!ck) return; const pre = document.createRange(); pre.setStart(row, 0); pre.setEnd(r.startContainer, r.startOffset); if (pre.toString().replace(/[○●\u200B\s]/g, '').length) return;
+        e.preventDefault(); ck.remove(); row.style.display = ''; row.style.textDecoration = ''; row.style.opacity = ''; vib(5); } catch (er) {} },
+      edMedia: !!st.edMedia, edMediaL: st.edMedia === 'img' ? 'Суретті өшіру' : st.edMedia === 'aud' ? 'Аудионы өшіру' : 'Файлды өшіру',
+      edMediaDel: () => { const el = this._selEl; if (el) { const nx = el.nextSibling; el.remove(); if (nx && nx.nodeType === 1 && nx.tagName === 'DIV' && !nx.textContent.trim() && nx.querySelector && !nx.querySelector('img,audio')) nx.remove(); } this._selEl = null; vib(12); this.setState({ edMedia: null }); this.toast('Өшірілді'); },
+      edBodyClick: (e) => { const t5 = e.target; const md = t5 && t5.closest ? t5.closest('img,[data-att],[data-aud]') : null; if (this._selEl && this._selEl !== md) { this._selEl.style.outline = ''; this._selEl = null; if (this.state.edMedia) this.setState({ edMedia: null }); }
+        if (md) { if (t5.closest('a')) e.preventDefault(); this._selEl = md; md.style.outline = '2.5px solid ' + accent; md.style.outlineOffset = '3px'; vib(5); this.setState({ edMedia: md.tagName === 'IMG' ? 'img' : md.getAttribute('data-aud') ? 'aud' : 'att' }); return; } if (t5 && t5.getAttribute && t5.getAttribute('data-ck') != null) { const on = t5.getAttribute('data-ck') === '1'; t5.setAttribute('data-ck', on ? '0' : '1'); t5.textContent = on ? '○' : '●'; const row = t5.parentElement; if (row) { row.style.textDecoration = on ? 'none' : 'line-through'; row.style.opacity = on ? '1' : '0.55'; } vib(6); } keepSel(); },
+      edSaveSel: keepSel,
+      edBodyB: 96 + kbNow, edFs: ed ? ed.fs || 17 : 17, edFontSt: 'font-family: ' + (ed ? (FONTS[ed.font || 'sans'] || FONTS.sans)[0] : FONTS.sans[0]) + ';',
+      popFont: st.pop === 'font', popMark: st.pop === 'mark', popBg: st.pop === 'bg',
+      onFont: tbOn(st.pop === 'font'), onBold: tbOn(!!st.bold), onMark: tbOn(st.pop === 'mark'), onBg: tbOn(st.pop === 'bg'), onMic: tbOn(!!st.recOn),
+      tFont: () => popT('font'), tMark: () => popT('mark'), tBg: () => popT('bg'),
+      tBold: () => { vib(4); exec('bold'); let on = false; try { on = document.queryCommandState('bold'); } catch (e) {} this.setState({ bold: on, pop: null }); },
+      tList: () => { vib(4); this.setState({ pop: null }); exec('insertUnorderedList'); },
+      tCheck: () => { vib(4); this.setState({ pop: null }); const b = body(); if (!b) return; restoreSel();
+        try { const s4 = window.getSelection(); let n = s4.rangeCount && b.contains(s4.anchorNode) ? s4.anchorNode : null;
+          if (n === b) n = b.childNodes[s4.anchorOffset] || b.childNodes[s4.anchorOffset - 1] || null;
+          if (n) { while (n.parentNode && n.parentNode !== b) n = n.parentNode; }
+          if (n && (n.nodeType === 3 || n.nodeName === 'BR' || n.nodeName === 'SPAN')) { const d = document.createElement('div'); b.insertBefore(d, n); if (n.nodeName === 'BR') n.remove(); else d.appendChild(n); n = d; }
+          if (!n || n.nodeName !== 'DIV' || n.getAttribute('data-aud')) { const d = document.createElement('div'); if (n && n.nextSibling) b.insertBefore(d, n.nextSibling); else b.appendChild(d); n = d; }
+          const ck = n.querySelector('[data-ck]');
+          if (ck) { ck.remove(); n.style.display = ''; n.style.gap = ''; n.style.alignItems = ''; n.style.textDecoration = ''; n.style.opacity = ''; }
+          else { const sp = document.createElement('span'); sp.setAttribute('data-ck', '0'); sp.setAttribute('contenteditable', 'false'); sp.style.cssText = 'cursor: pointer; font-size: 15px; flex: none'; sp.textContent = '○';
+            n.insertBefore(sp, n.firstChild); n.style.display = 'flex'; n.style.gap = '8px'; n.style.alignItems = 'baseline'; if (!n.textContent.replace('○', '').length) n.appendChild(document.createTextNode('​')); }
+          const r = document.createRange(); r.selectNodeContents(n); r.collapse(false); s4.removeAllRanges(); s4.addRange(r); keepSel(); } catch (er) {} },
+      tPhoto: () => { this.setState({ pop: null }); pickFile('image/*', (f) => { const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 900 / Math.max(im.width, im.height)); const cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        insertHTML('<img alt="Сурет" src="' + cv.toDataURL('image/jpeg', 0.82) + '" style="display: block; max-width: 100%; border-radius: 22px; margin: 10px 0"><div><br></div>'); this.toast('Фото қосылды', true); }; im.src = rd.result; }; rd.readAsDataURL(f); }); },
+      tFile: () => { this.setState({ pop: null }); pickFile('', (f) => { const put = (href) => insertHTML('<span data-att="1" contenteditable="false" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; margin: 4px 0; border-radius: 17px; background: rgba(' + FGc + ',0.1); font-size: 14px">' + (href ? '<a href="' + href + '" download="' + esc(f.name) + '" style="color: inherit; text-decoration: none">📎 ' + esc(f.name) + ' · ' + kb2(f.size) + '</a>' : '📎 ' + esc(f.name) + ' · ' + kb2(f.size)) + '</span>&nbsp;');
+        if (f.size < 1500000) { const rd = new FileReader(); rd.onload = () => { put(rd.result); this.toast('Файл тіркелді', true); }; rd.readAsDataURL(f); } else { put(null); this.toast('Файл тіркелді', true); } }); },
+      tBrush: () => { vib(4); keepSel(); this.setState({ pop: null, brushOn: true }); },
+      tMic: () => { vib(6); if (this.state.recOn) { recStop(); return; }
+        try { navigator.mediaDevices.getUserMedia({ audio: true }).then((ms) => { const rec = new MediaRecorder(ms); const ch = []; rec.ondataavailable = (e) => ch.push(e.data);
+          rec.onstop = () => { ms.getTracks().forEach(t6 => t6.stop()); this.setState({ recOn: false }); const bl = new Blob(ch, { type: rec.mimeType || 'audio/webm' }); const rd = new FileReader(); rd.onload = () => { insertHTML('<div data-aud="1" contenteditable="false" style="margin: 10px 0; border-radius: 22px"><audio controls src="' + rd.result + '" style="width: 100%; height: 40px"></audio></div><div><br></div>'); this.toast('Аудио қосылды', true); }; rd.readAsDataURL(bl); };
+          this._rec = rec; rec.start(); this._recT0 = Date.now(); this.setState({ recOn: true, recS: 0, pop: null }); clearInterval(this._recI); this._recI = setInterval(() => this.setState({ recS: Math.floor((Date.now() - this._recT0) / 1000) }), 500); })
+          .catch(() => this.toast('Микрофонға рұқсат жоқ')); } catch (e) { this.toast('Микрофон қолжетімсіз'); } },
+      recOn: !!st.recOn, recOff: !st.recOn, recTime: Math.floor((st.recS || 0) / 60) + ':' + String((st.recS || 0) % 60).padStart(2, '0'),
+      fontOpts: Object.keys(FONTS).map(k => ({ n: FONTS[k][1], on: ed && (ed.font || 'sans') === k ? 'true' : 'false', tap: () => { vib(4); edUpd({ font: k }); }, style: optSt(ed && (ed.font || 'sans') === k) + ' font-family: ' + FONTS[k][0] + ';' })),
+      sizeOpts: [['S', 15], ['M', 17], ['L', 20], ['XL', 24]].map(([n2, v]) => ({ n: n2, on: ed && (ed.fs || 17) === v ? 'true' : 'false', tap: () => { vib(4); edUpd({ fs: v }); }, style: optSt(ed && (ed.fs || 17) === v) })),
+      markOpts: MARKS.map(([n2, c]) => ({ n: n2, tap: () => { vib(4); exec('hiliteColor', c); this.setState({ pop: null }); },
+        style: 'width: 38px; height: 38px; border-radius: 50%; border: none; background: ' + (c === 'transparent' ? 'linear-gradient(135deg, transparent 46%, #E8475F 47%, #E8475F 53%, transparent 54%), rgba(255,255,255,0.12)' : c) + '; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.3);' })),
+      bgCols: [null, 0, 1, 2, 3, 4, 5, 6, 7, 8].map(c => ({ n: c == null ? 'Әдепкі' : 'Түс ' + (c + 1), on: ed && ed.c === c ? 'true' : 'false', tap: () => { vib(4); edUpd({ c }); },
+        style: 'width: 34px; height: 34px; border-radius: 50%; border: none; background: ' + (c == null ? (LT ? '#F6F5F2' : '#201812') : (LT ? 'color-mix(in srgb, ' + PAL[c].glow + ' 40%, ' + PAL[c].base + ')' : 'color-mix(in srgb, ' + PAL[c].glow + ' 55%, ' + PAL[c].base + ')')) + '; transition: transform 0.29s cubic-bezier(.25,.85,.3,1.04); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.3)' + (ed && ed.c === c ? ', 0 0 0 2.5px ' + accent + '; transform: scale(1.1);' : ';') })),
+      bgPats: PATS.map(([k, n2]) => ({ n: n2, on: ed && ed.pat === k ? 'true' : 'false', tap: () => { vib(4); edUpd({ pat: k }); },
+        style: 'position: relative; overflow: hidden; height: 44px; flex: 1 1 0; border: none; border-radius: 22px; color: inherit; font-family: inherit; background: rgba(255,255,255,0.1);' + (ed && ed.pat === k ? ' box-shadow: 0 0 0 2px ' + accent + ';' : ''), prev: 'position: absolute; inset: 0; ' + patCss(k, 1.6) })),
+      // brush
+      brushOn: !!st.brushOn,
+      cvRef: (el) => { this._cv = el; if (!el || el._on) return; el._on = 1; const g = el.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round'; let dn = false, lx = 0, ly = 0;
+        const pt = (e) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) * el.width / r.width, (e.clientY - r.top) * el.height / r.height]; };
+        el.addEventListener('pointerdown', (e) => { dn = true; [lx, ly] = pt(e); try { el.setPointerCapture(e.pointerId); } catch (er) {} g.strokeStyle = PENC[this.state.pen][1]; g.lineWidth = PENW[this.state.penW][1] * 2; g.beginPath(); g.arc(lx, ly, g.lineWidth / 2, 0, 7); g.fillStyle = g.strokeStyle; g.fill(); el._dirty = 1; });
+        el.addEventListener('pointermove', (e) => { if (!dn) return; const [x, y] = pt(e); g.beginPath(); g.moveTo(lx, ly); g.lineTo(x, y); g.stroke(); lx = x; ly = y; });
+        const end = () => { dn = false; }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); },
+      penCols: PENC.map(([n2, c], i) => ({ n: n2, tap: () => { vib(4); this.setState({ pen: i }); }, style: 'width: 30px; height: 30px; flex: none; border-radius: 50%; border: none; background: ' + c + '; transition: transform 0.2s ease;' + (st.pen === i ? ' box-shadow: 0 0 0 2px ' + accent + '; transform: scale(1.12);' : '') })),
+      penWs: PENW.map(([n2, w], i) => ({ n: n2, tap: () => { vib(4); this.setState({ penW: i }); }, style: 'width: 34px; height: 34px; flex: none; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; background: ' + (st.penW === i ? 'rgba(255,255,255,0.2)' : 'transparent') + ';', dot: 'width: ' + (w + 3) + 'px; height: ' + (w + 3) + 'px; border-radius: 50%; background: currentColor;' })),
+      cvCancel: () => this.setState({ brushOn: false }), cvClear: () => { const el = this._cv; if (el) { el.getContext('2d').clearRect(0, 0, el.width, el.height); el._dirty = 0; } },
+      cvDone: () => { const el = this._cv; if (el && el._dirty) { const url = el.toDataURL('image/png'); this.setState({ brushOn: false }); setTimeout(() => { insertHTML('<img alt="Сурет" src="' + url + '" style="display: block; max-width: 100%; border-radius: 22px; margin: 10px 0; background: rgba(' + FGc + ',0.04)"><div><br></div>'); this.toast('Сурет қосылды', true); }, 60); } else this.setState({ brushOn: false }); }
+    };
+
+    const vals = Object.assign(C, { toastUndo: false, undo: () => {} }, V);
+    vals.dateLine = vals.dateLine || (WD[now.getDay()] + ' · ' + now.getDate() + ' ' + MN[now.getMonth()]);
+    vals.title = dotText('Жазбалар', 4, 3, '#F4EADF', null, 'in');
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
