@@ -19,6 +19,12 @@ body{margin:0}
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
 textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
 *::-webkit-scrollbar{display:none}
+button{transition-property:scale,transform,background,opacity,color,height;}
+button:active{scale:0.95}
+[data-rp]{position:relative;overflow:hidden}
+[data-ph]:empty:before{content:attr(data-ph);opacity:.45;pointer-events:none}
+[contenteditable] ul{padding-left:22px;margin:6px 0}
+[contenteditable] a{color:inherit}
 @keyframes aptaFade{from{opacity:0}to{opacity:1}}
 @keyframes v2Up{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes v2Sheet{from{transform:translateY(110%)}to{transform:none}}
@@ -29,10 +35,23 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
 @keyframes v2Echo{0%{opacity:0;transform:translateY(0)}25%{opacity:0.4}100%{opacity:0;transform:translateY(-14px)}}
 @keyframes v2Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes v2BobD{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes v2Grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes v2Pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes v2Rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes v2Spring{0%{transform:translateY(110%)}50%{transform:translateY(-2.2%)}72%{transform:translateY(.9%)}88%{transform:translateY(-.3%)}100%{transform:translateY(0)}}
+@keyframes v2Zoom{0%{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes v2Shake0{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes v2Shake1{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes v2Check{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes v2Ripple{from{transform:translate(-50%,-50%) scale(0);opacity:.38}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes v2Conf{0%{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@keyframes v2Reveal{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes v2Morph{0%{clip-path:circle(28px at var(--mx) var(--my))}100%{clip-path:circle(150% at var(--mx) var(--my))}}
+@keyframes v2SrMorph{from{clip-path:inset(0 0 0 calc(100% - 52px) round 26px)}to{clip-path:inset(0 0 0 0 round 26px)}}
 @keyframes v2Toast{0%{opacity:0;transform:translate(-50%,16px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0B0B0D; font-family: 'Onest', system-ui, sans-serif; font-weight: 300; color: #F5F4F1; user-select: none; -webkit-user-select: none; touch-action: none">
+<div data-stage="1" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0B0B0D; font-family: 'Onest', system-ui, sans-serif; font-weight: 300; color: #F5F4F1; user-select: none; -webkit-user-select: none; touch-action: none">
   <div aria-hidden="true" style="position: absolute; left: -90px; top: 60px; width: 300px; height: 300px; border-radius: 50%; background: #FF7BAC; opacity: 0.2; filter: blur(60px)"></div>
   <div aria-hidden="true" style="position: absolute; left: 170px; top: 150px; width: 320px; height: 320px; border-radius: 50%; background: #FF8A3D; opacity: 0.2; filter: blur(60px)"></div>
   <div aria-hidden="true" style="position: absolute; left: -110px; top: 360px; width: 320px; height: 320px; border-radius: 50%; background: #9B7BFF; opacity: 0.2; filter: blur(60px)"></div>
@@ -70,6 +89,7 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
 <div role="button" aria-label="Бәрі орындалды. Басынан бастау үшін басыңыз" onPointerDown="{{dDown}}" onPointerUp="{{dUp}}" style="position: absolute; width: 358px; height: 340px; left: 0; top: 0; touch-action: none; animation: v2Up 0.45s cubic-bezier(.2,.9,.3,1.1) both"><svg aria-hidden="true" width="358" height="340" viewBox="0 0 358 340" style="position: absolute; inset: 0; pointer-events: none; overflow: visible"><path d="M254.0 0.0 L291.9 0.2 L305.1 0.9 L314.7 2.0 L322.5 3.5 L329.0 5.5 L334.5 8.0 L339.3 11.0 L343.5 14.5 L347.0 18.7 L350.0 23.5 L352.5 29.0 L354.5 35.5 L356.0 43.3 L357.1 52.9 L357.8 66.1 L358.0 104.0 L358.0 236.0 L357.8 273.9 L357.1 287.1 L356.0 296.7 L354.5 304.5 L352.5 311.0 L350.0 316.5 L347.0 321.3 L343.5 325.5 L339.3 329.0 L334.5 332.0 L329.0 334.5 L322.5 336.5 L314.7 338.0 L305.1 339.1 L291.9 339.8 L254.0 340.0 L104.0 340.0 L66.1 339.8 L52.9 339.1 L43.3 338.0 L35.5 336.5 L29.0 334.5 L23.5 332.0 L18.7 329.0 L14.5 325.5 L11.0 321.3 L8.0 316.5 L5.5 311.0 L3.5 304.5 L2.0 296.7 L0.9 287.1 L0.2 273.9 L0.0 236.0 L0.0 104.0 L0.2 66.1 L0.9 52.9 L2.0 43.3 L3.5 35.5 L5.5 29.0 L8.0 23.5 L11.0 18.7 L14.5 14.5 L18.7 11.0 L23.5 8.0 L29.0 5.5 L35.5 3.5 L43.3 2.0 L52.9 0.9 L66.1 0.2 L104.0 0.0 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/></svg><div style="position: absolute; inset: 0; clip-path: path('M254.0 0.0 L291.9 0.2 L305.1 0.9 L314.7 2.0 L322.5 3.5 L329.0 5.5 L334.5 8.0 L339.3 11.0 L343.5 14.5 L347.0 18.7 L350.0 23.5 L352.5 29.0 L354.5 35.5 L356.0 43.3 L357.1 52.9 L357.8 66.1 L358.0 104.0 L358.0 236.0 L357.8 273.9 L357.1 287.1 L356.0 296.7 L354.5 304.5 L352.5 311.0 L350.0 316.5 L347.0 321.3 L343.5 325.5 L339.3 329.0 L334.5 332.0 L329.0 334.5 L322.5 336.5 L314.7 338.0 L305.1 339.1 L291.9 339.8 L254.0 340.0 L104.0 340.0 L66.1 339.8 L52.9 339.1 L43.3 338.0 L35.5 336.5 L29.0 334.5 L23.5 332.0 L18.7 329.0 L14.5 325.5 L11.0 321.3 L8.0 316.5 L5.5 311.0 L3.5 304.5 L2.0 296.7 L0.9 287.1 L0.2 273.9 L0.0 236.0 L0.0 104.0 L0.2 66.1 L0.9 52.9 L2.0 43.3 L3.5 35.5 L5.5 29.0 L8.0 23.5 L11.0 18.7 L14.5 14.5 L18.7 11.0 L23.5 8.0 L29.0 5.5 L35.5 3.5 L43.3 2.0 L52.9 0.9 L66.1 0.2 L104.0 0.0 Z')"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center"><span style="font-size: 54px; line-height: 1">{{doneIcon}}</span><span style="font-size: 24px; font-weight: 300">{{doneTitle}}</span><span style="font-size: 14px; color: rgba(245,244,241,0.62)">{{doneSub}}</span></div></div></div>
     </sc-if>
   </section>
+  <button aria-label="Жаңа тапсырма" data-rp="1" onClick="{{newTask}}" style="position: absolute; z-index: 47; right: 22px; bottom: 44px; width: 58px; height: 58px; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #111111; background: {{accent}}; box-shadow: 0 8px 24px rgba(0,0,0,0.18); animation: v2Pop 0.5s cubic-bezier(.2,.9,.3,1.4) 0.2s backwards"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <div aria-label="{{progAria}}" role="img" style="position: absolute; z-index: 6; left: 4px; top: 250px; height: 340px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
     <sc-for list="{{prog}}" as="p" hint-placeholder-count="8"><span style="{{p}}"></span></sc-for>
   </div>
@@ -96,7 +116,7 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
     <div onClick="{{srClose}}" style="position: absolute; z-index: 64; inset: 0; background: rgba(5,5,7,0.5); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); animation: aptaFade 0.22s ease both"></div>
     <div role="search" style="position: absolute; z-index: 65; left: 16px; right: 16px; top: 44px; display: flex; flex-direction: column; gap: 14px; animation: v2Up 0.32s cubic-bezier(.2,.9,.3,1) backwards">
       <div style="display: flex; gap: 10px; align-items: center">
-        <div style="flex: 1 1 auto; min-width: 0; height: 52px; border-radius: 26px; display: flex; align-items: center; gap: 10px; padding: 0 18px; box-sizing: border-box; background: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.18)">
+        <div style="flex: 1 1 auto; min-width: 0; height: 52px; border-radius: 26px; display: flex; align-items: center; gap: 10px; padding: 0 18px; box-sizing: border-box; animation: v2SrMorph 0.42s cubic-bezier(.3,.8,.3,1) both; background: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.18)">
           <span style="display: flex; opacity: 0.6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
           <input aria-label="Іздеу" placeholder="Іздеу" ref="{{srRef}}" onInput="{{srIn}}" style="flex: 1 1 auto; min-width: 0; border: none; outline: none; background: transparent; color: inherit; font: 300 17px 'Onest', system-ui, sans-serif; padding: 0">
         </div>
@@ -106,7 +126,7 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
       <sc-if value="{{srEmpty}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 18px; font-size: 14px; color: rgba(245,244,241,0.62)">Ештеңе табылмады</span></sc-if>
       <div style="display: flex; flex-direction: column; gap: 6px">
         <sc-for list="{{srRes}}" as="r" hint-placeholder-count="0">
-          <div role="button" aria-label="{{r.t}}" onClick="{{r.tap}}" style="height: 58px; border-radius: 29px; display: flex; align-items: center; gap: 12px; padding: 0 18px 0 10px; background: rgba(255,255,255,0.08); cursor: pointer">
+          <div role="button" aria-label="{{r.t}}" onClick="{{r.tap}}" style="{{r.anim}} height: 58px; border-radius: 29px; display: flex; align-items: center; gap: 12px; padding: 0 18px 0 10px; background: rgba(255,255,255,0.08); cursor: pointer">
             <span style="width: 38px; height: 38px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1)"><sc-if value="{{r.is_home}}" hint-placeholder-val="{{ true }}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span></sc-if><sc-if value="{{r.is_cal}}" hint-placeholder-val="{{ false }}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span></sc-if><sc-if value="{{r.is_note}}" hint-placeholder-val="{{ false }}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5l4 4L8.5 19.5 4 20l.5-4.5z"/><path d="M13.5 6.5l4 4"/></svg></span></sc-if><sc-if value="{{r.is_fin}}" hint-placeholder-val="{{ false }}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="3.5"/><path d="M3.5 10.5h17M15.5 14.5h2"/></svg></span></sc-if></span>
             <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.t}}</span><span style="font-size: 12px; color: rgba(245,244,241,0.62)">{{r.m}}</span></span>
           </div>
@@ -114,8 +134,37 @@ textarea::placeholder,input::placeholder{color:rgba(245,244,241,0.62)}
       </div>
     </div>
   </sc-if>
+
+  <sc-if value="{{prOn}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Профиль" style="position: absolute; z-index: 66; inset: 0; background: #0B0B0D; overflow-y: auto; transform-origin: 340px 70px; animation: v2Zoom 0.45s cubic-bezier(.2,.9,.3,1.1) backwards">
+      <div style="padding: 44px 16px 40px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px; height: 48px">
+          <button aria-label="Жабу" onClick="{{prClose}}" style="width: 44px; height: 44px; border: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: inherit; background: rgba(255,255,255,0.1)"><svg style="transform: rotate(90deg)" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <span style="font-size: 17px; font-weight: 500">Профиль</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 0 8px; animation: v2Rise 0.45s ease 0.08s backwards">
+          <button aria-label="Профиль суретін өзгерту" onClick="{{prAvaTap}}" style="width: 104px; height: 104px; border: none; border-radius: 50%; padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; font: 300 44px 'Onest', system-ui, sans-serif; color: #111111; {{prAvaSt}}">{{prInit}}</button>
+          <input aria-label="Атыңыз" ref="{{prNameRef}}" onInput="{{prNameIn}}" enterkeyhint="done" onKeyDown="{{prNameKey}}" style="width: 260px; text-align: center; border: none; outline: none; background: transparent; color: inherit; font: 300 24px 'Onest', system-ui, sans-serif; padding: 0">
+          <span style="font-size: 13px; color: rgba(245,244,241,0.62)">Суретті ауыстыру үшін түртіңіз</span>
+        </div>
+        <div style="display: flex; gap: 8px; animation: v2Rise 0.45s ease 0.14s backwards">
+          <sc-for list="{{prStats}}" as="s" hint-placeholder-count="3"><div style="flex: 1 1 0; height: 84px; border-radius: 42px; background: rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span aria-label="{{s.v}}" style="font-size: 22px; font-weight: 400; font-variant-numeric: tabular-nums"><span aria-hidden="true" ref="{{s.ref}}"></span></span><span style="font-size: 12px; color: rgba(245,244,241,0.62)">{{s.n}}</span></div></sc-for>
+        </div>
+        <span style="margin: 14px 0 0 20px; font-size: 13px; color: rgba(245,244,241,0.62)">Баптаулар</span>
+        <div style="display: flex; flex-direction: column; gap: 8px; animation: v2Rise 0.45s ease 0.2s backwards">
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; font-size: 16px">Тақырып</span><div style="display: flex; gap: 6px"><button aria-pressed="{{prLightA}}" onClick="{{prLight}}" style="{{prLightSt}}">Жарық</button><button aria-pressed="{{prDarkA}}" onClick="{{prDark}}" style="{{prDarkSt}}">Қараңғы</button></div></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; font-size: 16px">Акцент түсі</span><div style="display: flex; gap: 8px"><sc-for list="{{prAcc}}" as="a" hint-placeholder-count="5"><button aria-label="{{a.n}}" aria-pressed="{{a.on}}" onClick="{{a.tap}}" style="{{a.style}}"></button></sc-for></div></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">Хабарландырулар</span><span style="font-size: 12px; color: rgba(245,244,241,0.62)">{{prNotifSub}}</span></span><button role="switch" aria-label="Хабарландырулар" aria-checked="{{prNA}}" onClick="{{prNotif}}" style="width: 54px; height: 32px; flex: none; border: none; border-radius: 16px; position: relative; transition: background 0.3s ease; {{prNT}}"><span style="position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform 0.45s cubic-bezier(.2,.9,.3,1.6), width 0.2s ease; {{prNK}}"></span></button></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; font-size: 16px">Діріл</span><button role="switch" aria-label="Діріл" aria-checked="{{prVA}}" onClick="{{prVib}}" style="width: 54px; height: 32px; flex: none; border: none; border-radius: 16px; position: relative; transition: background 0.3s ease; {{prVT}}"><span style="position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform 0.45s cubic-bezier(.2,.9,.3,1.6), width 0.2s ease; {{prVK}}"></span></button></div>
+          <div style="min-height: 60px; padding: 0 10px 0 20px; box-sizing: border-box; border-radius: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; "><span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">Деректерді тазалау</span><span style="font-size: 12px; color: rgba(245,244,241,0.62)">Жазбалар мен қаржы тарихы өшеді</span></span><button onClick="{{prClear}}" style="{{prClearSt}}">{{prClearT}}</button></div>
+        </div>
+        <span style="margin: 18px 0 0; text-align: center; font-size: 12px; color: rgba(245,244,241,0.62)">Апта · v2 прототип</span>
+      </div>
+    </div>
+  </sc-if>
   <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
     <div role="status" style="position: absolute; z-index: 70; left: 50%; bottom: 172px; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; min-height: 38px; box-sizing: border-box; border-radius: 26px; white-space: nowrap; font-size: 14px; animation: v2Toast 2.6s ease both; background: rgba(40,40,44,0.96); border: 0.5px solid rgba(255,255,255,0.2)">
+      <sc-if value="{{toastChk}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#62DB92" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: -6px"><path d="M4.5 10.5l3.6 3.6 7.4-8" style="stroke-dasharray: 24; animation: v2Check 0.45s 0.15s ease-out both"/></svg></sc-if>
       <span style="padding-right: 12px">{{toastText}}</span>
       <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}" style="height: 38px; padding: 0 14px; margin-left: -12px; border: none; border-radius: 19px; background: rgba(255,255,255,0.14); font-size: 13px; font-weight: 400">Қайтару</button></sc-if>
     </div>
@@ -163,7 +212,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const _n = new Date(); const _p = (v) => (v < 10 ? '0' : '') + v; const _iso = (d) => d.getFullYear() + '-' + _p(d.getMonth() + 1) + '-' + _p(d.getDate()); const TOM = _iso(new Date(_n.getFullYear(), _n.getMonth(), _n.getDate() + 1)); const YES = _iso(new Date(_n.getFullYear(), _n.getMonth(), _n.getDate() - 1));
-    this.state = Object.assign({ thmFlip: false, rOn: false, rY: 0, rSel: null, navOn: false, hover: null, sy: 0, toast: null, toastN: 0, srOn: false, sq: '', addOn: false, addType: 'task', addText: '', addAmt: '', addDay: 0, addTime: 0, addCol: 4, asy: 0 }, { gone: [], dx: 0, drag: false, fly: 0, cur: 0, dy: 0, open: false, nudge: true, day: 0, hdx: 0, taskOn: true, tsy: 0, tEd: null, pick: false, pop: null, draft: null, tasks: [
+    this.state = Object.assign({ thmFlip: false, rOn: false, rY: 0, rSel: null, navOn: false, hover: null, sy: 0, toast: null, toastN: 0, srOn: false, sq: '', prOn: false, prName: '', prAva: '', prN: false, prClr: false, addOn: false, addType: 'task', addText: '', addAmt: '', addDay: 0, addTime: 0, addCol: 4, asy: 0 }, { gone: [], dx: 0, drag: false, fly: 0, cur: 0, dy: 0, open: false, nudge: true, day: 0, hdx: 0, taskOn: true, tsy: 0, tEd: null, pick: false, pop: null, draft: null, tasks: [
       { title: 'Магистратура сабағы', now: true, time: '10:00', sub: 'Педагогика, 204-аудитория', c: 1, steps: [], remind: 2, repeat: 3 },
       { title: 'Эссе жазу', time: '14:00', sub: 'Тақырыбы: оқытудағы инновациялар', c: 0, steps: [{ t: 'Жоспар құру', d: true }, { t: 'Кіріспе жазу', d: false }, { t: 'Қорытынды', d: false }], remind: 1, repeat: 0 },
       { title: 'Спортзал', time: '18:30', sub: 'Абонемент сөмкеде', c: 2, steps: [{ t: 'Су бөтелкесі', d: false }, { t: 'Сүлгі', d: false }], remind: 2, repeat: 2 },
@@ -179,9 +228,9 @@ class Component extends DCLogic {
     ] });
     setTimeout(() => this.setState({ nudge: false }), 1600);
   }
-  toast(t) { clearTimeout(this._tt); this.setState({ toast: t, toastN: this.state.toastN + 1 }); this._tt = setTimeout(() => this.setState({ toast: null }), 2600); }
+  toast(t, chk) { clearTimeout(this._tt); this.setState({ toast: t, toastChk: !!chk, toastN: this.state.toastN + 1 }); this._tt = setTimeout(() => this.setState({ toast: null }), 2600); }
   renderVals() {
-    const st = this.state; const accent = this.props.accent || '#C8F542'; const ORANGE = '#FF9A4D';
+    const st = this.state; let accent = this.props.accent || '#C8F542'; if (false && accent === '#C8F542') accent = '#D6E543'; try { const la = localStorage.getItem('apta.accent'); if (la) accent = la; } catch (e) {} const ORANGE = '#FF9A4D';
     const G = {
       'Д': ['.###.','.#.#.','.#.#.','.#.#.','.#.#.','#####','#...#'],
       'С': ['.###.','#...#','#....','#....','#....','#...#','.###.'],
@@ -250,8 +299,19 @@ class Component extends DCLogic {
     const now = new Date(); const WD = ['Жексенбі', 'Дүйсенбі', 'Сейсенбі', 'Сәрсенбі', 'Бейсенбі', 'Жұма', 'Сенбі']; const MN = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
 
     const LT = false;
+    const rubber = (d, k) => k * (1 - 1 / (d * 0.55 / k + 1));
+    const countUp = (val, f) => (el) => { if (!el) return; const prev = el._cv; el._cv = val; if (prev === val) return; const from = prev === undefined ? Math.round(val * 0.6) : prev; const t0 = performance.now(), D = 750;
+      cancelAnimationFrame(el._cr); const step = (tt) => { const k = Math.min(1, (tt - t0) / D), e2 = 1 - Math.pow(1 - k, 3); el.textContent = f(Math.round(from + (val - from) * e2)); if (k < 1) el._cr = requestAnimationFrame(step); }; el._cr = requestAnimationFrame(step); };
+    const celebrate = (x0, y0) => { try { const st0 = document.querySelector('[data-stage]'); if (!st0) return; const box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden';
+      const cx = x0 == null ? 195 : x0, cy = y0 == null ? 520 : y0; const COL = ['#FF7BAC', '#FF8A3D', '#9B7BFF', '#C8F542', '#3CC6B8', '#F2B84B', '#40AAF0'];
+      for (let i = 0; i < 46; i++) { const p = document.createElement('span'); const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4, v = 160 + Math.random() * 260; const w = 5 + Math.random() * 5;
+        p.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:' + w + 'px;height:' + (w * (Math.random() < 0.5 ? 1 : 2.2)) + 'px;border-radius:' + (Math.random() < 0.4 ? '50%' : '2px') + ';background:' + COL[i % COL.length] + ';--dx:' + (Math.cos(a) * v).toFixed(0) + 'px;--dy:' + (Math.sin(a) * v + 380).toFixed(0) + 'px;--r:' + (Math.random() * 900 - 450).toFixed(0) + 'deg;animation:v2Conf ' + (1.1 + Math.random() * 0.7).toFixed(2) + 's cubic-bezier(.15,.6,.4,1) ' + (Math.random() * 0.12).toFixed(2) + 's both';
+        box.appendChild(p); } st0.appendChild(box); setTimeout(() => box.remove(), 2200); } catch (e) {} };
+    if (!this._rpOn) { this._rpOn = 1; try { document.addEventListener('pointerdown', (e) => { const b = e.target && e.target.closest && e.target.closest('[data-rp]'); if (!b) return; const r = b.getBoundingClientRect(); const sc = (r.width / b.offsetWidth) || 1; const d = Math.max(b.offsetWidth, b.offsetHeight) * 2.4;
+      const rp = document.createElement('span'); rp.setAttribute('aria-hidden', 'true'); rp.style.cssText = 'position:absolute;left:' + ((e.clientX - r.left) / sc) + 'px;top:' + ((e.clientY - r.top) / sc) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:currentColor;pointer-events:none;animation:v2Ripple 0.6s ease-out forwards'; b.appendChild(rp); setTimeout(() => rp.remove(), 650); }, true); } catch (e) {} }
+    if (!this._vv) { this._vv = 1; try { const vv = window.visualViewport; if (vv) { const f = () => { const el = document.querySelector('[data-stage]'); const sc = el ? (el.getBoundingClientRect().height / 844) || 1 : 1; const px = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); const k2 = px > 80 ? Math.round(px / sc) : 0; if (k2 !== (this.state.kb || 0)) this.setState({ kb: k2 }); }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); } } catch (e) {} }
     const SIDX = [{"s": "home", "t": "Магистратура сабағы", "m": "Бүгін 10:00"}, {"s": "home", "t": "Эссе жазу", "m": "Бүгін 14:00"}, {"s": "home", "t": "Спортзал", "m": "Бүгін 18:30"}, {"s": "home", "t": "Анама қоңырау шалу", "m": "Бүгін"}, {"s": "home", "t": "Гитара жаттығуы", "m": "Бүгін 20:00"}, {"s": "home", "t": "Кітап оқу — 20 бет", "m": "Бүгін 21:00"}, {"s": "home", "t": "Ертеңгі сабаққа дайындық", "m": "Бүгін 21:00"}, {"s": "home", "t": "Апта жоспарын қарау", "m": "Бүгін 22:30"}, {"s": "home", "t": "Жетекшімен кездесу", "m": "Ертең 09:30"}, {"s": "home", "t": "Спортзал", "m": "Ертең 18:30"}, {"s": "home", "t": "Ата-анама қоңырау", "m": "Ертең 20:00"}, {"s": "home", "t": "Практика есебі", "m": "Кеше 15:00"}, {"s": "note", "t": "Идеялар", "m": "28 қараша"}, {"s": "note", "t": "Сатып алу", "m": "27 қараша"}, {"s": "note", "t": "Қорытынды", "m": "24 қараша"}, {"s": "note", "t": "Кітаптан үзінді", "m": "26 қараша"}, {"s": "note", "t": "Сабақ жоспары", "m": "25 қараша"}, {"s": "note", "t": "Рецепт", "m": "22 қараша"}, {"s": "fin", "t": "Донер", "m": "Тамақ · −2 200 ₸"}, {"s": "fin", "t": "Кинотеатр", "m": "Демалыс · −3 500 ₸"}, {"s": "fin", "t": "Автобус", "m": "Көлік · −120 ₸"}, {"s": "fin", "t": "Стипендия", "m": "Оқу · +52 000 ₸"}, {"s": "fin", "t": "Гитара сабағы", "m": "Жұмыс · +8 000 ₸"}, {"s": "fin", "t": "Сыйлық", "m": "Басқа · +10 000 ₸"}];
-    const vib = (n2) => { try { navigator.vibrate && navigator.vibrate(n2); } catch (e) {} };
+    const vib = (n2) => { try { if (localStorage.getItem('apta.vib') === '0') return; navigator.vibrate && navigator.vibrate(n2); } catch (e) {} };
     const PAL = [{ base: '#0A0E2A', glow: 'rgb(82,102,240)' }, { base: '#1D0822', glow: 'rgb(212,84,184)' }, { base: '#230C05', glow: 'rgb(242,104,58)' }, { base: '#05201D', glow: 'rgb(60,198,184)' }, { base: '#130B2C', glow: 'rgb(155,123,255)' }, { base: '#221A04', glow: 'rgb(232,178,52)' }, { base: '#04182A', glow: 'rgb(64,170,240)' }, { base: '#24070C', glow: 'rgb(232,70,92)' }, { base: '#0C1C08', glow: 'rgb(122,200,84)' }];
     const SUF = '';
     const PAGES = { home: 'V2Home', cal: 'V2Cal', note: 'V2Notes', fin: 'V2Fin' };
@@ -276,14 +336,39 @@ class Component extends DCLogic {
     };
     const sq = (st.sq || '').trim().toLowerCase();
     const sres = sq ? SIDX.filter(x => (x.t + ' ' + x.m).toLowerCase().indexOf(sq) >= 0).slice(0, 8) : [];
+    const prSave = (patch) => { try { const o = JSON.parse(localStorage.getItem('apta.profile') || '{}'); localStorage.setItem('apta.profile', JSON.stringify(Object.assign(o, patch))); } catch (e) {} };
+    let prV = true; try { prV = localStorage.getItem('apta.vib') !== '0'; } catch (e) {}
+    const prChip = (on) => 'height: 36px; padding: 0 14px; border: none; border-radius: 18px; font: 300 14px \'Onest\', system-ui, sans-serif; transition: background 0.25s ease, color 0.25s ease; ' + (on ? 'background: ' + accent + '; color: #111111;' : 'background: rgba(255,255,255,0.1); color: inherit;');
+    const thmGo = () => { vib(8); let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {} if (ok) { const p = window.location.pathname; window.location.href = LT ? p.replace('Light.dc.html', '.dc.html') : p.replace('.dc.html', 'Light.dc.html'); } else this.toast(LT ? 'Қараңғы режимге ауысады' : 'Жарық режимге ауысады'); };
     const C = {
+      kbUp: st.kb || 0,
       srOn: !!st.srOn, srHint: !sq, srEmpty: !!sq && !sres.length,
       srOpen: () => { vib(5); this._srAt = Date.now(); this.setState({ srOn: true, sq: '' }); },
       srClose: () => { if (Date.now() - (this._srAt || 0) < 400) return; this.setState({ srOn: false }); }, srX: () => this.setState({ srOn: false }),
-      srIn: (e) => this.setState({ sq: e.target.value }),
+      srIn: (e) => { const v = e.target.value; clearTimeout(this._sqT); this._sqT = setTimeout(() => this.setState({ sq: v }), 380); },
       srRef: (el) => { if (el && !el._f) { el._f = 1; setTimeout(() => { try { el.focus(); } catch (e) {} }, 60); } },
-      srRes: sres.map(x => ({ t: x.t, m: x.s === 'home' ? x.m : SECN[x.s] + (x.m ? ' · ' + x.m : ''), is_home: x.s === 'home', is_cal: x.s === 'cal', is_note: x.s === 'note', is_fin: x.s === 'fin', tap: () => { vib(5); this.setState({ srOn: false }); go(x.s); } })),
-      profTap: () => { vib(5); this.toast('Профиль әзірге бос'); },
+      srRes: sres.map((x, i) => ({ anim: 'animation: v2Rise 0.35s cubic-bezier(.2,.9,.3,1.2) ' + i * 40 + 'ms backwards;', t: x.t, m: x.s === 'home' ? x.m : SECN[x.s] + (x.m ? ' · ' + x.m : ''), is_home: x.s === 'home', is_cal: x.s === 'cal', is_note: x.s === 'note', is_fin: x.s === 'fin', tap: () => { vib(5); this.setState({ srOn: false }); go(x.s); } })),
+      profTap: () => { vib(5); let pr = {}; try { pr = JSON.parse(localStorage.getItem('apta.profile') || '{}'); } catch (e) {} this.setState({ prOn: true, prName: pr.name || 'Мирас', prAva: pr.ava || '', prN: !!pr.notif, prClr: false }); },
+      prOn: !!st.prOn, prClose: () => this.setState({ prOn: false }),
+      prInit: st.prAva ? '' : (st.prName || 'М').trim().charAt(0).toUpperCase(),
+      prAvaSt: st.prAva ? 'background: center / cover no-repeat url(' + st.prAva + ');' : 'background: ' + accent + ';',
+      prAvaTap: () => { try { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.style.display = 'none'; inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const S = 240; const cv = document.createElement('canvas'); cv.width = S; cv.height = S; const k = Math.max(S / im.width, S / im.height); cv.getContext('2d').drawImage(im, (S - im.width * k) / 2, (S - im.height * k) / 2, im.width * k, im.height * k); const url = cv.toDataURL('image/jpeg', 0.85); prSave({ ava: url }); this.setState({ prAva: url }); this.toast('Сурет жаңарды', true); }; im.src = rd.result; }; rd.readAsDataURL(f); inp.remove(); }; document.body.appendChild(inp); inp.click(); } catch (e) {} },
+      prNameRef: (el) => { try { if (el && !el._f) { el._f = 1; el.value = st.prName || ''; } } catch (e) {} },
+      prNameIn: (e) => { const v = e.target.value; prSave({ name: v }); this.setState({ prName: v }); }, prNameKey: (e) => { if (e.key === 'Enter') e.target.blur(); },
+      prStats: (() => { let nN = 6, nF = 3, sp = 186200; try { const a = JSON.parse(localStorage.getItem('apta.notes.v2') || 'null'); if (a) { nN = (a.notes || []).length; nF = (a.folders || []).length; } const b = JSON.parse(localStorage.getItem('apta.fin.v2') || 'null'); if (b) sp = b.spent || sp; } catch (e) {}
+        const f2 = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return [['Жазба', nN, (v) => String(v)], ['Папка', nF, (v) => String(v)], ['Ай шығыны', sp, (v) => f2(v) + ' ₸']].map(([n2, v, f]) => ({ n: n2, v: f(v), ref: countUp(v, f) })); })(),
+      prLightA: LT ? 'true' : 'false', prDarkA: LT ? 'false' : 'true',
+      prLightSt: prChip(LT), prDarkSt: prChip(!LT),
+      prLight: () => { if (!LT) thmGo(); }, prDark: () => { if (LT) thmGo(); },
+      prAcc: [['Лайм', LT ? '#D6E543' : '#C8F542'], ['Қызғылт сары', '#FF8A3D'], ['Күлгін', '#9B7BFF'], ['Көгілдір', '#3CC6B8'], ['Қызғылт', '#FF7BAC']].map(([n2, c]) => ({ n: n2, on: accent === c ? 'true' : 'false', tap: () => { vib(5); try { localStorage.setItem('apta.accent', c); } catch (e) {} this.setState({ accN: (this.state.accN || 0) + 1 }); },
+        style: 'width: 30px; height: 30px; border-radius: 50%; border: none; background: ' + c + '; transition: transform 0.35s cubic-bezier(.2,.9,.3,1.8), box-shadow 0.2s ease;' + (accent === c ? ' transform: scale(1.15); box-shadow: 0 0 0 2px ' + (LT ? '#FFFFFF' : '#0B0B0D') + ', 0 0 0 3.5px ' + c + ';' : '') })),
+      prNA: st.prN ? 'true' : 'false', prNT: 'background: ' + (st.prN ? accent : 'rgba(255,255,255,0.2)') + ';', prNK: 'transform: translateX(' + (st.prN ? 22 : 0) + 'px);',
+      prNotifSub: st.prN ? 'Қосулы' : 'Өшірулі',
+      prNotif: () => { vib(6); const on = !this.state.prN; if (on) { try { if (window.Notification && Notification.permission !== 'granted') Notification.requestPermission().then((p) => { if (p !== 'granted') { this.setState({ prN: false }); prSave({ notif: false }); this.toast('Рұқсат берілмеді'); } }); } catch (e) {} } this.setState({ prN: on }); prSave({ notif: on }); },
+      prVA: prV ? 'true' : 'false', prVT: 'background: ' + (prV ? accent : 'rgba(255,255,255,0.2)') + ';', prVK: 'transform: translateX(' + (prV ? 22 : 0) + 'px);',
+      prVib: () => { try { localStorage.setItem('apta.vib', prV ? '0' : '1'); } catch (e) {} this.setState({ vibN: (this.state.vibN || 0) + 1 }); if (!prV) { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} } },
+      prClearT: st.prClr ? 'Иә, өшіру' : 'Тазалау', prClearSt: 'height: 40px; padding: 0 16px; border: none; border-radius: 20px; font: 300 14px \'Onest\', system-ui, sans-serif; transition: background 0.25s ease, color 0.25s ease; ' + (st.prClr ? 'background: #E25A6E; color: #FFFFFF;' : 'background: rgba(255,255,255,0.12); color: inherit;'),
+      prClear: () => { if (!this.state.prClr) { vib(8); this.setState({ prClr: true }); clearTimeout(this._prc); this._prc = setTimeout(() => this.setState({ prClr: false }), 3000); return; } try { localStorage.removeItem('apta.notes.v2'); localStorage.removeItem('apta.fin.v2'); } catch (e) {} vib(14); this.setState({ prClr: false }); this.toast('Деректер тазаланды', true); },
       thmPlate: rk.plate, thmSlT: rk.slope(true), thmSlB: rk.slope(false), thmRgT: rk.ring(true), thmRgB: rk.ring(false),
       thmTap: () => { if (this._thm) return; this._thm = true; vib(12); this.setState({ thmFlip: true });
         setTimeout(() => { let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {} if (ok) { const p = window.location.pathname; window.location.href = false ? p.replace('Light.dc.html', '.dc.html') : p.replace('.dc.html', 'Light.dc.html'); } else setTimeout(() => { this._thm = false; this.setState({ thmFlip: false }); }, 900); }, 520); },
@@ -295,7 +380,7 @@ class Component extends DCLogic {
       hUp: () => { const h = this._h; this._h = null; if (!h || !h.open) return; const k2 = this.state.hover; if (k2) { vib(10); setTimeout(() => go(k2), 120); } },
       navOn: !!st.navOn, navClose: () => this.setState({ navOn: false, hover: null }),
       plus: () => this.setState({ addOn: true, asy: 0, addText: '', addAmt: '', addType: 'task' }),
-      toastOn: !!st.toast, toastText: st.toast || '',
+      toastOn: !!st.toast, toastText: st.toast || '', toastChk: !!st.toastChk && !!st.toast,
       addOn: !!st.addOn,
       addTabs: ADD_T.map((x, i) => ({ n: x.n, pick: () => this.setState({ addType: x.k }), style: 'position: relative; z-index: 1; flex: 1 1 0; border: none; background: transparent; font-size: 14px; font-weight: 400; color: ' + (i === ai ? '#111111' : 'inherit') + '; transition: color 0.25s ease;' })),
       addInd: 'position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3); border-radius: 19px; background: ' + accent + '; transform: translateX(' + (ai * 100) + '%); transition: transform 0.35s cubic-bezier(.2,.9,.3,1.1);',
@@ -331,7 +416,7 @@ class Component extends DCLogic {
     const dx = st.dx, fly = st.fly; const dir = 1; const k = fly ? 1 : Math.max(0, Math.min(1, dx / 110)); const hit = k >= 1; const OPEN = -150; const ka = fly ? 0 : Math.max(0, Math.min(1, -dx / -OPEN));
     const col = dir >= 0 ? accent : ORANGE; const STEP = 92;
     let pos = cur - st.dy / STEP; if (pos < 0) pos *= 0.3; if (pos > n - 1) pos = n - 1 + (pos - (n - 1)) * 0.3;
-    const endSwipe = (d, kind) => { const i = top; this.setState({ fly: d, dx: 0, drag: false, open: false }); setTimeout(() => { const g = this.state.gone.concat({ i, k: kind || (d > 0 ? 'done' : 'later') }); this.setState({ fly: 0, gone: g, cur: Math.max(0, Math.min(cur, n - 2)) }); this.toast(kind === 'del' ? 'Өшірілді' : d > 0 ? 'Орындалды' : 'Ертеңге ауысты'); }, 260); };
+    const endSwipe = (d, kind) => { const i = top; this.setState({ fly: d, dx: 0, drag: false, open: false }); setTimeout(() => { const g = this.state.gone.concat({ i, k: kind || (d > 0 ? 'done' : 'later') }); this.setState({ fly: 0, gone: g, cur: Math.max(0, Math.min(cur, n - 2)) }); this.toast(kind === 'del' ? 'Өшірілді' : d > 0 ? 'Орындалды' : 'Ертеңге ауысты'); if (!kind && d > 0) celebrate(195, 430); }, 260); };
     const undoLast = () => { const G = this.state.gone; if (!G.length) return; clearTimeout(this._tt); const last = G[G.length - 1].i; const g = G.slice(0, -1); const r = dayAll.filter(i => !g.find(x => x.i === i)); this.setState({ gone: g, cur: Math.max(0, r.indexOf(last)), toast: null }); vib(10); };
     const restart = () => { clearTimeout(this._tt); this.setState({ gone: [], cur: 0, toast: null, nudge: true }); setTimeout(() => this.setState({ nudge: false }), 1600); };
     const drag = st.drag;
@@ -373,7 +458,12 @@ class Component extends DCLogic {
     const upd = (patch) => this.setState({ draft: Object.assign({}, this.state.draft || T[top], patch) });
     const dirty = !!(st.taskOn && st.draft && tk0 && JSON.stringify(st.draft) !== JSON.stringify(tk0));
     const commit = () => { const d = this.state.draft; if (!d) return; const ts = this.state.tasks.slice(); ts[top] = d; this.setState({ tasks: ts }); };
-    const closeTask = (after) => { this.setState({ taskOn: false, tsy: 0, tEd: null, pick: false, pop: null, draft: null }); if (after) setTimeout(after, 260); };
+    const closeTask = (after) => { const tn = this.state.tNew; if (tn != null && !this._tKeep) { const ts2 = this.state.tasks.filter((x, k) => k !== tn); this.setState({ tasks: ts2, cur: Math.max(0, this.state.cur - 1) }); } this._tKeep = false;
+      this.setState({ taskOn: false, tsy: 0, tEd: null, pick: false, pop: null, draft: null, tNew: null }); if (after) setTimeout(after, 260); };
+    const newTask = () => { if (this.state.taskOn) return; vib(6); const nh = (now.getHours() + 1) % 24; const nt = { title: '', time: pad(nh) + ':00', sub: '', c: Math.floor(Math.random() * 9), steps: [], remind: 0, repeat: 0, dur: 60 };
+      if (st.day) nt.d = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + st.day));
+      const ts = this.state.tasks.concat(nt); const i2 = ts.length - 1; const r2 = ts.map((x, k) => k).filter(k => !this.state.gone.find(g => g.i === k));
+      this.setState({ tasks: ts, cur: r2.indexOf(i2), taskOn: true, tNew: i2, tsy: 0, pick: false, pop: null, tEd: 'title', draft: JSON.parse(JSON.stringify(nt)) }); };
     const steps = tk ? (tk.steps || []) : [];
     const focusv = (v) => (el) => { try { if (el && !el._apta) { el._apta = 1; el.value = v || ''; el.focus(); el.setSelectionRange(el.value.length, el.value.length); } } catch (e) {} };
     const WH = 44; const wd = tk ? dOf(tk) : now;
@@ -421,14 +511,14 @@ class Component extends DCLogic {
       yUp: () => { const q = this._y; this._y = null; if (!q) return; if (!q.moved) { const lx = (q.x - q.left) / q.sc; const d2 = lx < 130 ? -1 : lx > 260 ? 1 : 0; if (d2) { vib(6); this.setState({ day: st.day + d2, hdx: 0, cur: 0, dy: 0, dx: 0 }); } else this.setState({ hdx: 0 }); return; } const tgt = Math.max(-60, Math.min(60, Math.round(st.day - this.state.hdx / DW))); this.setState({ day: tgt, hdx: 0, cur: tgt !== st.day ? 0 : this.state.cur, dy: 0, dx: 0 }); },
       taskOn: !!(st.taskOn && tk),
       tv: tk ? { title: tk.title, when: whenOf(tk), subShow: tk.sub || 'Сипаттама қосу…', base: TP.base, glow: TP.glow } : { title: '', when: '', subShow: '', base: PAL[0].base, glow: PAL[0].glow },
-      tpOuter: 'transform: translateY(' + (st.tsy || 0) + 'px); transition: ' + (this._t && this._t.moved ? 'none' : 'transform 0.32s cubic-bezier(.2,.9,.3,1)') + '; animation: v2Up 0.4s cubic-bezier(.2,.9,.3,1) backwards;',
+      tpOuter: 'transform: translateY(' + ((st.tsy || 0) - (st.kb || 0)) + 'px); transition: ' + (this._t && this._t.moved ? 'none' : 'transform 0.32s cubic-bezier(.2,.9,.3,1)') + '; animation: v2Up 0.4s cubic-bezier(.2,.9,.3,1) backwards;',
       tDown: (e) => { const tg = e.target; if (tg && tg.closest && tg.closest('[data-wheel]')) return; if (tg && tg === document.activeElement && tg.closest && tg.closest('textarea, input')) return; const sc = tg && tg.closest ? tg.closest('[data-scroll]') : null; this._t = { y: e.clientY, ly: e.clientY, moved: false, sc: sc && sc.scrollHeight > sc.clientHeight + 2 ? sc : null, scr: false }; },
       tMove: (e) => { const q = this._t; if (!q) return; const step = e.clientY - q.ly; q.ly = e.clientY;
         if (q.sc && !q.moved && (q.scr || step < 0 || q.sc.scrollTop > 0)) { if (Math.abs(e.clientY - q.y) > 6) { q.scr = true; this._tm = true; } q.sc.scrollTop -= step; return; }
         const d = e.clientY - q.y; if (!q.moved && d > 10) { q.moved = true; q.y0 = e.clientY; this._tm = true; } if (q.moved) this.setState({ tsy: Math.max(0, e.clientY - q.y0) }); },
       tUp: () => { const q = this._t; this._t = null; if (!q) return; if (q.moved || q.scr) setTimeout(() => { this._tm = false; }, 60); if (q.moved) { if (this.state.tsy > 110) { vib(6); if (dirty) this.toast('Өзгерістер сақталмады'); closeTask(); } else this.setState({ tsy: 0 }); } },
       tClose: () => { if (dirty) this.toast('Өзгерістер сақталмады'); closeTask(); },
-      dirty, tSave: () => { if (this._tm) return; if (!dirty) { closeTask(); return; } vib(10); commit(); closeTask(); this.toast('Сақталды'); },
+      dirty, tSave: () => { if (this._tm) return; if (this.state.tNew != null) { const dn = this.state.draft; if (!dn || !(dn.title || '').trim()) { vib([20, 40, 20]); this.toast('Атауын жазыңыз'); return; } this._tKeep = true; vib(10); commit(); closeTask(); this.toast('Тапсырма қосылды', true); return; } if (!dirty) { closeTask(); return; } vib(10); commit(); closeTask(); this.toast('Сақталды'); },
       saveStyle: 'flex: 1 1 auto; border: none; border-radius: 31px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 400; color: #111111; transition: opacity 0.2s ease; background: ' + (LT ? '' : 'radial-gradient(120% 140% at 30% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0) 60%), ') + accent + '; opacity: ' + (dirty ? 1 : 0.5) + ';',
       titleRef: focusv(tk ? tk.title : ''), subRef: focusv(tk ? tk.sub : ''),
       edTitle: st.tEd === 'title', showTitle: st.tEd !== 'title', edSub: st.tEd === 'sub', showSub: st.tEd !== 'sub',
@@ -453,7 +543,8 @@ class Component extends DCLogic {
       repOpts: REPEAT.map((o, i) => ({ n: o, mark: tk && (tk.repeat || 0) === i ? '✓' : '', pick: () => { vib(6); upd({ repeat: i }); this.setState({ pop: null }); } })),
       tCols: PAL.map((p, i) => ({ pick: () => { vib(6); upd({ c: i }); this.setState({ pop: null }); }, style: 'width: 32px; height: 32px; padding: 0; border: none; border-radius: 50%; flex: none; background: ' + p.glow + '; box-shadow: ' + (tk && tk.c === i ? '0 0 0 2px ' + p.base + ', 0 0 0 4px ' + p.glow : 'none') + '; transition: box-shadow 0.2s ease;' })),
       tLater: () => { if (this._tm) return; vib(8); commit(); closeTask(() => endSwipe(-1)); },
-      tDel: () => { if (this._tm) return; vib(14); closeTask(() => endSwipe(-1, 'del')); }
+      tDel: () => { if (this._tm) return; if (this.state.tNew != null) { closeTask(); return; } vib(14); closeTask(() => endSwipe(-1, 'del')); },
+      newTask
     };
 
     const vals = Object.assign(C, { toastUndo: false, undo: () => {} }, V);
