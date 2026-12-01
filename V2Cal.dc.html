@@ -207,7 +207,7 @@ class Component extends DCLogic {
       [{ t: '12:00', e: '13:00', title: 'Үй тазалау', c: 3 }, { t: '15:00', e: '17:00', title: 'Ата-анаға бару', c: 2 }],
       [{ t: '10:00', e: '11:30', title: 'Магистратура', c: 1 }, { t: '14:00', e: '16:00', title: 'Эссе жазу', c: 0 }, { t: '18:30', e: '19:30', title: 'Спортзал', c: 2 }, { t: '20:00', e: '20:30', title: 'Гитара', c: 4 }]
     ];
-    const weekEv = (w) => st.evs[w] || Array.from({ length: 7 }, (_, i) => EVB[(((i + w * 3) % 7) + 7) % 7].map(x => Object.assign({}, x)));
+    const weekEv = (w) => this.state.evs[w] || Array.from({ length: 7 }, (_, i) => EVB[(((i + w * 3) % 7) + 7) % 7].map((x, j) => Object.assign({ id: w + '.' + i + '.' + j }, x)));
     const WE = weekEv(st.wk);
     const dateOf = (w, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - todayIdx + w * 7 + i);
     const mins = (x) => { const q = x.split(':'); return +q[0] * 60 + +q[1]; };
@@ -221,32 +221,31 @@ class Component extends DCLogic {
     const yToMin = (y) => MINS + y / 48 * 60;
     const saveWeek = (W2) => this.setState({ evs: Object.assign({}, this.state.evs, { [this.state.wk]: W2 }) });
     const scaleOf = (el) => { const r = el.getBoundingClientRect(); return { r, sc: (r.width / el.offsetWidth) || 1 }; };
-    const dropAt = (key, dxp, dyp, px, py) => {
-      const [i, j] = key.split('.').map(Number); const W2 = weekEv(this.state.wk).map(a => a.map(x => Object.assign({}, x))); const ev = W2[i][j]; const dur = mins(ev.e) - mins(ev.t);
-      let ni = Math.max(0, Math.min(6, Math.round((i * 45 + dxp) / 45)));
-      let nt = Math.round((mins(ev.t) + dyp / 48 * 60) / 15) * 15; nt = Math.max(MINS, Math.min(MAXM - dur, nt));
-      // swap if dropped on another event
-      let hit = null; const el = document.elementFromPoint(px, py); const tg = el && el.closest ? el.closest('[data-ev]') : null; if (tg && tg.getAttribute('data-ev') !== key) hit = tg.getAttribute('data-ev').split('.').map(Number);
-      if (hit) { const o = W2[hit[0]][hit[1]]; const od = mins(o.e) - mins(o.t); const a = { i, t: mins(ev.t) }, b = { i: hit[0], t: mins(o.t) };
-        W2[a.i][j] = null; W2[b.i][hit[1]] = null;
-        W2[b.i].push(Object.assign({}, ev, { t: hm(b.t), e: hm(b.t + dur) })); W2[a.i].push(Object.assign({}, o, { t: hm(a.t), e: hm(a.t + od) })); vib(14); }
-      else { W2[i][j] = null; W2[ni].push(Object.assign({}, ev, { t: hm(nt), e: hm(nt + dur) })); vib(8); }
-      saveWeek(W2.map(a => a.filter(Boolean).sort((p, q) => mins(p.t) - mins(q.t))));
-    };
-    const blocks = []; WE.forEach((list, i) => list.forEach((e, j) => { const P = PAL[e.c % PAL.length]; const key = i + '.' + j; const top = (mins(e.t) - MINS) / 60 * 48 + 1; const hgt = Math.max(30, (mins(e.e) - mins(e.t)) / 60 * 48 - 2); const w = 45 - 4;
+    const findEv = (W, id) => { for (let i = 0; i < 7; i++) { const j = W[i].findIndex(x => x.id === id); if (j >= 0) return [i, j]; } return null; };
+    const targetOf = (W, id, dxp, dyp) => { const p = findEv(W, id); if (!p) return null; const ev = W[p[0]][p[1]]; const dur = mins(ev.e) - mins(ev.t);
+      const ni = Math.max(0, Math.min(6, Math.round((p[0] * 45 + dxp) / 45))); let nt = Math.round((mins(ev.t) + dyp / 48 * 60) / 15) * 15; nt = Math.max(MINS, Math.min(MAXM - dur, nt)); return { p, ev, dur, ni, nt }; };
+    const place = (W, id, dxp, dyp) => { const g = targetOf(W, id, dxp, dyp); if (!g) return W; const W2 = W.map(a => a.map(x => Object.assign({}, x)));
+      W2[g.p[0]].splice(g.p[1], 1); const a0 = g.nt, a1 = g.nt + g.dur, mid = (a0 + a1) / 2; const col = W2[g.ni];
+      const up = col.filter(o => (mins(o.t) + mins(o.e)) / 2 < mid).sort((x, y) => mins(y.t) - mins(x.t)); const dn = col.filter(o => (mins(o.t) + mins(o.e)) / 2 >= mid).sort((x, y) => mins(x.t) - mins(y.t));
+      let cur = a0; up.forEach(o => { const d = mins(o.e) - mins(o.t); if (mins(o.e) > cur) { const nt2 = Math.max(MINS, cur - d); o.t = hm(nt2); o.e = hm(nt2 + d); } cur = Math.min(cur, mins(o.t)); });
+      cur = a1; dn.forEach(o => { const d = mins(o.e) - mins(o.t); if (mins(o.t) < cur) { const nt2 = Math.min(MAXM - d, cur); o.t = hm(nt2); o.e = hm(nt2 + d); } cur = Math.max(cur, mins(o.e)); });
+      col.push(Object.assign({}, g.ev, { t: hm(g.nt), e: hm(g.nt + g.dur) })); W2.forEach(a => a.sort((x, y) => mins(x.t) - mins(y.t))); return W2; };
+    const dropAt = (id, dxp, dyp) => { vib(10); saveWeek(place(weekEv(this.state.wk), id, dxp, dyp)); };
+    const LAY = st.drag ? place(WE, st.drag.key, st.drag.dx, st.drag.dy) : WE;
+    const blocks = []; WE.forEach((list, iw) => list.forEach((ew, j) => { const key = ew.id; const isDr = st.drag && st.drag.key === key; const lp = isDr ? null : findEv(LAY, key); const i = lp ? lp[0] : iw; const e = lp ? LAY[lp[0]][lp[1]] : ew; const P = PAL[e.c % PAL.length]; const top = (mins(e.t) - MINS) / 60 * 48 + 1; const hgt = Math.max(30, (mins(e.e) - mins(e.t)) / 60 * 48 - 2); const w = 45 - 4;
       const dr = st.drag && st.drag.key === key ? st.drag : null;
       blocks.push({ key, t: e.t, title: e.title, aria: WDL[i] + ', ' + e.t + ', ' + e.title,
-        down: (ev) => { ev.stopPropagation(); const s0 = scaleOf(ev.currentTarget.parentElement); this._b = { key, x: ev.clientX, y: ev.clientY, sc: s0.sc, moved: false }; try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (er) {}
+        down: (ev) => { ev.stopPropagation(); const s0 = scaleOf(ev.currentTarget.parentElement); this._b = { key, x: ev.clientX, y: ev.clientY, ly: ev.clientY, sc: s0.sc, moved: false, grid: ev.currentTarget.closest('[data-grid]') }; try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (er) {}
           if (!this.state.jig) { clearTimeout(this._lp); this._lp = setTimeout(() => { if (this._b && !this._b.moved) { vib(18); this._b.armed = true; this.setState({ jig: true }); } }, 450); } else this._b.armed = true; },
-        move: (ev) => { const b = this._b; if (!b || b.key !== key) return; const dx = (ev.clientX - b.x) / b.sc, dy = (ev.clientY - b.y) / b.sc; if (Math.abs(dx) + Math.abs(dy) > 8) b.moved = true; if (!b.armed || !this.state.jig) { if (b.moved) clearTimeout(this._lp); return; } this.setState({ drag: { key, dx, dy } }); },
+        move: (ev) => { const b = this._b; if (!b || b.key !== key) return; const dx = (ev.clientX - b.x) / b.sc, dy = (ev.clientY - b.y) / b.sc; if (Math.abs(dx) + Math.abs(dy) > 8) b.moved = true; if (!b.armed || !this.state.jig) { if (b.moved) { clearTimeout(this._lp); if (b.grid) b.grid.scrollTop -= (ev.clientY - b.ly); } b.ly = ev.clientY; return; } b.ly = ev.clientY; this.setState({ drag: { key, dx, dy } }); },
         up: (ev) => { const b = this._b; this._b = null; clearTimeout(this._lp); if (!b || b.key !== key) return; const d = this.state.drag;
-          if (d && d.key === key && b.moved) { this.setState({ drag: null }); dropAt(key, d.dx, d.dy, ev.clientX, ev.clientY); return; } this.setState({ drag: null });
+          if (d && d.key === key && b.moved) { this.setState({ drag: null }); dropAt(key, d.dx, d.dy); return; } this.setState({ drag: null });
           if (!b.moved && !b.armed && !this.state.jig) this.toast(e.title + ' · ' + e.t + '–' + e.e); },
-        style: 'position: absolute; left: ' + (i * 45 + 2) + 'px; top: ' + top.toFixed(1) + 'px; width: ' + w + 'px; height: ' + hgt.toFixed(1) + 'px; touch-action: ' + (st.jig ? 'none' : 'pan-y') + '; z-index: ' + (dr ? 20 : 2) + '; transform: ' + (dr ? 'translate(' + dr.dx.toFixed(1) + 'px, ' + dr.dy.toFixed(1) + 'px) scale(1.08)' : 'none') + '; transition: ' + (dr ? 'none' : 'transform 0.25s cubic-bezier(.2,.9,.3,1), top 0.3s cubic-bezier(.2,.9,.3,1), left 0.3s cubic-bezier(.2,.9,.3,1)') + ';',
+        style: 'position: absolute; left: ' + (i * 45 + 2) + 'px; top: ' + top.toFixed(1) + 'px; width: ' + w + 'px; height: ' + hgt.toFixed(1) + 'px; touch-action: none; z-index: ' + (dr ? 20 : 2) + '; transform: ' + (dr ? 'translate(' + dr.dx.toFixed(1) + 'px, ' + dr.dy.toFixed(1) + 'px) scale(1.08)' : 'none') + '; transition: ' + (dr ? 'none' : 'transform 0.25s cubic-bezier(.2,.9,.3,1), top 0.3s cubic-bezier(.2,.9,.3,1), left 0.3s cubic-bezier(.2,.9,.3,1)') + ';',
         inner: 'position: absolute; inset: 0; padding: 5px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; gap: 1px; clip-path: path(\'' + sqp(w, hgt, 14) + '\'); background: radial-gradient(140% 90% at 50% -10%, ' + P.glow + ', transparent 75%), ' + P.base + ';' + (st.jig && !dr ? ' animation: v2Jig 0.22s ease-in-out ' + ((i * 37 + j * 53) % 200) + 'ms infinite alternate;' : '') }); }));
     const nowMin = now.getHours() * 60 + now.getMinutes();
-    const ghost = st.drag ? (() => { const [i, j] = st.drag.key.split('.').map(Number); const ev = WE[i][j]; if (!ev) return []; const dur = mins(ev.e) - mins(ev.t); const ni = Math.max(0, Math.min(6, Math.round((i * 45 + st.drag.dx) / 45))); let nt = Math.round((mins(ev.t) + st.drag.dy / 48 * 60) / 15) * 15; nt = Math.max(MINS, Math.min(MAXM - dur, nt));
-      return ['position: absolute; left: ' + (ni * 45 + 2) + 'px; top: ' + ((nt - MINS) / 60 * 48 + 1).toFixed(1) + 'px; width: ' + (45 - 4) + 'px; height: ' + Math.max(30, dur / 60 * 48 - 2).toFixed(1) + 'px; border-radius: 12px; border: 1.5px dashed rgba(255,255,255,0.45); box-sizing: border-box;']; })() : [];
+    const ghost = st.drag ? (() => { const g = targetOf(WE, st.drag.key, st.drag.dx, st.drag.dy); if (!g) return [];
+      return ['position: absolute; left: ' + (g.ni * 45 + 2) + 'px; top: ' + ((g.nt - MINS) / 60 * 48 + 1).toFixed(1) + 'px; width: ' + (45 - 4) + 'px; height: ' + Math.max(30, g.dur / 60 * 48 - 2).toFixed(1) + 'px; border-radius: 12px; border: 1.5px dashed rgba(255,255,255,0.45); box-sizing: border-box;']; })() : [];
     const V = {
       dateLine: MNC[mon.getMonth()] + ' ' + mon.getFullYear(),
       days: [0, 1, 2, 3, 4, 5, 6].map(i => { const d = dateOf(st.wk, i); const today = st.wk === 0 && i === todayIdx;
@@ -268,7 +267,7 @@ class Component extends DCLogic {
       newInput: (e) => this.setState({ newText: e.target.value }),
       newKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); V.newSave(); } },
       newClose: () => this.setState({ newOn: false }),
-      newSave: () => { const txt = (this.state.newText || '').trim(); if (!txt) { this.toast('Атауын жазыңыз'); return; } const W2 = weekEv(this.state.wk).map(a => a.slice()); W2[this.state.newI] = W2[this.state.newI].concat({ t: hm(this.state.newT), e: hm(this.state.newT + 60), title: txt, c: 4 }).sort((p, q) => mins(p.t) - mins(q.t)); saveWeek(W2); this.setState({ newOn: false, newText: '' }); vib(10); this.toast('Қосылды'); }
+      newSave: () => { const txt = (this.state.newText || '').trim(); if (!txt) { this.toast('Атауын жазыңыз'); return; } const W2 = weekEv(this.state.wk).map(a => a.slice()); W2[this.state.newI] = W2[this.state.newI].concat({ t: hm(this.state.newT), e: hm(this.state.newT + 60), title: txt, c: 4, id: 'n' + Date.now() }).sort((p, q) => mins(p.t) - mins(q.t)); saveWeek(W2); this.setState({ newOn: false, newText: '' }); vib(10); this.toast('Қосылды'); }
     };
     const addHook = (it) => this.toast('Қосылды');
 
