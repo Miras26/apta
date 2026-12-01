@@ -51,7 +51,7 @@ button:active{scale:0.95}
 @keyframes v2Toast{0%{opacity:0;transform:translate(-50%,16px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
 </style>
 </helmet>
-<div data-stage="1" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EFEEEA; font-family: 'Onest', system-ui, sans-serif; font-weight: 300; color: #1A1A1E; user-select: none; -webkit-user-select: none; touch-action: none">
+<div data-stage="1" style="width: 390px; height: 844px; position: relative; overflow: hidden; overflow: clip; background: #EFEEEA; font-family: 'Onest', system-ui, sans-serif; font-weight: 300; color: #1A1A1E; user-select: none; -webkit-user-select: none; touch-action: none">
   <div aria-hidden="true" style="position: absolute; left: -90px; top: 60px; width: 300px; height: 300px; border-radius: 50%; background: #FF7BAC; opacity: 0.09; filter: blur(60px) saturate(0.6)"></div>
   <div aria-hidden="true" style="position: absolute; left: 170px; top: 150px; width: 320px; height: 320px; border-radius: 50%; background: #FF8A3D; opacity: 0.09; filter: blur(60px) saturate(0.6)"></div>
   <div aria-hidden="true" style="position: absolute; left: -110px; top: 360px; width: 320px; height: 320px; border-radius: 50%; background: #9B7BFF; opacity: 0.09; filter: blur(60px) saturate(0.6)"></div>
@@ -89,11 +89,11 @@ button:active{scale:0.95}
   <sc-if value="{{navOn}}" hint-placeholder-val="{{ false }}">
     <div onClick="{{navClose}}" style="position: absolute; z-index: 38; inset: 0; background: rgba(239,238,234,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: aptaFade 0.22s ease both"></div>
     <nav aria-label="Бөлімдер" style="position: absolute; z-index: 39; left: 22px; bottom: 98px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
-      <div role="button" aria-label="Бүгін" data-sec="home" onClick="{{go_home}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) 0.12s backwards; {{sp_home}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span>Бүгін</div><div role="button" aria-label="Күнтізбе" data-sec="cal" onClick="{{go_cal}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) 0.08s backwards; {{sp_cal}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>Күнтізбе</div><div role="button" aria-label="Жазбалар" data-sec="note" onClick="{{go_note}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) 0.04s backwards; {{sp_note}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5l4 4L8.5 19.5 4 20l.5-4.5z"/><path d="M13.5 6.5l4 4"/></svg></span>Жазбалар</div><div role="button" aria-label="Қаржы" data-sec="fin" onClick="{{go_fin}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) 0.00s backwards; {{sp_fin}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{accent}}"></span><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="3.5"/><path d="M3.5 10.5h17M15.5 14.5h2"/></svg></span>Қаржы</div>
+      <div role="button" aria-label="Бүгін" data-sec="home" onClick="{{go_home}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) 0.12s backwards; {{sp_home}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span>Бүгін</div><div role="button" aria-label="Күнтізбе" data-sec="cal" onClick="{{go_cal}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) 0.08s backwards; {{sp_cal}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>Күнтізбе</div><div role="button" aria-label="Жазбалар" data-sec="note" onClick="{{go_note}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) 0.04s backwards; {{sp_note}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5l4 4L8.5 19.5 4 20l.5-4.5z"/><path d="M13.5 6.5l4 4"/></svg></span>Жазбалар</div><div role="button" aria-label="Күнделік" data-sec="diary" onClick="{{go_diary}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) 0.00s backwards; {{sp_diary}}"><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5.5a2 2 0 0 1 2-2h10.5v14H8a2 2 0 0 0-2 2z"/><path d="M6 19.5a2 2 0 0 0 2 2h10.5v-4M10 8h5"/></svg></span>Күнделік</div><div role="button" aria-label="Қаржы" data-sec="fin" onClick="{{go_fin}}" style="height: 42px; padding: 0 16px; border-radius: 21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 15px; font-weight: 400; box-shadow: inset 0 0 0 0.5px rgba(20,20,30,0.121); transform-origin: 0 50%; transition: transform 0.18s cubic-bezier(.2,.9,.3,1.3), background 0.15s ease, color 0.15s ease; animation: v2Pill 0.3s cubic-bezier(.2,.9,.3,1.2) -0.04s backwards; {{sp_fin}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{accent}}"></span><span style="display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="3.5"/><path d="M3.5 10.5h17M15.5 14.5h2"/></svg></span>Қаржы</div>
     </nav>
   </sc-if>
 
-  <div role="switch" aria-checked="false" aria-label="Қараңғы режим" onClick="{{thmTap}}" style="position: absolute; z-index: 46; left: 28px; top: 44px; width: 20px; height: 54px; border-radius: 10px; cursor: pointer">
+  <div role="switch" aria-checked="false" aria-label="Қараңғы режим" onClick="{{thmTap}}" style="position: absolute; z-index: 46; left: 29px; top: 48px; width: 17px; height: 46px; border-radius: 8.5px; cursor: pointer">
     <span aria-hidden="true" style="{{thmPlate}}"><span style="{{thmSlT}}"></span><span style="{{thmSlB}}"></span><span style="{{thmRgT}}"></span><span style="{{thmRgB}}"></span></span>
   </div>
 
@@ -152,9 +152,10 @@ button:active{scale:0.95}
     </div>
   </sc-if>
   <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="position: absolute; z-index: 70; left: 50%; bottom: 172px; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; min-height: 38px; box-sizing: border-box; border-radius: 26px; white-space: nowrap; font-size: 14px; animation: v2Toast 2.6s ease both; background: rgba(20,20,30,0.533); border: 0.5px solid rgba(20,20,30,0.110)">
+    <div role="status" style="position: absolute; z-index: 70; left: 50%; bottom: 172px; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; min-height: 38px; box-sizing: border-box; border-radius: 26px; white-space: nowrap; font-size: 14px; animation: v2Toast {{toastDur}}s ease both; background: rgba(20,20,30,0.533); border: 0.5px solid rgba(20,20,30,0.110)">
       <sc-if value="{{toastChk}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1E9E58" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: -6px"><path d="M4.5 10.5l3.6 3.6 7.4-8" style="stroke-dasharray: 24; animation: v2Check 0.45s 0.15s ease-out both"/></svg></sc-if>
       <span style="padding-right: 12px">{{toastText}}</span>
+      <sc-if value="{{toastActOn}}" hint-placeholder-val="{{ false }}"><button data-rp="1" onClick="{{toastActDo}}" style="height: 38px; padding: 0 16px; margin-left: -12px; border: none; border-radius: 19px; background: {{accent}}; color: #111111; font-size: 13px; font-weight: 400">{{toastActL}}</button></sc-if>
       <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}" style="height: 38px; padding: 0 14px; margin-left: -12px; border: none; border-radius: 19px; background: rgba(20,20,30,0.077); font-size: 13px; font-weight: 400">Қайтару</button></sc-if>
     </div>
   </sc-if>
@@ -192,9 +193,9 @@ class Component extends DCLogic {
     this.state = Object.assign({ thmFlip: false, rOn: false, rY: 0, rSel: null, navOn: false, hover: null, sy: 0, toast: null, toastN: 0, srOn: false, sq: '', prOn: false, prName: '', prAva: '', prN: false, prClr: false, addOn: false, addType: 'exp', addText: '', addAmt: '', addDay: 0, addTime: 0, addCol: 4, asy: 0 }, { fin: [], fresh: null, fs: null, fs0: null, fsMoreOn: false, fsShk: 0, fsy: 0, fsc: 0 });
 
   }
-  toast(t, chk) { clearTimeout(this._tt); this.setState({ toast: t, toastChk: !!chk, toastN: this.state.toastN + 1 }); this._tt = setTimeout(() => this.setState({ toast: null }), 2600); }
+  toast(t, chk, act) { clearTimeout(this._tt); this._tAct = act || null; this.setState({ toast: t, toastChk: !!chk, toastActL: act ? act.l : null, toastN: this.state.toastN + 1 }); this._tt = setTimeout(() => this.setState({ toast: null, toastActL: null }), act ? 5200 : 2600); }
   renderVals() {
-    const st = this.state; let accent = this.props.accent || '#C8F542'; if (true && accent === '#C8F542') accent = '#D6E543'; try { const la = localStorage.getItem('apta.accent'); if (la) accent = la; } catch (e) {} const ORANGE = '#FF9A4D';
+    const st = this.state; let accent = this.props.accent || '#C8F542'; if (true && accent === '#C8F542') accent = '#CFED42'; try { const la = localStorage.getItem('apta.accent'); if (la) accent = (la === '#D6E543' || la === '#C8F542' || la === '#CFED42') ? accent : la; } catch (e) {} const ORANGE = '#FF9A4D';
     const G = {
       'Д': ['.###.','.#.#.','.#.#.','.#.#.','.#.#.','#####','#...#'],
       'С': ['.###.','#...#','#....','#....','#....','#...#','.###.'],
@@ -263,6 +264,29 @@ class Component extends DCLogic {
     const now = new Date(); const WD = ['Жексенбі', 'Дүйсенбі', 'Сейсенбі', 'Сәрсенбі', 'Бейсенбі', 'Жұма', 'Сенбі']; const MN = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
 
     const LT = true;
+    const EXPK = [['☕', 'Кафе', ['кофе', 'кафе', 'кофейня', 'ресторан', 'капучино', 'латте', 'шай іш']], ['🍔', 'Тамақ', ['донер', 'шаурма', 'бургер', 'пицца', 'түскі ас', 'кешкі ас', 'асхана', 'лағман', 'фастфуд', 'азық', 'суши', 'тамақтан']],
+      ['🚕', 'Такси', ['такси', 'яндекс']], ['🚌', 'Көлік', ['автобус', 'метро', 'бензин', 'жанармай', 'пойыз', 'билет']], ['🎬', 'Демалыс', ['кино', 'театр', 'концерт', 'боулинг', 'бильярд', 'караоке']],
+      ['🛍️', 'Сауда', ['дүкен', 'сатып ал', 'базар', 'маркет', 'супермаркет', 'сауда']], ['👕', 'Киім', ['киім', 'аяқ киім', 'куртка', 'кроссовка']], ['💊', 'Денсаулық', ['дәрі', 'аптека', 'дәрігер', 'тіс']],
+      ['🏋️', 'Спорт', ['спортзал', 'абонемент', 'бассейн']], ['🎁', 'Сыйлық', ['сыйлық']], ['📱', 'Байланыс', ['телефон төле', 'интернет төле', 'баланс толт']], ['💡', 'Коммунал', ['коммунал', 'пәтер ақы']], ['📚', 'Білім', ['кітап ал', 'курс төле']]];
+    const guessExp = (title) => { const t = ' ' + String(title || '').toLowerCase() + ' '; for (const g of EXPK) for (const k of g[2]) if (t.indexOf(' ' + k) >= 0) return g; return null; };
+    const isoOf = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const parseWhen = (src) => { let t = ' ' + (src || '') + ' '; const B = '(^|[\\s,.;])'; const E = '(?=[\\s,.;!?]|$)'; let off = null, date = null, time = null, part = null;
+      const take = (re) => { const m = t.match(re); if (m) t = t.slice(0, m.index) + ' ' + t.slice(m.index + m[0].length); return m; };
+      const n0 = new Date(); const d0 = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate());
+      if (take(new RegExp(B + 'бүрсігүні' + E, 'i'))) off = 2; else if (take(new RegExp(B + 'ертең(гі)?' + E, 'i'))) off = 1; else if (take(new RegExp(B + 'бүгін(гі)?' + E, 'i'))) off = 0;
+      const WDN = ['жексенбі', 'дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі'];
+      if (off == null) for (let k = 0; k < 7; k++) { const m = take(new RegExp(B + WDN[k] + '(де|да|күні|ге|ғы)?' + E, 'i')); if (m) { let df = (k - n0.getDay() + 7) % 7; if (df === 0) df = 7; off = df; break; } }
+      const MNx = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+      if (off == null) { const m = take(new RegExp(B + '(\\d{1,2})\\s*(' + MNx.join('|') + ')[а-яәіңғүұқөһ]*' + E, 'i')); if (m) { const mi = MNx.indexOf(m[3].toLowerCase()); let dd = new Date(n0.getFullYear(), mi, +m[2]); if (dd < d0) dd = new Date(n0.getFullYear() + 1, mi, +m[2]); date = dd; } }
+      let m = take(new RegExp(B + '(?:сағат\\s*)?([01]?\\d|2[0-3])[:.]([0-5]\\d)(?:-?(де|да|те|та|ге|ға|ке|қа))?' + E, 'i'));
+      if (m) time = [+m[2], +m[3]]; else { m = take(new RegExp(B + 'сағат\\s*([01]?\\d|2[0-3])(?:-?(де|да|те|та|ге|ға|ке|қа))?' + E, 'i')) || take(new RegExp(B + '([01]?\\d|2[0-3])-?(де|да|те|та)' + E, 'i')); if (m) time = [+m[2], 0]; }
+      const pm = take(new RegExp(B + '(таңертең|таңғы|түсте|түстен кейін|кешке|кешкі|түнде)' + E, 'i')); if (pm) part = pm[2].toLowerCase();
+      if (part) { if (!time) time = { 'таңертең': [8, 0], 'таңғы': [8, 0], 'түсте': [13, 0], 'түстен кейін': [15, 0], 'кешке': [19, 0], 'кешкі': [19, 0], 'түнде': [22, 0] }[part]; else if (/кеш|түн|түстен/.test(part) && time[0] < 12) time = [time[0] + 12, time[1]]; }
+      if (off != null) date = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + off);
+      const title = t.replace(/\s*[,;]\s*/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[-–—:,.\s]+|[-–—:,\s]+$/g, '');
+      const hm0 = time ? String(time[0]).padStart(2, '0') + ':' + String(time[1]).padStart(2, '0') : null;
+      const dl = date ? (off === 0 ? 'Бүгін' : off === 1 ? 'Ертең' : off === 2 ? 'Бүрсігүні' : date.getDate() + ' ' + MNx[date.getMonth()]) : '';
+      return { title, date, time: hm0, hit: !!(date || hm0), label: [dl, hm0].filter(Boolean).join(', ') }; };
     const rubber = (d, k) => k * (1 - 1 / (d * 0.55 / k + 1));
     const countUp = (val, f) => (el) => { if (!el) return; const prev = el._cv; el._cv = val; if (prev === val) return; const from = prev === undefined ? Math.round(val * 0.6) : prev; const t0 = performance.now(), D = 750;
       cancelAnimationFrame(el._cr); const step = (tt) => { const k = Math.min(1, (tt - t0) / D), e2 = 1 - Math.pow(1 - k, 3); el.textContent = f(Math.round(from + (val - from) * e2)); if (k < 1) el._cr = requestAnimationFrame(step); }; el._cr = requestAnimationFrame(step); };
@@ -278,12 +302,12 @@ class Component extends DCLogic {
     const vib = (n2) => { try { if (localStorage.getItem('apta.vib') === '0') return; navigator.vibrate && navigator.vibrate(n2); } catch (e) {} };
     const PAL = [{ base: '#EDEFFA', glow: 'rgb(150,162,238)' }, { base: '#F8ECF5', glow: 'rgb(226,152,208)' }, { base: '#FBEFE8', glow: 'rgb(240,170,134)' }, { base: '#E8F5F2', glow: 'rgb(124,204,192)' }, { base: '#F1EEFC', glow: 'rgb(182,166,248)' }, { base: '#FAF4E4', glow: 'rgb(232,202,124)' }, { base: '#E8F2FA', glow: 'rgb(132,188,236)' }, { base: '#FAEBEE', glow: 'rgb(236,146,160)' }, { base: '#ECF5E8', glow: 'rgb(160,210,138)' }];
     const SUF = 'Light';
-    const PAGES = { home: 'V2Home', cal: 'V2Cal', note: 'V2Notes', fin: 'V2Fin' };
-    const SECN = { home: 'Бүгін', cal: 'Күнтізбе', note: 'Жазбалар', fin: 'Қаржы', search: 'Іздеу', user: 'Профиль' };
+    const PAGES = { home: 'V2Home', cal: 'V2Cal', note: 'V2Notes', diary: 'V2Diary', fin: 'V2Fin' };
+    const SECN = { home: 'Бүгін', cal: 'Күнтізбе', note: 'Жазбалар', diary: 'Күнделік', fin: 'Қаржы', search: 'Іздеу', user: 'Профиль' };
     const go = (k2) => { this.setState({ navOn: false, hover: null, sy: 0 }); if (k2 === 'fin') return;
       let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {}
       if (ok && PAGES[k2]) { window.location.href = PAGES[k2] + SUF + '.dc.html'; return; } this.toast(SECN[k2] + ' ашылады'); };
-    const RK = ['home', 'cal', 'note', 'fin']; const here = 'fin';
+    const RK = ['home', 'cal', 'note', 'diary', 'fin']; const here = 'fin';
     const secAt = (x, y) => { const el = document.elementFromPoint(x, y); const t = el && el.closest && el.closest('[data-sec]'); return t ? t.getAttribute('data-sec') : null; };
     const chip = (on) => 'height: 36px; padding: 0 15px; border-radius: 18px; display: inline-flex; align-items: center; flex: none; font-size: 14px; font-weight: 400; border: none; transition: background 0.2s ease, color 0.2s ease; ' + (on ? 'background: ' + accent + '; color: #111111;' : 'background: rgba(20,20,30,0.050); color: inherit;');
     const ADD_T = [{ k: 'task', n: 'Тапсырма', ph: 'Не істеу керек?' }, { k: 'note', n: 'Жазба', ph: 'Ойыңызды жазыңыз…' }, { k: 'exp', n: 'Шығын', ph: 'Неге жұмсадыңыз?' }];
@@ -294,9 +318,9 @@ class Component extends DCLogic {
     const KN = '#E6E7E4'; const KDOWN = true ? !st.thmFlip : !!st.thmFlip;
     const TR = 'transition: transform 0.4s cubic-bezier(.4,0,.2,1), box-shadow 0.4s cubic-bezier(.4,0,.2,1), opacity 0.4s ease;';
     const rk = {
-      plate: 'position: absolute; inset: 0; border-radius: 10px; overflow: hidden; background: ' + KN + '; transform-origin: 50% 50%; transform: perspective(60px) rotateX(' + (KDOWN ? '9deg' : '-9deg') + '); box-shadow: ' + (KDOWN ? '-4px 4px 7px rgba(0,0,0,0.2), 0 1.2px 0 0 #FF7A2E, 0 2px 6px rgba(255,122,46,0.45)' : '-4px -2px 7px rgba(0,0,0,0.2), 0 -1.2px 0 0 #FF7A2E, 0 -2px 6px rgba(255,122,46,0.45)') + '; ' + TR,
+      plate: 'position: absolute; inset: 0; border-radius: 8.5px; overflow: hidden; background: ' + KN + '; transform-origin: 50% 50%; transform: perspective(60px) rotateX(' + (KDOWN ? '9deg' : '-9deg') + '); box-shadow: ' + (KDOWN ? '-4px 4px 7px rgba(0,0,0,0.2), 0 1.2px 0 0 #FF7A2E, 0 2px 6px rgba(255,122,46,0.45)' : '-4px -2px 7px rgba(0,0,0,0.2), 0 -1.2px 0 0 #FF7A2E, 0 -2px 6px rgba(255,122,46,0.45)') + '; ' + TR,
       slope: (isTop) => 'position: absolute; inset: 0; background: linear-gradient(' + (isTop ? '0deg' : '180deg') + ', rgba(0,0,0,0) 46%, rgba(0,0,0,0.07) 100%); opacity: ' + ((isTop ? KDOWN : !KDOWN) ? 1 : 0) + '; ' + TR,
-      ring: (isTop) => 'position: absolute; inset: 0; border-radius: 10px; pointer-events: none; box-shadow: inset 0 ' + (isTop ? '3px' : '-3px') + ' 5px rgba(0,0,0,0.07); -webkit-mask-image: linear-gradient(' + (isTop ? '180deg' : '0deg') + ', #000 40%, transparent 56%); mask-image: linear-gradient(' + (isTop ? '180deg' : '0deg') + ', #000 40%, transparent 56%); opacity: ' + ((isTop ? KDOWN : !KDOWN) ? 1 : 0) + '; ' + TR,
+      ring: (isTop) => 'position: absolute; inset: 0; border-radius: 8.5px; pointer-events: none; box-shadow: inset 0 ' + (isTop ? '3px' : '-3px') + ' 5px rgba(0,0,0,0.07); -webkit-mask-image: linear-gradient(' + (isTop ? '180deg' : '0deg') + ', #000 40%, transparent 56%); mask-image: linear-gradient(' + (isTop ? '180deg' : '0deg') + ', #000 40%, transparent 56%); opacity: ' + ((isTop ? KDOWN : !KDOWN) ? 1 : 0) + '; ' + TR,
     };
     const sq = (st.sq || '').trim().toLowerCase();
     const sres = sq ? SIDX.filter(x => (x.t + ' ' + x.m).toLowerCase().indexOf(sq) >= 0).slice(0, 8) : [];
@@ -324,7 +348,7 @@ class Component extends DCLogic {
       prLightA: LT ? 'true' : 'false', prDarkA: LT ? 'false' : 'true',
       prLightSt: prChip(LT), prDarkSt: prChip(!LT),
       prLight: () => { if (!LT) thmGo(); }, prDark: () => { if (LT) thmGo(); },
-      prAcc: [['Лайм', LT ? '#D6E543' : '#C8F542'], ['Қызғылт сары', '#FF8A3D'], ['Күлгін', '#9B7BFF'], ['Көгілдір', '#3CC6B8'], ['Қызғылт', '#FF7BAC']].map(([n2, c]) => ({ n: n2, on: accent === c ? 'true' : 'false', tap: () => { vib(5); try { localStorage.setItem('apta.accent', c); } catch (e) {} this.setState({ accN: (this.state.accN || 0) + 1 }); },
+      prAcc: [['Лайм', LT ? '#CFED42' : '#C8F542'], ['Қызғылт сары', '#FF8A3D'], ['Күлгін', '#9B7BFF'], ['Көгілдір', '#3CC6B8'], ['Қызғылт', '#FF7BAC']].map(([n2, c]) => ({ n: n2, on: accent === c ? 'true' : 'false', tap: () => { vib(5); try { localStorage.setItem('apta.accent', c); } catch (e) {} this.setState({ accN: (this.state.accN || 0) + 1 }); },
         style: 'width: 30px; height: 30px; border-radius: 50%; border: none; background: ' + c + '; transition: transform 0.35s cubic-bezier(.2,.9,.3,1.8), box-shadow 0.2s ease;' + (accent === c ? ' transform: scale(1.15); box-shadow: 0 0 0 2px ' + (LT ? '#FFFFFF' : '#0B0B0D') + ', 0 0 0 3.5px ' + c + ';' : '') })),
       prNA: st.prN ? 'true' : 'false', prNT: 'background: ' + (st.prN ? accent : 'rgba(20,20,30,0.110)') + ';', prNK: 'transform: translateX(' + (st.prN ? 22 : 0) + 'px);',
       prNotifSub: st.prN ? 'Қосулы' : 'Өшірулі',
@@ -336,7 +360,7 @@ class Component extends DCLogic {
       thmPlate: rk.plate, thmSlT: rk.slope(true), thmSlB: rk.slope(false), thmRgT: rk.ring(true), thmRgB: rk.ring(false),
       thmTap: () => { if (this._thm) return; this._thm = true; vib(12); this.setState({ thmFlip: true });
         setTimeout(() => { let ok = false; try { ok = /github\.io$/.test(window.location.hostname); } catch (e) {} if (ok) { const p = window.location.pathname; window.location.href = true ? p.replace('Light.dc.html', '.dc.html') : p.replace('.dc.html', 'Light.dc.html'); } else setTimeout(() => { this._thm = false; this.setState({ thmFlip: false }); }, 900); }, 520); },
-      accent, sp_home: secPill('home'), sp_cal: secPill('cal'), sp_note: secPill('note'), sp_fin: secPill('fin'), go_home: () => go('home'), go_cal: () => go('cal'), go_note: () => go('note'), go_fin: () => go('fin'), addRef: bindv(st.addText), amtRef: bindv(st.addAmt),
+      accent, sp_home: secPill('home'), sp_cal: secPill('cal'), sp_note: secPill('note'), sp_fin: secPill('fin'), sp_diary: secPill('diary'), go_diary: () => go('diary'), go_home: () => go('home'), go_cal: () => go('cal'), go_note: () => go('note'), go_fin: () => go('fin'), addRef: bindv(st.addText), amtRef: bindv(st.addAmt),
       hDown: (e) => { this._h = { y: e.clientY, open: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} },
       hMove: (e) => { const h = this._h; if (!h) return; if (!h.open && h.y - e.clientY > 24) { h.open = true; vib(8); this.setState({ navOn: true, hover: null }); }
         if (h.open) { let best = null, bd = 1e9; document.querySelectorAll('[data-sec]').forEach(el => { const r = el.getBoundingClientRect(); const d = Math.abs(e.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; best = el; } });
@@ -344,7 +368,7 @@ class Component extends DCLogic {
       hUp: () => { const h = this._h; this._h = null; if (!h || !h.open) return; const k2 = this.state.hover; if (k2) { vib(10); setTimeout(() => go(k2), 120); } },
       navOn: !!st.navOn, navClose: () => this.setState({ navOn: false, hover: null }),
       plus: () => this.setState({ addOn: true, asy: 0, addText: '', addAmt: '', addType: 'exp' }),
-      toastOn: !!st.toast, toastText: st.toast || '', toastChk: !!st.toastChk && !!st.toast,
+      toastOn: !!st.toast, toastText: st.toast || '', toastActOn: !!st.toast && !!st.toastActL, toastActL: st.toastActL || '', toastDur: st.toastActL ? 5.2 : 2.6, toastActDo: () => { const a = this._tAct; clearTimeout(this._tt); this._tAct = null; this.setState({ toast: null, toastActL: null }); if (a) a.f(); }, toastChk: !!st.toastChk && !!st.toast,
       addOn: !!st.addOn,
       addTabs: ADD_T.map((x, i) => ({ n: x.n, pick: () => this.setState({ addType: x.k }), style: 'position: relative; z-index: 1; flex: 1 1 0; border: none; background: transparent; font-size: 14px; font-weight: 400; color: ' + (i === ai ? '#111111' : 'inherit') + '; transition: color 0.25s ease;' })),
       addInd: 'position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3); border-radius: 19px; background: ' + accent + '; transform: translateX(' + (ai * 100) + '%); transition: transform 0.35s cubic-bezier(.2,.9,.3,1.1);',
@@ -374,16 +398,18 @@ class Component extends DCLogic {
     const MNS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
     const when = (ts) => { const d = new Date(ts); const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(); const hm2 = p2(d.getHours()) + ':' + p2(d.getMinutes());
       return ts >= t0 ? 'бүгін ' + hm2 : ts >= t0 - 86400000 ? 'кеше ' + hm2 : d.getDate() + ' ' + MNS[d.getMonth()]; };
-    if (!this._finSeeded) { this._finSeeded = 1; let lf = null; try { lf = JSON.parse(localStorage.getItem('apta.fin.v2') || 'null'); } catch (e) {} if (lf && lf.fin && lf.fin.length) setTimeout(() => this.setState({ fin: lf.fin }), 0); else if (!st.fin.length) { const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(); const H = 3600000;
+    if (!this._finSeeded) { this._finSeeded = 1; let lf = null; try { lf = JSON.parse(localStorage.getItem('apta.fin.v2') || 'null'); } catch (e) {} if (lf && lf.seeded && lf.fin) setTimeout(() => this.setState({ fin: lf.fin }), 0); else if (!st.fin.length) { const extra = lf && lf.fin ? lf.fin : []; const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(); const H = 3600000;
       const S = [[0, '🍔', 'Донер', 'Тамақ', 2200, 0.6], [0, '🎬', 'Кинотеатр', 'Демалыс', 3500, 3.2], [0, '🚌', 'Автобус', 'Көлік', 120, 7.5], [1, '🎸', 'Гитара сабағы', 'Сабақ беру', 8000, 20], [0, '☕', 'Кофе', 'Кафе', 900, 23], [0, '🛍️', 'Дәптер, қалам', 'Сауда', 1450, 46], [1, '🎓', 'Стипендия', 'Стипендия', 52000, 170], [0, '📱', 'Байланыс', 'Байланыс', 2990, 190], [1, '🎁', 'Сыйлық', 'Сыйлық', 10000, 260], [0, '💡', 'Коммунал', 'Коммунал', 6400, 300]];
-      setTimeout(() => this.setState({ fin: S.map((x, i) => ({ id: 's' + i, inc: !!x[0], e: x[1], n: x[2], cat: x[3], a: x[4], ts: Date.now() - x[5] * H })) }), 0); } }
+      setTimeout(() => this.setState({ fin: S.map((x, i) => ({ id: 's' + i, inc: !!x[0], e: x[1], n: x[2], cat: x[3], a: x[4], ts: Date.now() - x[5] * H })).concat(extra) }), 0); } }
     const hist = st.fin.slice().sort((x, y) => y.ts - x.ts);
     const mon0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
     const spent = 180380 + st.fin.filter(x => !x.inc && x.ts >= mon0).reduce((s2, x) => s2 + x.a, 0) - 6810; const budget = 300000; const pct = Math.min(100, Math.round(spent / budget * 100));
-    if (st.fin.length && st.fin !== this._finLast) { this._finLast = st.fin; try { localStorage.setItem('apta.fin.v2', JSON.stringify({ fin: st.fin, spent })); } catch (e) {} }
+    if (st.fin.length && st.fin !== this._finLast) { this._finLast = st.fin; try { localStorage.setItem('apta.fin.v2', JSON.stringify({ fin: st.fin, spent, seeded: true })); } catch (e) {} }
     const BV = [6, 3, 9, 4, 12, 5, 7, 3, 8, 11, 4, 6, 9, 6]; const mx = Math.max.apply(null, BV);
     const P = PAL[4];
     const MNC = ['Қаңтар', 'Ақпан', 'Наурыз', 'Сәуір', 'Мамыр', 'Маусым', 'Шілде', 'Тамыз', 'Қыркүйек', 'Қазан', 'Қараша', 'Желтоқсан'];
+    const fsSaveHook = (d, e, nm) => { if (d.isNew) { this.setState({ fin: this.state.fin.concat({ id: d.id, inc: d.inc, e, n: nm, cat: d.cat, a: d.amt, ts: Date.now() }), fresh: d.id }); if (d.inc) celebrate(); }
+      else this.setState({ fin: this.state.fin.map(r => r.id === d.id ? Object.assign({}, r, { n: nm, a: d.amt, cat: d.cat, e }) : r) }); };
     const fsD = st.fs; const fsDirty = !!(fsD && JSON.stringify(fsD) !== st.fs0);
     const fsUpd = (patch) => this.setState({ fs: Object.assign({}, this.state.fs, patch) });
     const fsOpen = (d) => { vib(6); this._fsAt = Date.now(); this.setState({ fs: d, fs0: JSON.stringify(d), fsMoreOn: false, fsy: 0 }); };
@@ -391,8 +417,7 @@ class Component extends DCLogic {
     const newFin = (inc) => fsOpen({ isNew: true, id: 'n' + Date.now(), inc, title: '', amt: 0, cat: inc ? 'Жалақы' : 'Тамақ' });
     const fsSaveNow = () => { const d = this.state.fs; if (!d) return; if (!(d.amt > 0)) { vib([20, 40, 20]); this.setState({ fsShk: (this.state.fsShk || 0) + 1 }); return; }
       const e = catE(d.inc, d.cat); const nm = (d.title || '').trim() || d.cat;
-      if (d.isNew) { this.setState({ fin: this.state.fin.concat({ id: d.id, inc: d.inc, e, n: nm, cat: d.cat, a: d.amt, ts: Date.now() }), fresh: d.id }); if (d.inc) celebrate(); }
-      else this.setState({ fin: this.state.fin.map(r => r.id === d.id ? Object.assign({}, r, { n: nm, a: d.amt, cat: d.cat, e }) : r) });
+      fsSaveHook(d, e, nm);
       vib(10); fsShut(); this.toast('Сақталды', true); };
     const nCats = st.fsMoreOn ? 99 : 7;
     const allC = fsD ? FC[fsD.inc ? 'inc' : 'exp'] : [];
@@ -400,20 +425,7 @@ class Component extends DCLogic {
     const fsH = fsD ? (extraRows >= 2 ? 704 : extraRows === 1 ? 632 : 560) : 560;
     const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', '⌫'];
     const fsDrag = st.fsy || 0;
-    const V = {
-      dateLine: MNC[now.getMonth()] + ' ' + now.getFullYear(),
-      hb: P.base, hg: P.glow, finLabel: MNC[now.getMonth()] + ' · шығын',
-      finTotal: fmt(spent) + ' ₸', finTotalRef: countUp(spent, (v) => fmt(v) + ' ₸'),
-      finScRef: (el) => { this._finSc = el; }, finScroll: (e) => { const y = e.target.scrollTop; if (Math.abs((this.state.fsc || 0) - y) > 2) this.setState({ fsc: y }); },
-      heroPar: 'transform: translateY(' + Math.min(80, (st.fsc || 0) * 0.35).toFixed(1) + 'px) scale(' + (1 - Math.min(0.06, (st.fsc || 0) / 3000)).toFixed(3) + '); opacity: ' + Math.max(0.2, 1 - (st.fsc || 0) / 260).toFixed(2) + '; transform-origin: 50% 0;',
-      histCount: hist.length + ' жазба',
-      bars: BV.map((v, i) => 'flex: 1 1 0; border-radius: 3px; height: ' + Math.max(3, Math.round(v / mx * 34)) + 'px; background: ' + (i === BV.length - 1 ? accent : 'rgba(20,20,30,0.176)') + '; transform-origin: 50% 100%; animation: v2Grow 0.6s cubic-bezier(.2,.9,.3,1.3) ' + (i * 30) + 'ms backwards;'),
-      budgetText: 'Бюджет ' + fmt(budget) + ' ₸', budgetPct: pct + '%',
-      budgetBar: 'width: ' + pct + '%; background: ' + accent + '; transition: width 0.6s cubic-bezier(.2,.9,.3,1.2);',
-      rows: hist.map((r, i) => ({ e: r.e, n: r.n, m: r.cat + ' · ' + when(r.ts), a: (r.inc ? '+' : '−') + fmt(r.a) + ' ₸', ac: 'color: ' + (r.inc ? GRN : RED) + ';',
-        anim: r.id === st.fresh ? 'animation: v2Pop 0.55s cubic-bezier(.2,.9,.3,1.35) backwards;' : i < 5 ? 'animation: v2Rise 0.45s cubic-bezier(.2,.9,.3,1.1) ' + i * 45 + 'ms backwards;' : 'animation: v2Reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 90%;',
-        tap: () => fsOpen({ id: r.id, inc: r.inc, title: r.n === r.cat ? '' : r.n, amt: r.a, cat: r.cat }) })),
-      addExp: () => newFin(false), addInc: () => newFin(true),
+    const FSV = {
       fsOn: !!fsD, fsAria: fsD ? (fsD.inc ? 'Кіріс' : 'Шығыс') : '', fsMeta: fsD ? (fsD.isNew ? (fsD.inc ? 'Жаңа кіріс' : 'Жаңа шығыс') : (fsD.inc ? 'Кіріс' : 'Шығыс')) : '',
       fsBase: fsD ? PAL[fsD.inc ? 8 : 7].base : PAL[7].base, fsGlow: fsD ? PAL[fsD.inc ? 8 : 7].glow : PAL[7].glow,
       fsH560: fsH === 560, fsH632: fsH === 632, fsH704: fsH === 704, fsHgt: fsH,
@@ -436,6 +448,23 @@ class Component extends DCLogic {
       fsHMove: (e) => { const h = this._fh; if (!h) return; const dy = e.clientY - h.y; const now2 = Date.now(); h.v = (e.clientY - h.ly) / Math.max(1, now2 - h.lt); h.ly = e.clientY; h.lt = now2; this.setState({ fsy: dy > 0 ? dy : -rubber(-dy, 120) }); },
       fsHUp: (e) => { const h = this._fh; this._fh = null; if (!h) return; const dy = e.clientY - h.y; if (dy > 140 || (h.v > 0.6 && dy > 30)) { this.setState({ fsy: 900 }); setTimeout(fsShut, 260); } else if (Math.abs(dy) < 6) { this.setState({ fsy: 0 }); if (Date.now() - (this._fsAt || 0) > 450) fsShut(); } else this.setState({ fsy: 0 }); }
     };
+
+    const V = {
+      dateLine: MNC[now.getMonth()] + ' ' + now.getFullYear(),
+      hb: P.base, hg: P.glow, finLabel: MNC[now.getMonth()] + ' · шығын',
+      finTotal: fmt(spent) + ' ₸', finTotalRef: countUp(spent, (v) => fmt(v) + ' ₸'),
+      finScRef: (el) => { this._finSc = el; }, finScroll: (e) => { const y = e.target.scrollTop; if (Math.abs((this.state.fsc || 0) - y) > 2) this.setState({ fsc: y }); },
+      heroPar: 'transform: translateY(' + Math.min(80, (st.fsc || 0) * 0.35).toFixed(1) + 'px) scale(' + (1 - Math.min(0.06, (st.fsc || 0) / 3000)).toFixed(3) + '); opacity: ' + Math.max(0.2, 1 - (st.fsc || 0) / 260).toFixed(2) + '; transform-origin: 50% 0;',
+      histCount: hist.length + ' жазба',
+      bars: BV.map((v, i) => 'flex: 1 1 0; border-radius: 3px; height: ' + Math.max(3, Math.round(v / mx * 34)) + 'px; background: ' + (i === BV.length - 1 ? accent : 'rgba(20,20,30,0.176)') + '; transform-origin: 50% 100%; animation: v2Grow 0.6s cubic-bezier(.2,.9,.3,1.3) ' + (i * 30) + 'ms backwards;'),
+      budgetText: 'Бюджет ' + fmt(budget) + ' ₸', budgetPct: pct + '%',
+      budgetBar: 'width: ' + pct + '%; background: ' + accent + '; transition: width 0.6s cubic-bezier(.2,.9,.3,1.2);',
+      rows: hist.map((r, i) => ({ e: r.e, n: r.n, m: r.cat + ' · ' + when(r.ts), a: (r.inc ? '+' : '−') + fmt(r.a) + ' ₸', ac: 'color: ' + (r.inc ? GRN : RED) + ';',
+        anim: r.id === st.fresh ? 'animation: v2Pop 0.55s cubic-bezier(.2,.9,.3,1.35) backwards;' : i < 5 ? 'animation: v2Rise 0.45s cubic-bezier(.2,.9,.3,1.1) ' + i * 45 + 'ms backwards;' : 'animation: v2Reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 90%;',
+        tap: () => fsOpen({ id: r.id, inc: r.inc, title: r.n === r.cat ? '' : r.n, amt: r.a, cat: r.cat }) })),
+      addExp: () => newFin(false), addInc: () => newFin(true),
+    };
+    Object.assign(V, FSV);
 
     const vals = Object.assign(C, { toastUndo: false, undo: () => {} }, V);
     vals.dateLine = vals.dateLine || (WD[now.getDay()] + ' · ' + now.getDate() + ' ' + MN[now.getMonth()]);
