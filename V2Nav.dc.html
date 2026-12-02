@@ -524,6 +524,20 @@ class Component extends DCLogic {
       setTimeout(() => box.remove(), 1000); } catch (e) {} };
     const FX = { confetti: celebrate0, sunburst, bokeh, pollen, sparks: () => sparks(), glints, stardust, ring, golddust, comic, sparkler, glitter };
     const celebrate = (x0, y0) => { sfx('ok'); if (RM) return; const f = (FAM === 'space' && LT ? FX.sunburst : FX[(FMETA[FAM] || {}).fx]) || celebrate0; f(x0, y0); };
+    if (!window.__aptaSq) { window.__aptaSq = 1; try {
+      const SQK = 4.6, ST = 12; const pw = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / SQK);
+      const sqp = (w, h, R) => { const P = []; const q = (cx, cy, a0) => { for (let j = 0; j <= ST; j++) { const t = a0 + Math.PI / 2 * j / ST; P.push((cx + R * pw(Math.cos(t))).toFixed(1) + ' ' + (cy + R * pw(Math.sin(t))).toFixed(1)); } };
+        q(w - R, R, -Math.PI / 2); q(w - R, h - R, 0); q(R, h - R, Math.PI / 2); q(R, R, Math.PI); return 'M' + P.join(' L') + ' Z'; };
+      const RO = new ResizeObserver((es) => es.forEach(e => fix(e.target)));
+      const fix = (el) => { if (!el || !el.style || el.closest('svg')) return; const st = el.getAttribute('style') || ''; if (/box-shadow|outline:|data-nosq/.test(st)) { if (el._sqk) { el.style.clipPath = ''; el._sqk = ''; } return; }
+        const m = st.match(/border-radius:\s*([\d.]+)px\s*;/); if (!m) return; const r = +m[1]; const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h || r < 10) return;
+        if (!el._sqo) { el._sqo = 1; RO.observe(el); } if (r >= Math.min(w, h) / 2 - 0.5) { if (el._sqk) { el.style.clipPath = ''; el._sqk = ''; } return; }
+        const R = Math.min(r * 1.55, w / 2, h / 2); const k = w + 'x' + h + 'x' + R.toFixed(1); if (el._sqk === k && el.style.clipPath) return; el._sqk = k; el.style.clipPath = "path('" + sqp(w, h, R) + "')"; };
+      let pend = new Set(), raf = 0; const flush = () => { raf = 0; const S = pend; pend = new Set(); S.forEach(fix); };
+      const push = (el) => { if (el && el.nodeType === 1) { pend.add(el); if (!raf) raf = requestAnimationFrame(flush); } };
+      new MutationObserver((ms) => ms.forEach(m => { if (m.type === 'attributes') push(m.target); else m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; push(n); n.querySelectorAll && n.querySelectorAll('[style*="border-radius"]').forEach(push); }); })).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
+      requestAnimationFrame(() => document.querySelectorAll('[style*="border-radius"]').forEach(push));
+    } catch (e) {} }
     if (!this._kbKeep) { this._kbKeep = 1; try { document.addEventListener('pointerdown', (e) => { const a = document.activeElement; if (!a || !(a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return; const t = e.target; if (!t || !t.closest) return;
       if (t.closest('input,textarea,[contenteditable="true"]')) return; const b = t.closest('button,[role=button],[role=switch],[role=radio]'); if (!b || b.closest('[data-blur]')) return; const dlg = a.closest('[role=dialog]'); if (!dlg || !dlg.contains(b)) return; e.preventDefault(); }, true); } catch (e) {} }
     if (!this._rpOn) { this._rpOn = 1; try { document.addEventListener('pointerdown', (e) => { const b = e.target && e.target.closest && e.target.closest('[data-rp]'); if (!b) return; const r = b.getBoundingClientRect(); const sc = (r.width / b.offsetWidth) || 1; const d = Math.max(b.offsetWidth, b.offsetHeight) * 2.4;
